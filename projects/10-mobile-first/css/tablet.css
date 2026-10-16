@@ -1,0 +1,22 @@
+/* Este archivo solo se carga en pantallas de 1024px o más.
+   Aquí solo se sobreescriben las reglas que cambian respecto al móvil. */
+
+/* Las dos tablas (monedas y comisiones) se colocan lado a lado */
+.main-tables-container {
+  display: flex;
+  width: 1000px;
+  margin: 0 auto;
+}
+
+/* Las tarjetas de beneficios se acomodan en filas (flex-wrap) */
+.product-cards--container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 1000px;
+  margin: 0 auto;
+}
+
+/* En desktop, las tarjetas de planes se centran en lugar de tener scroll horizontal */
+.plans-container--slider {
+  justify-content: center;
+}
