@@ -128,18 +128,20 @@ main,
     }
 }
 
-/* Foto de perfil grande (al lado) */
+/* Foto de perfil (cuadrada con bordes redondeados y más grande) */
 .avatar-profile-lg {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--accent);
-    transition: border-color 0.3s ease;
+    width: 240px; /* Aumentado de 180px a 240px */
+    height: 240px; /* Mantenemos la proporción cuadrada */
+    border-radius: 20px; /* Cambiado de 50% a 20px para esquinas redondeadas */
+    object-fit: cover; /* Asegura que la foto no se deforme */
+    border: 4px solid var(--accent); /* Un borde un poco más grueso acorde al nuevo tamaño */
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Sombra opcional para darle profundidad */
 }
 
 .avatar-profile-lg:hover {
     border-color: var(--accent-hover);
+    transform: scale(1.02); /* Efecto sutil de zoom al pasar el mouse */
 }
 
 .hero-name {
@@ -614,17 +616,22 @@ main,
         padding-left: 1.2rem;
     }
 
+    /* Foto en móvil: cuadrada con bordes redondeados */
     .avatar-profile-lg {
-        width: 180px;
-        height: 180px;
-        border-radius: 50%;
+        width: 200px; /* Un poco más pequeña que en PC, pero más grande que los 180px anteriores */
+        height: 200px;
+        border-radius: 20px; /* Mantiene las esquinas redondeadas, NO el 50% */
         object-fit: cover;
-        border: 3px solid var(--accent);
-        transition: border-color 0.3s ease;
+        border: 4px solid var(--accent); /* Mismo grosor de borde que en PC */
+        transition: border-color 0.3s ease, transform 0.3s ease;
+        margin-top: 2rem; /* Separa la foto del texto en celular */
+        margin-bottom: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Mantiene la sombra */
     }
 
     .avatar-profile-lg:hover {
         border-color: var(--accent-hover);
+        transform: scale(1.02);
     }
 
     @media (max-width: 767px) {
