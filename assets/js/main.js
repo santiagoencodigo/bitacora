@@ -1,8 +1,6 @@
 // ================================================================
-// 1. DATOS DE LOS PROYECTOS (extraídos del index.html)
+// 1. DATOS DE LOS PROYECTOS (Actualizado a la nueva estructura)
 // ================================================================
-
-// A continuación este es un array, contiene la información de cada uno.
 
 const projectData = [
     {
@@ -10,104 +8,112 @@ const projectData = [
         nombre: "1. Introducción a la Web",
         descripcion: "Documentación técnica orientada a la comprensión de los fundamentos de la computación y el funcionamiento de Internet, abordando desde conceptos básicos como bits y bytes hasta protocolos, navegadores y la evolución de la World Wide Web.",
         imagen: "./assets/img/proyectos/docs-01-fundamentos-web.png",
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/blob/main/docs/1-introducci%C3%B3n-a-la-web-historia-y-funcionamiento-de-internet.md",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/01-la-web-e-internet/README.md",
         urlProyecto: null
     },
     {
         id: 2,
-        nombre: "2. Clon de Google",
-        descripcion: "Proyecto práctico enfocado en la aplicación de HTML5 y CSS3 para la construcción de interfaces web, mediante el desarrollo de un clon de la página principal de Google, utilizando maquetación moderna con Flexbox y Grid.",
-        imagen: "./assets/img/proyectos/04-google-clone.png",
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/blob/main/docs/2-html-y-css-clon-google.md",
-        urlProyecto: "./projects/google-clone/index.html"
+        nombre: "2. HTML Semántico",
+        descripcion: "Apuntes y prácticas orientadas a la escritura de código HTML semántico y estructurado, analizando su impacto en accesibilidad, SEO y mantenibilidad dentro del desarrollo web moderno.",
+        imagen: "./assets/img/proyectos/03-fundamentos-html.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/02-fundamentos-html/README.md",
+        urlProyecto: "./projects/02-fundamentos-html/index.html"
     },
     {
         id: 3,
-        nombre: "3. Fundamentos CSS: Portfolio Personal",
-        descripcion: "Exploración de los principios fundamentales del diseño visual en la web, incluyendo tipografía, colores, layouts responsivos y animaciones, con el objetivo de construir interfaces atractivas, funcionales y adaptables a distintos dispositivos.",
-        imagen: "./assets/img/proyectos/05-portafolio.png",
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/blob/main/docs/3-fundamentos-css.md",
-        urlProyecto: "./projects/portfolio/index.html"
+        nombre: "3. Clon de Google",
+        descripcion: "Proyecto práctico enfocado en la aplicación de HTML5 y CSS3 para la construcción de interfaces web, mediante el desarrollo de un clon de la página principal de Google, utilizando maquetación moderna con Flexbox y Grid.",
+        imagen: "./assets/img/proyectos/04-google-clone.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/03-google-clone/README.md",
+        urlProyecto: "./projects/03-google-clone/index.html"
     },
     {
         id: 4,
-        nombre: "4. HTML Semántico",
-        descripcion: "Apuntes y prácticas orientadas a la escritura de código HTML semántico y estructurado, analizando su impacto en accesibilidad, SEO y mantenibilidad dentro del desarrollo web moderno.",
-        imagen: "./assets/img/proyectos/03-fundamentos-html.png",
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/blob/main/docs/4-html.md",
-        urlProyecto: "./projects/fundamentos-html/index.html"
+        nombre: "4. Fundamentos CSS: Portfolio",
+        descripcion: "Exploración de los principios fundamentales del diseño visual en la web, incluyendo tipografía, colores, layouts responsivos y animaciones, con el objetivo de construir interfaces atractivas, funcionales y adaptables a distintos dispositivos.",
+        imagen: "./assets/img/proyectos/05-portafolio.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/04-portfolio/README.md",
+        urlProyecto: "./projects/04-portfolio/index.html"
     },
     {
         id: 5,
-        nombre: "5. Computación e Informática Básica",
+        nombre: "5. Computación e Informática",
         descripcion: "Documentación introductoria sobre el funcionamiento general de los computadores, el uso seguro del sistema operativo, la gestión de archivos, la instalación de software y conceptos esenciales de ciberseguridad básica.",
         imagen: "./assets/img/proyectos/docs-02-computadores-e-informatica-basica.png",
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/blob/main/docs/5-computadores-e-informatica-basica.md",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/05-computadores-e-informatica/README.md",
         urlProyecto: null
     },
     {
         id: 6,
-        nombre: "6. Fundamentos Ingeniería de Software",
+        nombre: "6. Ingeniería de Software",
         descripcion: "Recopilación de conceptos clave de la ingeniería de software, abarcando desde fundamentos de computación e Internet hasta nociones generales sobre sistemas, arquitectura y tecnologías actuales.",
         imagen: "./assets/img/proyectos/docs-03-fundamentos-de-ingenieria-de-software.png",
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/blob/main/docs/6-fundamentos-ingenieria-software.md",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/06-fundamentos-ingenieria-software/README.md",
         urlProyecto: null
     },
     {
         id: 7,
-        nombre: "7. Programación Básica (Mokepon)",
-        descripcion: "Proyecto en desarrollo orientado a la consolidación de los fundamentos de la programación mediante JavaScript, HTML y CSS, aplicando lógica, estructuras de control y manipulación del DOM.",
-        imagen: "./assets/img/proyectos/07-mokepon.png",
-        urlDoc: "https://github.com/santiagoencodigo/desarrollo-web-profesional/blob/main/projects/programacion-basica/README.md",
-        urlProyecto: "./projects/programacion-basica/mokepon/mokepon.html"
+        nombre: "7. Instant Talent Outsourcing",
+        descripcion: "Módulo de desarrollo en HTML, CSS y JavaScript Vanilla. Simulación de una empresa de outsourcing y gestión del talento humano (Instant Talent) con diseño responsive, menú móvil, animaciones y secciones informativas.",
+        imagen: "./assets/img/instant-talent/01-header.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/07-instant-talent-outsourcing/README.md",
+        urlProyecto: "./projects/07-instant-talent-outsourcing/index.html"
     },
     {
         id: 8,
         nombre: "8. Terminal y Línea de Comandos",
         descripcion: "Documentación en construcción sobre el uso de la terminal y la línea de comandos para la gestión del sistema operativo, archivos, procesos y herramientas esenciales dentro del flujo de trabajo en desarrollo de software.",
         imagen: "./assets/img/proyectos/docs-04-terminal-y-linea-de-comandos.png",
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/blob/main/docs/8-terminal-y-linea-de-comandos.md",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/08-terminal-y-linea-de-comandos/README.md",
         urlProyecto: null
     },
     {
         id: 9,
-        nombre: "9. Fundamentos Javascript",
-        descripcion: "Sección pendiente de desarrollo, destinada al estudio de los conceptos fundamentales de JavaScript y su aplicación práctica dentro del desarrollo web.",
-        imagen: "./assets/img/proyectos/06-piedra-papel-tijera.png",  // Nota: usamos esa imagen porque es la que tienes
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/blob/main/docs/9-fundamentos-js.md",
-        urlProyecto: "./projects/fundamentos-js/index.html"
+        nombre: "9. Git y GitHub",
+        descripcion: "Módulo enfocado en la documentación del uso de Git y GitHub como herramientas esenciales para el control de versiones y la colaboración en proyectos de software.",
+        imagen: "./assets/img/proyectos/docs-06-git-y-github.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/tree/main/projects/09-git-y-github",
+        urlProyecto: null
     },
     {
         id: 10,
-        nombre: "10. Git y GitHub",
-        descripcion: "Módulo pendiente de desarrollo enfocado en la documentación del uso de Git y GitHub como herramientas esenciales para el control de versiones y la colaboración en proyectos de software.",
-        imagen: "./assets/img/proyectos/docs-06-git-y-github.png",
-        urlDoc: "https://github.com/santiagoencodigo/desarrollo-web-profesional/tree/main/projects/09-git-y-github/01-git-y-control-de-versiones.md",
-        urlProyecto: null
+        nombre: "10. Mobile First",
+        descripcion: "Proyecto enfocado en el diseño y desarrollo web con enfoque 'Mobile First', priorizando la experiencia en dispositivos móviles antes de escalar a pantallas más grandes, utilizando CSS moderno y buenas prácticas de diseño responsivo.",
+        imagen: "./assets/img/proyectos/05-portafolio.png", // Reemplazar si tienes una imagen específica para Mobile First
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/10-mobile-first/README.md",
+        urlProyecto: "./projects/10-mobile-first/index.html"
     },
     {
         id: 11,
         nombre: "11. AnimeShop (Frontend)",
         descripcion: "Módulo de desarrollo en HTML, CSS y Bootstrap. Simulación de una tienda temática de anime (AnimeShop) con diseño responsive y carrito de compras.",
-        imagen: "./assets/img/animeshop/01-hero.png",   // Asegúrate de que la extensión sea .png (o .PNG)
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/tree/main/frontend/AnimeShop",
-        urlProyecto: "./projects/animeshop/index.html"
+        imagen: "./assets/img/animeshop/01-hero.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/11-animeshop/README.md",
+        urlProyecto: "./projects/11-animeshop/index.html"
     },
     {
         id: 12,
-        nombre: "12. Instant Talent Outsourcing",
-        descripcion: "Módulo de desarrollo en HTML, CSS y JavaScript Vanilla. Simulación de una empresa de outsourcing y gestión del talento humano (Instant Talent) con diseño responsive, menú móvil, animaciones y secciones informativas.",
-        imagen: "./assets/img/instant-talent/01-header.png",  // Respeta mayúsculas si el archivo es .PNG
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/tree/main/frontend/Instant-Talent-Outsourcing",
-        urlProyecto: "./projects/instant-talent-outsourcing/index.html"
+        nombre: "12. Okini",
+        descripcion: "Módulo de desarrollo en HTML, CSS y JavaScript Vanilla. Landing page para una cafetería de especialidad con temática japonesa (Okini). Incluye sistema de reservas con contador de tazas, validación de reglas de negocio, precios en COP/USD y modales interactivos.",
+        imagen: "./assets/img/proyectos/08-okini.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/12-okini/README.md",
+        urlProyecto: "./projects/12-okini/index.html"
     },
     {
         id: 13,
-        nombre: "13. Okini",
-        descripcion: "Módulo de desarrollo en HTML, CSS y JavaScript Vanilla. Landing page para una cafetería de especialidad con temática japonesa (Okini). Incluye sistema de reservas con contador de tazas (máx 50), validación de reglas de negocio (máximo 2 tazas por persona), precios en COP/USD, modales interactivos, animaciones con AOS, fondos de partículas y secciones como métodos de preparación, cata semanal, domicilios con mapa de Google, testimonios y diseño responsivo.",
-        imagen: "./assets/img/proyectos/08-okini.png",
-        urlDoc: "https://github.com/santiagoencodigo/Desarrollo-Web-Profesional/tree/main/projects/okini/README.md",
-        urlProyecto: "./projects/okini/index.html"
+        nombre: "13. Programación Básica (Mokepon)",
+        descripcion: "Proyecto orientado a la consolidación de los fundamentos de la programación mediante JavaScript, HTML y CSS. Incluye el desarrollo de Mokepon y una versión del clásico Piedra, Papel o Tijera.",
+        imagen: "./assets/img/proyectos/07-mokepon.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/tree/main/projects/13-programacion-basica",
+        urlProyecto: "./projects/13-programacion-basica/mokepon/mokepon.html"
+    },
+    {
+        id: 14,
+        nombre: "14. Fundamentos Javascript",
+        descripcion: "Sección destinada al estudio de los conceptos fundamentales de JavaScript y su aplicación práctica dentro del desarrollo web moderno.",
+        imagen: "./assets/img/proyectos/docs-05-fundamentos-js.png",
+        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/14-fundamentos-js/README.md",
+        urlProyecto: "./projects/14-fundamentos-js/index.html"
     }
 ];
 
@@ -138,7 +144,7 @@ svg.call(zoom);
 // ================================================================
 const nodes = projectData.map(d => ({ ...d }));
 const links = [
-    // Secuencia lineal
+    // Secuencia lineal (ahora con 14 nodos)
     { source: 1, target: 2 },
     { source: 2, target: 3 },
     { source: 3, target: 4 },
@@ -150,24 +156,24 @@ const links = [
     { source: 9, target: 10 },
     { source: 10, target: 11 },
     { source: 11, target: 12 },
-    { source: 12, target: 13 }, // Nueva conexión lineal para Okini
-    // Conexiones temáticas
-    { source: 1, target: 5 },
-    { source: 1, target: 6 },
-    { source: 2, target: 3 },
-    { source: 4, target: 9 },
-    { source: 5, target: 8 },
-    { source: 6, target: 10 },
-    { source: 7, target: 9 },
-    { source: 7, target: 11 },
-    { source: 7, target: 12 },
-    { source: 8, target: 10 },
-    { source: 9, target: 11 },
-    { source: 9, target: 12 },
-    // Nuevas conexiones temáticas para el proyecto 13
-    { source: 9, target: 13 }, // Conecta con Fundamentos JavaScript
-    { source: 10, target: 13 }, // Conecta con Git y GitHub
-    { source: 11, target: 13 }, // Conecta con Frontend Development (AnimeShop)
+    { source: 12, target: 13 },
+    { source: 13, target: 14 },
+    
+    // Conexiones temáticas cruzadas
+    { source: 1, target: 5 },  // Web -> Computación
+    { source: 1, target: 6 },  // Web -> Ingeniería
+    { source: 2, target: 3 },  // HTML -> Clon de Google
+    { source: 4, target: 10 }, // Portfolio CSS -> Mobile First
+    { source: 4, target: 11 }, // Portfolio CSS -> AnimeShop
+    { source: 5, target: 8 },  // Computación -> Terminal
+    { source: 6, target: 9 },  // Ingeniería -> Git y GitHub
+    { source: 7, target: 11 }, // Instant Talent -> AnimeShop
+    { source: 8, target: 9 },  // Terminal -> Git y GitHub
+    { source: 10, target: 11 },// Mobile First -> AnimeShop
+    { source: 11, target: 12 },// AnimeShop -> Okini
+    { source: 9, target: 13 }, // Git -> Programación Básica
+    { source: 13, target: 14 },// Programación Básica -> Fundamentos JS
+    { source: 12, target: 13 } // Okini -> Programación Básica
 ];
 
 const simulation = d3.forceSimulation(nodes)
@@ -369,7 +375,7 @@ function dragended(event, d) {
 }
 
 // ================================================================
-// 10. BOTÓN CENTRAR (mejorado el 11/07/26)
+// 10. BOTÓN CENTRAR (mejorado)
 // ================================================================
 document.getElementById('resetViewBtn').addEventListener('click', () => {
     // Primero, restaurar el zoom
