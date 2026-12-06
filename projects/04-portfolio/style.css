@@ -6,6 +6,10 @@
     padding:1px;
 }
 
+.learning__description {
+    color: var(--font_color_secundary);
+}
+
 h1{ Selector por Etiqueta
     color: blue;
 }
@@ -125,7 +129,17 @@ body {
     color: var(--font_color_primary);
     background-color: var(--main_color_tertiary);
 
+    padding-top: 64px;
     overflow-x: hidden; /* Quitar Scroll Vertical*/
+}
+
+html {
+    overflow-x: clip;
+    scroll-padding-top: 80px;
+}
+
+img {
+    max-width: 100%;
 }
 
 
@@ -199,33 +213,49 @@ ul {
 /* 5. Header */
 
 .header {
-    background:var(--main_color_tertiary);
-    padding:10px 0 10px 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    background: var(--main_color_tertiary);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    overflow-x: clip;
 }
 
 .header__container {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 16px;
 }
 
 
 /* 6. Navegación */
 
 .nav {
+    width: 100%;
+    min-width: 0;
     text-align: center;
 }
 
 .nav__list {
-    display:inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    list-style: none;
 }
 
 .nav__item {
-    display:inline-block;
-    margin: 0 16px;
-    
-    border-radius:15px;
-
-    transition:0.7s;
+    flex: 0 0 auto;
+    border-radius: 15px;
+    transition: 0.7s;
 }
 
 .nav__link {
@@ -288,6 +318,7 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 
 .hero__container {
     max-width: 800px;
+    width: calc(100% - 40px);
     margin: 0 auto;
     padding:0px;
 }
@@ -475,6 +506,7 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 
 .about__container {
     max-width:800px;
+    width: calc(100% - 40px);
     margin: 0 auto;
 }
 
@@ -656,6 +688,7 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 
 .projects__container {
     max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
 }
 
@@ -683,6 +716,10 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 
 .projects__grid {
     padding: 0 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
 }
 
 
@@ -691,13 +728,18 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 
 .project {
     padding: 32px;
-    margin-bottom: 32px;
+    margin-bottom: 0;
 
     border: 3px solid var(--font_color_tertiary);
     border-radius:15px;
 
     background: var(--main_color_tertiary);
 
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: stretch;
+    min-width: 0;
     transition:1s;
 }
 
@@ -725,12 +767,32 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
     font-weight: bold;
     text-transform: uppercase;
     display: inline-block;
+    align-self: flex-start;
     margin-bottom: 16px;
+    border-radius: 999px;
+}
+
+.project__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 460px;
+    object-fit: cover;
+    align-self: center;
+    border-radius: 10px;
+}
+
+.project__content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }
 
 .project__title {
     color: var(--font_color_tertiary);
     margin-bottom: 16px;
+    overflow-wrap: anywhere;
 }
 
 .project__description {
@@ -756,28 +818,52 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
     margin-bottom: 8px;
 }
 
-.project__techonologies {
+.project__technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 24px;
 }
 
 .tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background-color:#e0f2fe;
     color: #0369a1;
-    padding: 4px 12px;
-    margin-right: 8px;
+    padding: 6px 12px;
     font-size: 14px;
     font-weight: 600;
+    border-radius: 999px;
+}
+
+.tag i {
+    font-size: 16px;
+    line-height: 1;
 }
 
 .project__links {
     text-align:left;
+    margin-top: auto;
 }
 
 .project__link {
     display: inline-block;
-    margin-right: 16px;
+    margin-top: 8px;
+    padding: 10px 16px;
+    margin-right: 8px;
+    border-radius: 8px;
+    background: var(--main_color_primary);
+    color: #ffffff;
     font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.project__link:hover {
+    color: #ffffff;
+    background: var(--main_color_secundary);
+    text-decoration: none;
+    transform: translateY(-2px);
 }
 
 
@@ -789,7 +875,8 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 }
 
 .skills__container {
-    max-width: 800px;
+    max-width: 960px;
+    width: calc(100% - 40px);
     margin: 0 auto;
 }
 
@@ -806,15 +893,27 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 
 .skills__list {
     margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
 }
 
 .skill {
-    margin-bottom: 32px;
+    min-width: 0;
 }
 
 .skill__name {
     margin-bottom:8px;
     color: var(--font_color_tertiary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.skill__icon {
+    color: var(--main_color_primary);
+    font-size: 22px;
+    line-height: 1;
 }
 
 .skill__bar {
@@ -822,6 +921,8 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
     height: 24px;
     position: relative;
     margin-bottom: 8px;
+    overflow: hidden;
+    border-radius: 12px;
 }
 
 .skill__progress {
@@ -859,15 +960,23 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 }
 
 .skill__progress--html {
-    width: 75%;
+    width: 85%;
 }
 
 .skill__progress--css {
-    width: 60%;
+    width: 70%;
 }
 
 .skill__progress--js {
-    width:20%;
+    width: 35%;
+}
+
+.skill__progress--python {
+    width: 20%;
+}
+
+.skill__progress--php {
+    width: 10%;
 }
 
 .skill__porcentage {
@@ -881,6 +990,7 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 .learning {
     background-color: var(--main_color_tertiary);
     padding: 24px;
+    border-radius: 12px;
 }
 
 .learning__title {
@@ -909,6 +1019,7 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 
 .contact__container {
     max-width: 800px;
+    width: calc(100% - 40px);
     margin: 0 auto;
     text-align:center;
 }
@@ -1100,4 +1211,179 @@ deja que yo pueda ajustar su tamaño, márgenes y paddings como si fuera un bloc
 .footer__credits {
     color: #9ca3af;
     font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+    .project {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 24px;
+    }
+
+    .project__image {
+        aspect-ratio: 16 / 9;
+        max-height: none;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header__container {
+        padding: 0 8px;
+    }
+
+    .nav {
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .nav__list {
+        justify-content: flex-start;
+        width: max-content;
+        min-width: 100%;
+        gap: 2px;
+    }
+
+    .nav__link {
+        padding: 8px 10px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .hero {
+        padding: 48px 0;
+    }
+
+    .hero__title {
+        font-size: 40px;
+    }
+
+    .about,
+    .skills,
+    .contact {
+        padding: 40px 0;
+    }
+
+    .about__intro {
+        font-size: 18px;
+    }
+
+    .projects {
+        padding: 48px 0;
+    }
+
+    .projects__grid {
+        gap: 20px;
+        padding: 0 16px;
+    }
+
+    .project {
+        padding: 20px;
+    }
+
+    .contact__methods li {
+        margin: 12px;
+    }
+
+    .footer__link {
+        margin: 6px 10px;
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        font-size: 15px;
+    }
+
+    h2 {
+        font-size: 25px;
+        margin-top: 32px;
+    }
+
+    h3 {
+        font-size: 21px;
+        margin-top: 24px;
+    }
+
+    .hero {
+        padding: 40px 0;
+        margin-bottom: 24px;
+    }
+
+    .hero__title {
+        font-size: clamp(32px, 9vw, 40px);
+    }
+
+    .hero__subtitle {
+        font-size: 20px;
+    }
+
+    .hero__description {
+        font-size: 16px;
+    }
+
+    .stat {
+        margin: 12px;
+    }
+
+    .stat__number {
+        font-size: 28px;
+    }
+
+    .values {
+        margin-top: 56px;
+    }
+
+    .values__item:hover {
+        transform: none;
+    }
+
+    .projects__title {
+        font-size: 29px;
+    }
+
+    .projects__description {
+        padding: 0 16px;
+    }
+
+    .skills__list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project {
+        padding: 20px;
+    }
+
+    .learning {
+        padding: 20px;
+    }
+
+    .contact__title {
+        font-size: 25px;
+    }
+
+    .contact__methods {
+        margin: 32px 0;
+    }
+
+    .contact__methods li {
+        width: 130px;
+        height: 115px;
+        margin: 8px;
+    }
+
+    .footer {
+        padding: 36px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
