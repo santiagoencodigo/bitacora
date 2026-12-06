@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - Bitácora Santiago</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+
+    <nav class="py-3" style="background-color: var(--bg-body); border-bottom: 1px solid var(--border-color);">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between">
+            <div>
+                <a href="./index.html" style="color: var(--text-main); text-decoration: none; margin-right: 20px; font-weight: 600;"><i class="bi bi-arrow-left"></i> Volver</a>
+                <a href="https://santiagoencodigo.github.io/bitacora/" style="color: var(--text-main); text-decoration: none; font-weight: 600;"><i class="bi bi-journal-bookmark"></i> Bitácora</a>
+            </div>
+            <div class="d-flex align-items-center">
+                <i class="bi bi-sun-fill me-2 theme-icon"></i>
+                <div class="form-check form-switch mb-0 me-3">
+                    <input class="form-check-input" type="checkbox" id="themeSwitch" style="cursor: pointer;">
+                </div>
+                <i class="bi bi-moon-fill theme-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="search-card animated-border" style="max-width: 900px;">
+            <div class="d-flex align-items-center mb-4 flex-wrap gap-3">
+                <a href="./index.html">
+                    <img src="https://www.google.com/logos/doodles/2021/muhammad-al-fayturis-85th-birthday-6753651837109143-2x.png" alt="Logo" style="height: 60px; width: auto;">
+                </a>
+                <form action="./results.html" method="GET" class="flex-grow-1 position-relative">
+                    <div class="main-input-container">
+                        <i class="bi bi-search text-muted ms-3 me-2 fs-5"></i>
+                        <input type="text" name="q" id="search-query-display" value="" autocomplete="off" placeholder="Buscar...">
+                        <button type="submit" class="btn btn-link p-0 me-3" style="color: var(--text-main);"><i class="bi bi-arrow-right-circle-fill fs-4"></i></button>
+                    </div>
+                    <ul id="autocomplete-list" class="autocomplete-items"></ul>
+                </form>
+            </div>
+            
+            <div class="search-tabs-container">
+                <a href="./results.html?q=" id="link-todos" class="active"><i class="bi bi-list-ul"></i> Todos</a>
+                <a href="./imagenes.html?q=" id="link-imagenes"><i class="bi bi-images"></i> Imágenes</a>
+            </div>
+        </div>
+
+        <p class="mb-4 px-3" id="results-count" style="color: var(--text-muted); font-style: italic; font-size: 18px;"></p>
+        <div id="results-container"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./data.js"></script>
+    <script>
+        // Tema
+        const themeSwitch = document.getElementById('themeSwitch');
+        const htmlElement = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.setAttribute('data-bs-theme', 'dark');
+            if(themeSwitch) themeSwitch.checked = true;
+        }
+        if (themeSwitch) {
+            themeSwitch.addEventListener('change', function() {
+                if (this.checked) {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+
+        const normalize = (text) => text ? text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() : "";
+        
+        // Búsqueda Mejorada con Alias
+        function buscarProyectos(queryText, limite = 15) {
+            if (!queryText || queryText.trim() === "") return baseDatosProyectos.slice(0, limite);
+            const query = normalize(queryText);
+            const queryTokens = query.split(' ').filter(t => t.length > 0);
+            
+            return baseDatosProyectos.map(proyecto => {
+                let puntaje = 0;
+                const titleNorm = normalize(proyecto.title);
+                if (titleNorm === query) puntaje += 300;
+                else if (titleNorm.includes(query)) puntaje += 100;
+                if (proyecto.keywords.includes(query)) puntaje += 200;
+                proyecto.keywords.forEach(kw => { if (kw.includes(query)) puntaje += 50; });
+                if (proyecto.aliases) {
+                    if (proyecto.aliases.some(alias => normalize(alias) === query)) puntaje += 250;
+                    proyecto.aliases.forEach(alias => { if (normalize(alias).includes(query)) puntaje += 80; });
+                }
+                queryTokens.forEach(token => {
+                    if (titleNorm.includes(token)) puntaje += 20;
+                    proyecto.keywords.forEach(kw => { if (kw.includes(token)) puntaje += 10; });
+                    if (proyecto.aliases) proyecto.aliases.forEach(alias => { if (normalize(alias).includes(token)) puntaje += 15; });
+                });
+                return { proyecto, puntaje };
+            })
+            .filter(item => item.puntaje > 0)
+            .sort((a, b) => b.puntaje - a.puntaje)
+            .map(item => item.proyecto)
+            .slice(0, limite);
+        }
+
+        // Lógica de Resultados
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawQuery = urlParams.get('q') || '';
+        const searchInputDisplay = document.getElementById('search-query-display');
+        const autocompleteList = document.getElementById('autocomplete-list');
+        const resultsContainer = document.getElementById('results-container');
+        const resultsCount = document.getElementById('results-count');
+
+        document.getElementById('link-todos').href = `./results.html?q=${encodeURIComponent(rawQuery)}`;
+        document.getElementById('link-imagenes').href = `./imagenes.html?q=${encodeURIComponent(rawQuery)}`;
+
+        if (searchInputDisplay) { searchInputDisplay.value = rawQuery; }
+
+        // Autocompletado
+        if (searchInputDisplay && autocompleteList) {
+            searchInputDisplay.addEventListener('input', function() {
+                const val = this.value;
+                autocompleteList.innerHTML = '';
+                if (!val) { autocompleteList.style.display = 'none'; return; }
+                const matches = buscarProyectos(val, 6);
+                if (matches.length > 0) {
+                    autocompleteList.style.display = 'block';
+                    matches.forEach(match => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+                            <a href="${match.url}" target="_blank">
+                                <img src="${match.image}" alt="${match.title}" class="autocomplete-thumbnail">
+                                <span class="suggestion-text">${match.title}</span>
+                            </a>
+                        `;
+                        autocompleteList.appendChild(li);
+                    });
+                } else {
+                    autocompleteList.style.display = 'none';
+                }
+            });
+            document.addEventListener('click', function(e) {
+                if (e.target !== searchInputDisplay && e.target !== autocompleteList && !autocompleteList.contains(e.target)) {
+                    autocompleteList.style.display = 'none';
+                }
+            });
+        }
+
+        const resultados = buscarProyectos(rawQuery);
+
+        if (resultados.length > 0) {
+            resultsCount.innerHTML = rawQuery ? `Aproximadamente ${resultados.length} resultados para "<strong>${rawQuery}</strong>"` : `Mostrando 15 proyectos recomendados.`;
+            
+            resultados.forEach(res => {
+                const div = document.createElement('div');
+                div.className = 'result-item result-layout animated-border';
+                div.innerHTML = `
+                    <div class="result-image-wrapper">
+                        <img src="${res.image}" alt="${res.title}" class="result-thumbnail">
+                    </div>
+                    <div>
+                        <div class="result-url">${res.url}</div>
+                        <a href="${res.url}" class="result-title" target="_blank">${res.title}</a>
+                        <div class="result-desc">${res.description}</div>
+                    </div>
+                `;
+                resultsContainer.appendChild(div);
+            });
+        } else {
+            resultsCount.innerHTML = `No se encontraron resultados para "<strong>${rawQuery}</strong>"`;
+            
+            const sugerencias = [
+                { titulo: "💻 Tecnologías", palabras: ["JavaScript", "HTML", "CSS", "Bootstrap", "Python", "Git", "UML"] },
+                { titulo: "🎓 Conceptos ADSO", palabras: ["RUP", "Scrum", "Requisitos", "Algoritmia", "TGS", "Clínica Dental"] },
+                { titulo: "🚀 Proyectos", palabras: ["AnimeShop", "Mokepon", "Google Clone", "Okini", "Portafolio"] },
+                { titulo: "📚 Trimestres", palabras: ["Trimestre 1", "Trimestre 2", "Trimestre 3", "Trimestre 4"] }
+            ];
+
+            let sugerenciasHTML = '';
+            sugerencias.forEach(cat => {
+                sugerenciasHTML += `
+                    <div class="mb-3">
+                        <h6 style="font-weight: bold; color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">${cat.titulo}</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            ${cat.palabras.map(p => `<a href="./results.html?q=${encodeURIComponent(p)}" class="suggestion-pill">${p}</a>`).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            resultsContainer.innerHTML = `
+                <div class="alert animated-border" style="background-color: var(--bg-input); border: 2px solid var(--border-color); color: var(--text-main); border-radius: 20px; padding: 30px; box-shadow: var(--shadow-card);">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-search" style="font-size: 40px; color: var(--text-muted); margin-bottom: 15px; display: block;"></i>
+                        <h3 style="font-weight: bold;">Ups, no hay resultados</h3>
+                        <p style="color: var(--text-muted);">Prueba buscando alguna de estas ideas:</p>
+                    </div>
+                    ${sugerenciasHTML}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

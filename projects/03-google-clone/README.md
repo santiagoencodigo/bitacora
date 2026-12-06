@@ -2,9 +2,9 @@
 
 <h1 id ="Clon-Google-Title" style="text-align:center;">Curso Práctico de HTML y CSS</h1>
 
-* [Proyecto](https://santiagoencodigo.github.io/desarrollo-web-profesional/pages/02-google-clone/index.html "Clon de Google By Santiagoencodigo")
+* [Proyecto](https://santiagoencodigo.github.io/bitacora/projects/03-google-clone/index.html "Clon de Google By Santiagoencodigo")
 
-* [Readme Principal](https://github.com/santiagoencodigo/desarrollo-web-profesional "Repo Desarrollo Web")
+* [Bitácora Principal](https://santiagoencodigo.github.io/bitacora/ "Bitácora de Santiagoencodigo")
 
 <img src = "../../assets/img/proyectos/04-google-clone.png"/>
 

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Imágenes - Bitácora Santiago</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./main.css">
+    
+    <style>
+        /* Feed Masonry Estilo Pinterest */
+        .masonry-grid {
+            column-count: 2; column-gap: 12px; padding: 20px 0;
+            max-width: 1400px; margin: 0 auto;
+        }
+        @media (min-width: 576px) { .masonry-grid { column-count: 3; column-gap: 15px; } }
+        @media (min-width: 992px) { .masonry-grid { column-count: 4; column-gap: 20px; } }
+        @media (min-width: 1400px) { .masonry-grid { column-count: 5; column-gap: 20px; } }
+
+        .masonry-item {
+            break-inside: avoid; margin-bottom: 12px; position: relative;
+            border-radius: 15px; overflow: hidden; display: block;
+            background-color: var(--hover-bg); box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: fadeInScale 0.5s ease forwards; opacity: 0; transform: scale(0.95);
+        }
+        @media (min-width: 992px) { .masonry-item { margin-bottom: 20px; } }
+        @keyframes fadeInScale { to { opacity: 1; transform: scale(1); } }
+
+        .masonry-item img { width: 100%; display: block; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+        .ratio-tall img { aspect-ratio: 3/4; }
+        .ratio-wide img { aspect-ratio: 16/9; }
+        .ratio-square img { aspect-ratio: 1/1; }
+        .masonry-item:hover img { transform: scale(1.08); }
+
+        .masonry-info {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 25px 15px 15px 15px; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+            color: #ffffff; opacity: 0; transition: opacity 0.3s ease;
+            font-family: 'Playfair Display', serif; pointer-events: none;
+        }
+        .masonry-item:hover .masonry-info { opacity: 1; }
+        .masonry-title { margin: 0; font-weight: 700; font-size: 16px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); line-height: 1.2; }
+        .masonry-category { font-size: 11px; opacity: 0.9; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; display: block; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+    <nav class="py-3" style="background-color: var(--bg-body); border-bottom: 1px solid var(--border-color);">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between">
+            <div>
+                <a href="./index.html" style="color: var(--text-main); text-decoration: none; margin-right: 20px; font-weight: 600;"><i class="bi bi-arrow-left"></i> Volver</a>
+                <a href="https://santiagoencodigo.github.io/bitacora/" style="color: var(--text-main); text-decoration: none; font-weight: 600;"><i class="bi bi-journal-bookmark"></i> Bitácora</a>
+            </div>
+            <div class="d-flex align-items-center">
+                <i class="bi bi-sun-fill me-2 theme-icon"></i>
+                <div class="form-check form-switch mb-0 me-3">
+                    <input class="form-check-input" type="checkbox" id="themeSwitch" style="cursor: pointer;">
+                </div>
+                <i class="bi bi-moon-fill theme-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="search-card animated-border" style="max-width: 900px;">
+            <div class="d-flex align-items-center mb-4 flex-wrap gap-3">
+                <a href="./index.html">
+                    <img src="https://www.google.com/logos/doodles/2021/muhammad-al-fayturis-85th-birthday-6753651837109143-2x.png" alt="Logo" style="height: 60px; width: auto;">
+                </a>
+                <form action="./imagenes.html" method="GET" class="flex-grow-1 position-relative">
+                    <div class="main-input-container">
+                        <i class="bi bi-search text-muted ms-3 me-2 fs-5"></i>
+                        <input type="text" name="q" id="search-query-display" value="" autocomplete="off" placeholder="Buscar imágenes...">
+                        <button type="submit" class="btn btn-link p-0 me-3" style="color: var(--text-main);"><i class="bi bi-arrow-right-circle-fill fs-4"></i></button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="search-tabs-container">
+                <a href="./results.html?q=" id="link-todos"><i class="bi bi-list-ul m-2"></i> Todos</a>
+                <a href="./imagenes.html?q=" id="link-imagenes" class="active"><i class="link-todos bi bi-images"></i> Imágenes</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-3 text-center">
+        <p id="results-count" style="color: var(--text-muted); font-style: italic; font-size: 18px;"></p>
+    </div>
+
+    <div class="container-fluid px-4">
+        <div class="masonry-grid" id="images-container"></div>
+        <div id="suggestions-container" style="display: none; max-width: 900px; margin: 0 auto;"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./data.js"></script>
+    <script>
+        // Tema
+        const themeSwitch = document.getElementById('themeSwitch');
+        const htmlElement = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.setAttribute('data-bs-theme', 'dark');
+            if(themeSwitch) themeSwitch.checked = true;
+        }
+        if (themeSwitch) {
+            themeSwitch.addEventListener('change', function() {
+                if (this.checked) {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+
+        const normalize = (text) => text ? text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() : "";
+        
+        // Misma Lógica de Búsqueda
+        function buscarProyectos(queryText, limite = 30) {
+            if (!queryText || queryText.trim() === "") return baseDatosProyectos.slice(0, 30);
+            const query = normalize(queryText);
+            const queryTokens = query.split(' ').filter(t => t.length > 0);
+            
+            return baseDatosProyectos.map(proyecto => {
+                let puntaje = 0;
+                const titleNorm = normalize(proyecto.title);
+                if (titleNorm === query) puntaje += 300;
+                else if (titleNorm.includes(query)) puntaje += 100;
+                if (proyecto.keywords.includes(query)) puntaje += 200;
+                proyecto.keywords.forEach(kw => { if (kw.includes(query)) puntaje += 50; });
+                if (proyecto.aliases) {
+                    if (proyecto.aliases.some(alias => normalize(alias) === query)) puntaje += 250;
+                    proyecto.aliases.forEach(alias => { if (normalize(alias).includes(query)) puntaje += 80; });
+                }
+                queryTokens.forEach(token => {
+                    if (titleNorm.includes(token)) puntaje += 20;
+                    proyecto.keywords.forEach(kw => { if (kw.includes(token)) puntaje += 10; });
+                    if (proyecto.aliases) proyecto.aliases.forEach(alias => { if (normalize(alias).includes(token)) puntaje += 15; });
+                });
+                return { proyecto, puntaje };
+            })
+            .filter(item => item.puntaje > 0)
+            .sort((a, b) => b.puntaje - a.puntaje)
+            .map(item => item.proyecto)
+            .slice(0, limite);
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawQuery = urlParams.get('q') || '';
+        const searchInputDisplay = document.getElementById('search-query-display');
+        const imagesContainer = document.getElementById('images-container');
+        const suggestionsContainer = document.getElementById('suggestions-container');
+        const resultsCount = document.getElementById('results-count');
+
+        document.getElementById('link-todos').href = `./results.html?q=${encodeURIComponent(rawQuery)}`;
+        document.getElementById('link-imagenes').href = `./imagenes.html?q=${encodeURIComponent(rawQuery)}`;
+
+        if (searchInputDisplay) { searchInputDisplay.value = rawQuery; }
+
+        const resultados = buscarProyectos(rawQuery, 30);
+
+        if (resultados.length > 0) {
+            resultsCount.innerHTML = rawQuery 
+                ? `Galería visual para "<strong>${rawQuery}</strong>" (${resultados.length} imágenes)` 
+                : `Explorando la galería visual (${resultados.length} imágenes)`;
+            
+            // Array de proporciones para hacer el feed artístico
+            const ratios = ['ratio-tall', 'ratio-wide', 'ratio-square', 'ratio-tall', 'ratio-square'];
+
+            resultados.forEach((res, index) => {
+                const a = document.createElement('a');
+                a.href = res.url;
+                a.target = "_blank";
+                const randomRatio = ratios[Math.floor(Math.random() * ratios.length)];
+                a.className = `masonry-item ${randomRatio}`;
+                a.style.animationDelay = `${(index % 10) * 0.05}s`; 
+                
+                a.innerHTML = `
+                    <img src="${res.image}" alt="${res.title}" loading="lazy">
+                    <div class="masonry-info">
+                        <h5 class="masonry-title">${res.title}</h5>
+                        <span class="masonry-category">${res.category}</span>
+                    </div>
+                `;
+                imagesContainer.appendChild(a);
+            });
+
+        } else {
+            imagesContainer.style.display = 'none';
+            suggestionsContainer.style.display = 'block';
+            resultsCount.innerHTML = `No se encontraron imágenes para "<strong>${rawQuery}</strong>"`;
+
+            const sugerencias = [
+                { titulo: "💻 Lenguajes y Tecnologías", palabras: ["JavaScript", "HTML", "CSS", "Bootstrap", "Python", "Git", "UML"] },
+                { titulo: "🎓 Conceptos ADSO", palabras: ["RUP", "Scrum", "Requisitos", "Algoritmia", "TGS", "Clínica Dental"] },
+                { titulo: "🚀 Proyectos", palabras: ["AnimeShop", "Mokepon", "Google Clone", "Okini", "Mobile First", "Maquetación"] },
+                { titulo: "📚 Trimestres", palabras: ["Trimestre 1", "Trimestre 2", "Trimestre 3", "Trimestre 4"] }
+            ];
+
+            let sugerenciasHTML = '';
+            sugerencias.forEach(categoria => {
+                sugerenciasHTML += `
+                    <div class="mb-4">
+                        <h6 style="font-family: 'Playfair Display', serif; font-weight: bold; font-size: 18px; color: var(--text-main); margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">
+                            ${categoria.titulo}
+                        </h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            ${categoria.palabras.map(palabra => `
+                                <a href="./imagenes.html?q=${encodeURIComponent(palabra)}" class="suggestion-pill">
+                                    ${palabra}
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            suggestionsContainer.innerHTML = `
+                <div class="alert mt-2 animated-border" style="background-color: var(--bg-input); border: 2px solid var(--border-color); color: var(--text-main); border-radius: 20px; padding: 40px; box-shadow: var(--shadow-card);">
+                    <div class="text-center mb-5">
+                        <i class="bi bi-images" style="font-size: 50px; color: var(--text-muted); margin-bottom: 15px; display: block;"></i>
+                        <h3 style="font-family: 'Playfair Display', serif; font-weight: bold; font-size: 28px;">Ups, no hay imágenes de eso</h3>
+                        <p style="font-size: 16px; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                            No encontramos coincidencias visuales para "<strong>${rawQuery}</strong>". Pero puedes explorar nuestra galería haciendo clic en alguna de estas ideas:
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        ${sugerenciasHTML}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

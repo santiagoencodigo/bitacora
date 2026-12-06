@@ -1,220 +1,192 @@
-/* * {
-    margin:0;
-    padding:0;
-} */
-
-/* La etiqueta * en CSS define las propiedades 
-de estilo en TODOS LOS ELEMENTOS en el HTML */
-
-/* Para este proyecto no la necesitamos asi que: */
-
-body { /* Es el padre de todo el contenido en el HTML */
-    margin:0;
-    padding:0;
-       /* Los navegadores cuando inician nos dan ciertos estilos por defecto por lo que
-       les da cierto margin y cierto padding (Esto podemos mirarlo en las DEV TOOLS)  */
-    font-size:13px;
-        /* Tamaño de la letra */
-    font-family:Arial, Helvetica, sans-serif;
-        /* Fuente de la letra */
-    background-color: #fefff2;
+/* Variables de Entorno */
+:root, [data-bs-theme="light"] {
+    --bg-body: #f8f9fa;
+    --bg-input: #ffffff;
+    --text-main: #111111;
+    --text-muted: #666666;
+    --border-color: #e0e0e0;
+    --hover-bg: #f0f0f0;
+    --footer-bg: #111111;
+    --footer-text: #a0a0a0; /* Gris bonito para el footer */
+    --modal-bg: #ffffff;
+    --link-normal: #969696; /* Morado Oscuro */
+    --link-hover: #606060; /* Rojo Vino Tinto Oscuro */
+    --shadow-card: 0 10px 40px rgba(0,0,0,0.08);
 }
 
-a {
-    text-decoration:none; /* De forma global no quiero que ninguna etiqueta A tenga subrayado por debajo. */
-    cursor:pointer;
+[data-bs-theme="dark"] {
+    --bg-body: #0a0a0a;
+    --bg-input: #161616;
+    --text-main: #f1f1f1;
+    --text-muted: #aaaaaa;
+    --border-color: #c8c8c8;
+    --hover-bg: #2a2a2a;
+    --footer-bg: #000000;
+    --footer-text: #a0a0a0;
+    --modal-bg: #161616;
+    --link-normal: #474747;
+    --link-hover: #606060;
+    --shadow-card: 0 10px 40px rgba(255,255,255,0.03);
 }
 
-header {
-    width:100%; /* El header se encuentra en todo el width de la pantalla */
-    height:60px; 
+/* Forzar fuente de periódico en TODO */
+*, *::before, *::after, body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, input, button, select, textarea, .btn, .modal-content, .navbar, .form-control {
+    font-family: 'Playfair Display', Georgia, serif !important;
 }
 
-/* Gracias al HTML semantico podemos ubicar dentro de header la etiqueta 
-NAV sin problemas porque tenemos una ruta especifica evitando
-modificar el estilo de otra propiedad con la misma dirección o referencia. */
-
-header nav {
-    display:flex; /* Esto lo hacemos para poder justificar*/
-    justify-content:flex-end; /* Posiciona los elementos a la derecha */
-    height: inherit;
-
+body {
+    margin: 0; padding: 0; font-size: 17px;
+    background-color: var(--bg-body); color: var(--text-main);
+    height: 100vh; display: flex; flex-direction: column;
+    transition: background-color 0.4s, color 0.4s;
 }
 
-header nav .nav-right-section { /* Con esto aseguramos una referencia más precisa. */
-    width: 250px; /* Tiene un tamaño por defecto este elemento.*/
+a { text-decoration: none; cursor: pointer; color: var(--link-normal); transition: color 0.3s ease; }
+a:hover { color: var(--link-hover); }
 
-    height: auto; /* Por como el elemento padre (header) tiene un height, lo dejamos
-                        en auto para se adapte sólo a este tamaño.*/
-
-    display: flex; /* Lo agregamos para poder definir el posicionamiento ahora de cada
-                         elemento en la lista UL haciendolos unos al lado de otros.*/
-
-    list-style:none; /* Nos quita los estilos de lista (Los puntos de lista) */        
-    justify-content: center;
-    align-items: center; /* Alinea cada uno de los elementos para que no se quede arriba*/
+#link-todos, #link-imagenes {
+    margin:30px;
+    border:1px solid;
+    border-radius:10px;
+    padding: 20px;
+    justify-content:center;
+    align-items:center;
 }
 
-    /* Ahora los elementos NAV estan todos juntos, sin separación por lo que: */
-
-nav .nav-right-section a { /* Por HTML semantico fue facil encontrar este elemento*/
-    margin-right: 10px;
-    color: #000000;
-}
-    /* Ahora para las imagenes ICON */
-nav .nav-right-section .menu-icon {
-    background-image:url("https://static.thenounproject.com/png/756729-200.png"); /* Enlace de la imagen */
-    background-repeat:no-repeat; /* Para evitar que se repita esta IMAGEN al tratar de llenar el espacio*/
-    background-position: center; /* Quiero que la imagen este al centro */
-    background-size:contain; /* Para que tome el tamaño de mi contenedor */
-    width: 25px; /* Ancho de la imagen */
-    height: 25px; /* Alto de la imagen */
+#link-todos, #link-imagenes:hover {
+    background-color: var(--hover-bg);
+    border-color: var(--link-hover);
+    color: var(--link-hover);
 }
 
-    /* Imagen PHOTO-Profile-User */
+/* Animación de Borde */
+.animated-border { position: relative; overflow: hidden; border-radius: inherit; }
+.animated-border::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+    background: var(--text-main); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.4s cubic-bezier(0.25, 1, 0.5, 1); pointer-events: none; z-index: 10;
+}
+.animated-border:hover::before, .animated-border:focus-within::before { clip-path: inset(0 0 0 0); }
 
-nav .nav-right-section img {
-    border-radius:50%; /* Hace circular esa imagen */
-    margin-left:10px; /* Separación de esta imagen photo user profile con la ICON*/
-    width: 32px;
-    height: 32px;
+/* HEADER */
+header { width: 100%; height: 70px; padding: 15px; }
+header nav { display: flex; justify-content: flex-end; height: inherit; }
+header nav .nav-right-section { display: flex; list-style: none; justify-content: center; align-items: center; margin: 0; padding: 0; }
+nav .nav-right-section a { margin-right: 15px; color: var(--text-main); font-weight: 600; font-size: 16px; }
+nav .nav-right-section a:hover { color: var(--link-hover); }
+nav .nav-right-section .menu-icon { background-image: url("https://static.thenounproject.com/png/756729-200.png"); filter: var(--icon-filter, none); background-repeat: no-repeat; background-position: center; background-size: contain; width: 25px; height: 25px; margin-right: 15px; }
+nav .nav-right-section img { border-radius: 50%; margin-left: 5px; width: 32px; height: 32px; }
+.theme-icon { color: var(--text-main); font-size: 16px; }
+
+/* MAIN & DOODLE */
+main { flex: 1; margin-top: 6vh; text-align: center; display: flex; flex-direction: column; align-items: center; }
+main .main-logo { width: 100%; max-width: 800px; margin: 0 auto 30px auto; }
+main .main-logo img { width: 100%; max-width: 750px; height: auto; border-radius: 15px; }
+
+/* TARJETA MODERNA */
+.search-card {
+    margin:0px;
+    background-color: var(--bg-input);
+    padding: 30px; border-radius: 28px;
+    box-shadow: var(--shadow-card); border: 1px solid var(--border-color);
+    width: 100%; max-width: 750px; margin: 0 auto 30px auto;
+    transition: background-color 0.4s, border-color 0.4s;
 }
 
-main {
-    margin-top:150px; /* Espacio para separarlo de la etiqueta header*/
-    text-align:center; /* Alinear todos los items al centro */
-}
-
-main .main-logo {
-    width:544px;
-    margin:0 auto; /* Toma el porcentaje de espacio que le queda del contenedor padre y se ajusta automaticamente hacia el centro */
-    margin-bottom: 35px;
-}
-
-main .main-logo img{
-    width:404px;
-    height:184px;
-}
-
-/* Estilos para contenedor padre del INPUT */
-
-main .main-input {
-    width:530px;
-    margin:0 auto;   
-    margin-bottom:35px;
-}
-
-/* Estilos para el INPUT de busqueda */
-
+main .main-input { width: 100%; position: relative; margin-bottom: 20px; }
 main .main-input-container {
-    width: 525px;  
-    border-radius:100px; /* Nos permite agregarle un toque circular al input */
-    border:1px solid #dfe1e5; /* Color del borde del input*/
-    display:flex;
-    justify-content: center;
+    width: 100%; border-radius: 50px; border: 2px solid var(--border-color);
+    display: flex; justify-content: center; align-items: center;
+    background-color: var(--bg-body); padding: 5px 10px; transition: background-color 0.3s, border-color 0.3s;
 }
-
 main .main-input input {
-    width:450px;
-    height:40px;
-    border:none; /* Quita el borde predeterminado del INPUT */
-    outline:none; /* Quita que al seleccionar el INPUT se haga un borde de color azul predeterminado*/
+    flex: 1; height: 50px; border: none; outline: none; font-size: 18px;
+    background: transparent; color: var(--text-main); padding: 0 15px;
+}
+main .main-input input::placeholder { color: var(--text-muted); }
+
+/* Botones */
+main .main-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+main .main-buttons button {
+    height: 45px; background-color: var(--hover-bg); 
+    border: 2px solid transparent; font-size: 16px; color: var(--text-main); 
+    border-radius: 12px; padding: 0 25px; cursor: pointer; transition: background-color 0.3s;
 }
 
-main .main-input-container:hover {
-    box-shadow: 0 1px 6px 0 #20212447; /*Agrega la sombra al input al pasar el cursor por encima*/
-    border-color: #dfe1e500; 
+/* Autocompletado */
+.autocomplete-items {
+    position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+    background-color: var(--bg-input); border: 2px solid var(--border-color);
+    border-radius: 20px; list-style-type: none; padding: 10px 0; margin: 0; display: none; z-index: 99;
+    box-shadow: var(--shadow-card); max-height: 350px; overflow-y: auto;
 }
-
-/* Estilos de imagenes a los laterales del INPUT */
-
-main .main-input .search-icon {
-    background-image:url("./search-icon.svg");
-    background-repeat:no-repeat;
-    background-position: center;
-    background-size: contain;
-    width:18px;
-    height:18;
+.autocomplete-items li { padding: 0; }
+.autocomplete-items li a {
+    display: flex; align-items: center; padding: 12px 20px;
+    color: var(--text-main); font-size: 17px; text-decoration: none; transition: background-color 0.3s;
 }
+.autocomplete-items li a:hover { background-color: var(--hover-bg); }
+.autocomplete-items .suggestion-text { flex: 1; text-align: left; }
+.autocomplete-thumbnail { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; margin-right: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
 
-main .main-input .micro-icon {
-    background-image:url("./micro-icon.svg");
-    background-repeat:no-repeat;
-    background-position: center;
-    background-size: contain;
-    width:18px;
-    height:18;
-    cursor:pointer;
+/* Tabs */
+.search-tabs-container { display: flex; justify-content: center; padding: 5px; border-radius: 12px; width: fit-content; margin: 20px; }
+.search-tabs a { color: var(--text-muted); font-size: 15px; text-decoration: none; display: flex; align-items: center; gap: 5px; padding: 8px 20px; border-radius: 8px; transition: all 0.3s; font-weight: 500; }
+.search-tabs a:hover { color: var(--text-main); }
+.search-tabs a.active { background-color: var(--bg-input); color: var(--text-main); box-shadow: 0 2px 10px rgba(0,0,0,0.1); font-weight: 700; }
+
+/* Resultados (Results.html) */
+.result-item { 
+    margin-bottom: 25px; padding: 20px; border-radius: 20px; 
+    border: 2px solid transparent; background-color: var(--bg-input);
+    box-shadow: var(--shadow-card); transition: all 0.3s ease; 
 }
+.result-layout { display: flex; align-items: flex-start; gap: 20px; }
+.result-image-wrapper { flex-shrink: 0; width: 120px; height: 120px; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.result-thumbnail { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.result-item:hover .result-thumbnail { transform: scale(1.1); }
+.result-url { color: var(--text-muted); font-size: 14px; margin-bottom: 5px; word-break: break-all; }
+.result-title { font-size: 24px; text-decoration: none; margin-bottom: 5px; display: block; font-weight: 700; }
+.result-desc { color: var(--text-main); font-size: 16px; line-height: 1.6; }
 
-/* Estilos botones abajo finalizando sección MAIN */
+/* Footer */
+footer { width: 100%; padding: 20px 0; background-color: var(--footer-bg); border-top: 1px solid var(--border-color); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+footer ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+footer ul li a { font-weight: 600; font-size: 20px; color: var(--footer-text); }
+footer ul li a:hover { color: var(--link-hover); }
 
-main .main-buttons{
-    width:530px;
-    margin:0 auto;
+/* Modal */
+.modal-content { border-radius: 20px; overflow: hidden; border: 2px solid var(--border-color); background-color: var(--modal-bg); color: var(--text-main); box-shadow: var(--shadow-card); }
+.modal-header { border-bottom: 1px solid var(--border-color); padding: 20px; }
+.modal-title { font-weight: 700; font-size: 24px; }
+.modal-body { padding: 20px; font-size: 17px; line-height: 1.7; }
+.modal-timer-bar { height: 4px; background-color: var(--link-hover); width: 100%; animation: timerShrink 5s linear forwards; }
+@keyframes timerShrink { from { width: 100%; } to { width: 0%; } }
+
+/* Píldoras de Sugerencia */
+.suggestion-pill {
+    display: inline-block; padding: 8px 20px;
+    background-color: transparent; border: 1px solid var(--border-color);
+    border-radius: 50px; color: var(--text-muted);
+    font-family: 'Lora', serif; font-size: 15px; font-weight: 500;
+    transition: all 0.3s ease; text-decoration: none;
 }
+.suggestion-pill:hover { background-color: var(--text-main); border-color: var(--text-main); color: var(--bg-body); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
 
-main .main-buttons div {
-    display:inline-block; /* Esto junta un button al lado del otro por el elemento padre*/
+/* Responsividad */
+@media (min-width: 768px) {
+    footer { flex-direction: row; justify-content: space-between; padding: 20px 40px; }
+    footer ul { justify-content: flex-start; }
+    footer .footer-center { justify-content: center; }
+    footer .footer-right { justify-content: flex-end; }
 }
-
-main .main-buttons button{
-    height:36px;
-    background-color:#f2f2f2;
-    border:0; /* Se le quita el borde que tiene por defecto*/
-    font-size:14px;
-    color: #5f6368;
-    border-radius:5px;
-    padding:0px 15px; /*Espacio Interno de los elementos con su contenedor padre*/
-    margin-right:15px; /* Separación de un elemento con el otro*/
+@media (max-width: 576px) {
+    main { margin-top: 4vh; }
+    main .main-logo img { max-width: 90%; }
+    .search-card { padding: 20px 15px; border-radius: 20px; }
+    .result-layout { flex-direction: column; align-items: center; text-align: center; }
+    .result-image-wrapper { width: 100%; height: 200px; margin-bottom: 15px; }
+    footer ul li a { font-size: 16px; }
 }
-
-main .main-buttons button:hover{
-    border:1px solid #c6c6c6;
-    box-shadow: 0 1px 1px 0px #000005;
-}
-
-/* Estilos del Footer */
-
-footer {
-    width:100%;
-    height:50px;
-    position:absolute; /*Aseguramos que el footer se quede todo el tiempo debajo de la pagina*/
-    bottom:0px; /* Aseguramos otra vez*/
-
-    /* GRID */
-
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    
-    align-items: center;
-    font-size:13px;
-    background-color:#bbc975;
-    border-top:1px solid #2a01f8;
-}
-
-footer ul{
-    margin:10px;
-    list-style: none;
-    display:flex;
-    padding-left:0;
-}
-
-/* Posicionamiento de cada uno de los enlaces */
-
-footer .footer-left{
-    justify-self: left;
-}
-
-footer .footer-center{
-    justify-self: center;
-}
-
-footer .footer-right{
-    justify-self: right;
-}
-
-footer ul li a {
-    margin:10px;
-    color:#2a01f8;
-}
+[data-bs-theme="dark"] nav .nav-right-section .menu-icon { filter: invert(1); }
