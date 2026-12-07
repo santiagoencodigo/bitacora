@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fondo de prueba - Opción 3: Formas geométricas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-body: #f5f5f4; --text-main: #1c1917; --card-bg: rgba(255,255,255,.80); --border: #d6d3d1; }
+        [data-bs-theme="dark"] { --bg-body: #0c0a09; --text-main: #f5f5f4; --card-bg: rgba(28,25,23,.80); --border: #44403c; }
+
+        html { background-color: var(--bg-body); }
+        body { margin: 0; background: transparent; color: var(--text-main); font-family: 'Playfair Display', serif;
+               min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+
+        /* Fondo de particulas */
+        #particles-js { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+
+        /* Contenido de ejemplo */
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 40px;
+                width: min(90vw, 560px); text-align: center; backdrop-filter: blur(6px); }
+        .card h1 { margin: 0 0 8px; font-size: 28px; }
+        .card p { margin: 0 0 24px; opacity: .75; }
+        .buscador { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; margin-bottom: 24px; }
+        .buscador input { flex: 1; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
+        button { cursor: pointer; font: inherit; color: inherit; background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 8px 20px; }
+        button:hover { background: var(--border); }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <div class="card">
+        <h1>Opción 3: Formas geométricas</h1>
+        <p>Fondo de prueba. Cambia entre modo claro y oscuro.</p>
+        <div class="buscador"><input type="text" placeholder="Buscar..."></div>
+        <button id="toggle">Cambiar tema</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.9.1/tsparticles.bundle.min.js"></script>
+    <script>
+        function buildOptions(theme) {
+            const dark = theme === "dark";
+            const tone = dark ? "#e5e7eb" : "#1f2937";
+            return {
+                fullScreen: { enable: false },
+                background: { color: "transparent" },
+                fpsLimit: 60,
+                detectRetina: true,
+                interactivity: { events: { resize: { enable: true } } },
+                particles: {
+                    number: { value: window.innerWidth < 768 ? 15 : 30, density: { enable: true } },
+                    color: { value: tone },
+                    shape: { type: ["triangle", "square"] },
+                    fill: { enable: false },
+                    stroke: { width: 2, color: { value: tone } },
+                    opacity: { value: dark ? 0.6 : 0.5 },
+                    size: { value: { min: 20, max: 48 } },
+                    rotate: { value: { min: 0, max: 360 }, direction: "random", animation: { enable: true, speed: 3, sync: false } },
+                    links: { enable: false },
+                    move: { enable: true, speed: 0.8, direction: "none", straight: false, outModes: { default: "out" } },
+                },
+            };
+        }
+
+        const getTheme = () => document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
+        let contenedor = null;
+
+        async function iniciar() {
+            try {
+                await loadFull(tsParticles); // registra formas, brillos, rotacion, etc.
+                if (contenedor) contenedor.destroy();
+                contenedor = await tsParticles.load({ id: "particles-js", options: buildOptions(getTheme()) });
+            } catch (e) { console.error("tsParticles:", e); }
+        }
+
+        // Boton de tema
+        document.getElementById("toggle").addEventListener("click", () => {
+            document.documentElement.setAttribute("data-bs-theme", getTheme() === "dark" ? "light" : "dark");
+        });
+        // Regenera las particulas cuando cambia data-bs-theme
+        new MutationObserver(iniciar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
+
+        iniciar();
+    </script>
+</body>
+</html>

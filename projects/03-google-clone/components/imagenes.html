@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galería de Imágenes - Bitácora Santiago</title>
+    <title>Galería - Bitácora Santiago</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="./main.css">
+
+    <!-- ====== FAVICON Y APPLE TOUCH ====== -->
+    <link rel="icon" type="image/jpeg" href="../../../assets/img/icons/01-mi-yo-creado-por-paint.jpg" />
+    <link rel="apple-touch-icon" href="../../../assets/img/icons/01-mi-yo-creado-por-paint.jpg">
     
     <style>
         /* Feed Masonry Estilo Pinterest */
@@ -25,6 +29,7 @@
             border-radius: 15px; overflow: hidden; display: block;
             background-color: var(--hover-bg); box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             animation: fadeInScale 0.5s ease forwards; opacity: 0; transform: scale(0.95);
+            border: 1px solid var(--border-color);
         }
         @media (min-width: 992px) { .masonry-item { margin-bottom: 20px; } }
         @keyframes fadeInScale { to { opacity: 1; transform: scale(1); } }
@@ -47,11 +52,12 @@
     </style>
 </head>
 <body>
+    <div id="particles-js"></div>
 
-    <nav class="py-3" style="background-color: var(--bg-body); border-bottom: 1px solid var(--border-color);">
+    <nav class="py-3" style="z-index: 10; position: relative;">
         <div class="container d-flex flex-wrap align-items-center justify-content-between">
             <div>
-                <a href="./index.html" style="color: var(--text-main); text-decoration: none; margin-right: 20px; font-weight: 600;"><i class="bi bi-arrow-left"></i> Volver</a>
+                <a href="../index.html" style="color: var(--text-main); text-decoration: none; margin-right: 20px; font-weight: 600;"><i class="bi bi-arrow-left"></i> Volver</a>
                 <a href="https://santiagoencodigo.github.io/bitacora/" style="color: var(--text-main); text-decoration: none; font-weight: 600;"><i class="bi bi-journal-bookmark"></i> Bitácora</a>
             </div>
             <div class="d-flex align-items-center">
@@ -65,13 +71,13 @@
     </nav>
 
     <div class="container mt-4">
-        <div class="search-card animated-border" style="max-width: 900px;">
-            <div class="d-flex align-items-center mb-4 flex-wrap gap-3">
-                <a href="./index.html">
-                    <img src="https://www.google.com/logos/doodles/2021/muhammad-al-fayturis-85th-birthday-6753651837109143-2x.png" alt="Logo" style="height: 60px; width: auto;">
+        <div class="search-header-wrapper">
+            <div class="search-header-top">
+                <a href="../index.html">
+                    <img id="theme-doodle" src="https://www.google.com/logos/doodles/2026/the-art-of-hip-hop-beat-making-6753651837111032.2-2xa.gif" alt="Logo" style="height: 60px; width: auto;">
                 </a>
-                <form action="./imagenes.html" method="GET" class="flex-grow-1 position-relative">
-                    <div class="main-input-container">
+                <form action="./imagenes.html" method="GET" class="flex-grow-1 position-relative main-input">
+                    <div class="main-input-container animated-border">
                         <i class="bi bi-search text-muted ms-3 me-2 fs-5"></i>
                         <input type="text" name="q" id="search-query-display" value="" autocomplete="off" placeholder="Buscar imágenes...">
                         <button type="submit" class="btn btn-link p-0 me-3" style="color: var(--text-main);"><i class="bi bi-arrow-right-circle-fill fs-4"></i></button>
@@ -79,26 +85,60 @@
                 </form>
             </div>
             
-            <div class="search-tabs-container">
-                <a href="./results.html?q=" id="link-todos"><i class="bi bi-list-ul m-2"></i> Todos</a>
-                <a href="./imagenes.html?q=" id="link-imagenes" class="active"><i class="link-todos bi bi-images"></i> Imágenes</a>
+            <div class="search-tabs">
+                <a href="./results.html?q=" id="link-todos"><i class="bi bi-list-ul"></i> Todos</a>
+                <a href="./imagenes.html?q=" id="link-imagenes" class="active"><i class="bi bi-images"></i> Imágenes</a>
             </div>
         </div>
     </div>
 
-    <div class="container mt-3 text-center">
+    <div class="container mt-4 text-center">
         <p id="results-count" style="color: var(--text-muted); font-style: italic; font-size: 18px;"></p>
     </div>
 
     <div class="container-fluid px-4">
         <div class="masonry-grid" id="images-container"></div>
         <div id="suggestions-container" style="display: none; max-width: 900px; margin: 0 auto;"></div>
+        
+        <!-- NUEVO: Contenedor para la paginación -->
+        <nav id="pagination-container" class="d-flex justify-content-center mt-4 mb-5 px-3"></nav>
     </div>
 
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.9.1/tsparticles.bundle.min.js"></script>
+    <script src="./data.js"></script>    
+
     <script>
-        // Tema
+        // --- TEMA Y PARTÍCULAS ---
+        function buildParticleOptions(theme) {
+            const dark = theme === "dark";
+            const tone = dark ? "#ffffff" : "#374151";
+            return {
+                fullScreen: { enable: false }, background: { color: "transparent" },
+                fpsLimit: 60, detectRetina: true,
+                interactivity: { events: { resize: { enable: true } } },
+                particles: {
+                    number: { value: window.innerWidth < 768 ? 45 : 90, density: { enable: true } },
+                    color: { value: tone }, shape: { type: "circle" },
+                    shadow: { enable: true, color: tone, blur: 14, offset: { x: 0, y: 0 } },
+                    opacity: { value: { min: 0.15, max: 0.9 }, animation: { enable: true, speed: 0.5, sync: false } },
+                    size: { value: { min: 2, max: 7 }, animation: { enable: true, speed: 1.5, sync: false } },
+                    links: { enable: false }, move: { enable: true, speed: 0.5, direction: "none", random: true, straight: false, outModes: { default: "out" } },
+                },
+            };
+        }
+        let particlesContainer = null;
+        async function initParticles() {
+            if (typeof tsParticles === 'undefined') return;
+            try {
+                await loadFull(tsParticles);
+                if (particlesContainer) particlesContainer.destroy();
+                const theme = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
+                particlesContainer = await tsParticles.load({ id: "particles-js", options: buildParticleOptions(theme) });
+            } catch (e) { console.error("tsParticles:", e); }
+        }
+
         const themeSwitch = document.getElementById('themeSwitch');
         const htmlElement = document.documentElement;
         if (localStorage.getItem('theme') === 'dark') {
@@ -116,15 +156,17 @@
                 }
             });
         }
+        initParticles();
+        new MutationObserver(initParticles).observe(htmlElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
 
+        // --- LÓGICA DE BÚSQUEDA Y PAGINACIÓN ---
         const normalize = (text) => text ? text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() : "";
         
-        // Misma Lógica de Búsqueda
-        function buscarProyectos(queryText, limite = 30) {
-            if (!queryText || queryText.trim() === "") return baseDatosProyectos.slice(0, 30);
+        // 1. Búsqueda sin límite para luego paginar
+        function buscarProyectos(queryText, limite = 1000) {
+            if (!queryText || queryText.trim() === "") return baseDatosProyectos;
             const query = normalize(queryText);
             const queryTokens = query.split(' ').filter(t => t.length > 0);
-            
             return baseDatosProyectos.map(proyecto => {
                 let puntaje = 0;
                 const titleNorm = normalize(proyecto.title);
@@ -149,34 +191,51 @@
             .slice(0, limite);
         }
 
+        // 2. Variables y estado
         const urlParams = new URLSearchParams(window.location.search);
         const rawQuery = urlParams.get('q') || '';
+        let currentPage = parseInt(urlParams.get('page')) || 1;
+        
+        const ITEMS_PER_PAGE = 20; // Límite de 20 imágenes
+        
         const searchInputDisplay = document.getElementById('search-query-display');
         const imagesContainer = document.getElementById('images-container');
         const suggestionsContainer = document.getElementById('suggestions-container');
         const resultsCount = document.getElementById('results-count');
+        const paginationContainer = document.getElementById('pagination-container');
 
         document.getElementById('link-todos').href = `./results.html?q=${encodeURIComponent(rawQuery)}`;
         document.getElementById('link-imagenes').href = `./imagenes.html?q=${encodeURIComponent(rawQuery)}`;
 
         if (searchInputDisplay) { searchInputDisplay.value = rawQuery; }
 
-        const resultados = buscarProyectos(rawQuery, 30);
+        // 3. Calcular Paginación
+        const todosLosResultados = buscarProyectos(rawQuery);
+        const totalResults = todosLosResultados.length;
+        const totalPages = Math.ceil(totalResults / ITEMS_PER_PAGE);
 
-        if (resultados.length > 0) {
+        if (currentPage > totalPages && totalPages > 0) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        const endIndex = startIndex + ITEMS_PER_PAGE;
+        const resultadosPaginados = todosLosResultados.slice(startIndex, endIndex);
+
+        // 4. Renderizar Resultados
+        if (totalResults > 0) {
             resultsCount.innerHTML = rawQuery 
-                ? `Galería visual para "<strong>${rawQuery}</strong>" (${resultados.length} imágenes)` 
-                : `Explorando la galería visual (${resultados.length} imágenes)`;
+                ? `Mostrando imágenes ${startIndex + 1}-${Math.min(endIndex, totalResults)} de ${totalResults} para "<strong>${rawQuery}</strong>"` 
+                : `Mostrando imágenes ${startIndex + 1}-${Math.min(endIndex, totalResults)} de ${totalResults}`;
             
-            // Array de proporciones para hacer el feed artístico
             const ratios = ['ratio-tall', 'ratio-wide', 'ratio-square', 'ratio-tall', 'ratio-square'];
 
-            resultados.forEach((res, index) => {
+            resultadosPaginados.forEach((res, index) => {
                 const a = document.createElement('a');
                 a.href = res.url;
                 a.target = "_blank";
                 const randomRatio = ratios[Math.floor(Math.random() * ratios.length)];
                 a.className = `masonry-item ${randomRatio}`;
+                // Retraso de animación basado en el índice de la página actual (0 a 19)
                 a.style.animationDelay = `${(index % 10) * 0.05}s`; 
                 
                 a.innerHTML = `
@@ -189,7 +248,27 @@
                 imagesContainer.appendChild(a);
             });
 
+            // 5. Renderizar Paginación
+            if (totalPages > 1) {
+                let paginationHTML = '<ul class="pagination flex-wrap justify-content-center">';
+                
+                const prevDisabled = currentPage === 1 ? 'disabled' : '';
+                paginationHTML += `<li class="page-item ${prevDisabled}"><a class="page-link" href="?q=${encodeURIComponent(rawQuery)}&page=${currentPage - 1}">Anterior</a></li>`;
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const active = currentPage === i ? 'active' : '';
+                    paginationHTML += `<li class="page-item ${active}"><a class="page-link" href="?q=${encodeURIComponent(rawQuery)}&page=${i}">${i}</a></li>`;
+                }
+
+                const nextDisabled = currentPage === totalPages ? 'disabled' : '';
+                paginationHTML += `<li class="page-item ${nextDisabled}"><a class="page-link" href="?q=${encodeURIComponent(rawQuery)}&page=${currentPage + 1}">Siguiente</a></li>`;
+
+                paginationHTML += '</ul>';
+                paginationContainer.innerHTML = paginationHTML;
+            }
+
         } else {
+            // Estado vacío (Sugerencias)
             imagesContainer.style.display = 'none';
             suggestionsContainer.style.display = 'block';
             resultsCount.innerHTML = `No se encontraron imágenes para "<strong>${rawQuery}</strong>"`;
@@ -234,6 +313,34 @@
                 </div>
             `;
         }
-    </script>
+
+        // --- DEFINICIÓN DE VARIABLES DE DOODLES ---
+        const DOODLE_LIGHT = "https://www.google.com/logos/doodles/2026/the-art-of-hip-hop-beat-making-6753651837111032.2-2xa.gif";
+        const DOODLE_DARK = "https://www.google.com/logos/doodles/2021/muhammad-al-fayturis-85th-birthday-6753651837109143-2x.png";
+
+        // --- FUNCIÓN PARA ACTUALIZAR EL DOODLE ---
+        function updateDoodleImage() {
+            const doodleImg = document.getElementById('theme-doodle');
+            if (!doodleImg) return; // Si la imagen no existe en esta página, no hace nada
+
+            const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+            
+            // Se asigna la URL correspondiente según el tema actual
+            if (currentTheme === 'dark') {
+                doodleImg.src = DOODLE_DARK;
+            } else {
+                doodleImg.src = DOODLE_LIGHT;
+            }
+        }
+
+        // Ejecución inicial al cargar la página
+        updateDoodleImage();
+
+        // Uso de MutationObserver para vigilar el cambio de tema
+        new MutationObserver(() => {
+            updateDoodleImage();
+            initParticles(); // Re-inicializa las partículas del fondo con los nuevos colores
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
+    </script>    
 </body>
 </html>

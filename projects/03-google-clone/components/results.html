@@ -8,14 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Ruta relativa al CSS -->
     <link rel="stylesheet" href="./main.css">
+
+    <!-- ====== FAVICON Y APPLE TOUCH ====== -->
+    <link rel="icon" type="image/jpeg" href="../../../assets/img/icons/01-mi-yo-creado-por-paint.jpg" />
+    <link rel="apple-touch-icon" href="../../../assets/img/icons/01-mi-yo-creado-por-paint.jpg">
 </head>
 <body>
+    <div id="particles-js"></div>
 
-    <nav class="py-3" style="background-color: var(--bg-body); border-bottom: 1px solid var(--border-color);">
+    <nav class="py-3" style="z-index: 10; position: relative;">
         <div class="container d-flex flex-wrap align-items-center justify-content-between">
             <div>
-                <a href="./index.html" style="color: var(--text-main); text-decoration: none; margin-right: 20px; font-weight: 600;"><i class="bi bi-arrow-left"></i> Volver</a>
+                <!-- Ruta hacia el index en la raiz -->
+                <a href="../index.html" style="color: var(--text-main); text-decoration: none; margin-right: 20px; font-weight: 600;"><i class="bi bi-arrow-left"></i> Volver</a>
                 <a href="https://santiagoencodigo.github.io/bitacora/" style="color: var(--text-main); text-decoration: none; font-weight: 600;"><i class="bi bi-journal-bookmark"></i> Bitácora</a>
             </div>
             <div class="d-flex align-items-center">
@@ -28,14 +35,15 @@
         </div>
     </nav>
 
-    <div class="container mt-5 mb-5">
-        <div class="search-card animated-border" style="max-width: 900px;">
-            <div class="d-flex align-items-center mb-4 flex-wrap gap-3">
-                <a href="./index.html">
-                    <img src="https://www.google.com/logos/doodles/2021/muhammad-al-fayturis-85th-birthday-6753651837109143-2x.png" alt="Logo" style="height: 60px; width: auto;">
+    <div class="container mt-4 mb-5">
+        <!-- Header de Búsqueda sin tarjeta -->
+        <div class="search-header-wrapper">
+            <div class="search-header-top">
+                <a href="../index.html">
+                    <img id="theme-doodle" src="" alt="Logo">
                 </a>
-                <form action="./results.html" method="GET" class="flex-grow-1 position-relative">
-                    <div class="main-input-container">
+                <form action="./results.html" method="GET" class="flex-grow-1 position-relative main-input">
+                    <div class="main-input-container animated-border">
                         <i class="bi bi-search text-muted ms-3 me-2 fs-5"></i>
                         <input type="text" name="q" id="search-query-display" value="" autocomplete="off" placeholder="Buscar...">
                         <button type="submit" class="btn btn-link p-0 me-3" style="color: var(--text-main);"><i class="bi bi-arrow-right-circle-fill fs-4"></i></button>
@@ -44,20 +52,52 @@
                 </form>
             </div>
             
-            <div class="search-tabs-container">
+            <div class="search-tabs">
                 <a href="./results.html?q=" id="link-todos" class="active"><i class="bi bi-list-ul"></i> Todos</a>
                 <a href="./imagenes.html?q=" id="link-imagenes"><i class="bi bi-images"></i> Imágenes</a>
             </div>
         </div>
 
-        <p class="mb-4 px-3" id="results-count" style="color: var(--text-muted); font-style: italic; font-size: 18px;"></p>
-        <div id="results-container"></div>
+        <p class="mt-4 mb-4 px-3" id="results-count" style="color: var(--text-muted); font-style: italic; font-size: 18px;"></p>
+        <div id="results-container" class="px-3"></div>
+        <!-- NUEVO: Contenedor para la paginación -->
+        <nav id="pagination-container" class="d-flex justify-content-center mt-5 mb-4 px-3"></nav>
+    </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.9.1/tsparticles.bundle.min.js"></script>
     <script src="./data.js"></script>
-    <script>
-        // Tema
+        <script>
+        // --- TEMA Y PARTÍCULAS ---
+        function buildParticleOptions(theme) {
+            const dark = theme === "dark";
+            const tone = dark ? "#ffffff" : "#374151";
+            return {
+                fullScreen: { enable: false }, background: { color: "transparent" },
+                fpsLimit: 60, detectRetina: true,
+                interactivity: { events: { resize: { enable: true } } },
+                particles: {
+                    number: { value: window.innerWidth < 768 ? 45 : 90, density: { enable: true } },
+                    color: { value: tone }, shape: { type: "circle" },
+                    shadow: { enable: true, color: tone, blur: 14, offset: { x: 0, y: 0 } },
+                    opacity: { value: { min: 0.15, max: 0.9 }, animation: { enable: true, speed: 0.5, sync: false } },
+                    size: { value: { min: 2, max: 7 }, animation: { enable: true, speed: 1.5, sync: false } },
+                    links: { enable: false }, move: { enable: true, speed: 0.5, direction: "none", random: true, straight: false, outModes: { default: "out" } },
+                },
+            };
+        }
+        let particlesContainer = null;
+        async function initParticles() {
+            if (typeof tsParticles === 'undefined') return;
+            try {
+                await loadFull(tsParticles);
+                if (particlesContainer) particlesContainer.destroy();
+                const theme = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
+                particlesContainer = await tsParticles.load({ id: "particles-js", options: buildParticleOptions(theme) });
+            } catch (e) { console.error("tsParticles:", e); }
+        }
+
         const themeSwitch = document.getElementById('themeSwitch');
         const htmlElement = document.documentElement;
         if (localStorage.getItem('theme') === 'dark') {
@@ -75,15 +115,17 @@
                 }
             });
         }
+        initParticles();
+        new MutationObserver(initParticles).observe(htmlElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
 
+        // --- LÓGICA DE BÚSQUEDA Y PAGINACIÓN ---
         const normalize = (text) => text ? text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() : "";
         
-        // Búsqueda Mejorada con Alias
-        function buscarProyectos(queryText, limite = 15) {
-            if (!queryText || queryText.trim() === "") return baseDatosProyectos.slice(0, limite);
+        // 1. El límite ahora es muy alto (para traer todos) y luego paginar
+        function buscarProyectos(queryText, limite = 1000) {
+            if (!queryText || queryText.trim() === "") return baseDatosProyectos; // Retorna TODOS los proyectos si no hay query
             const query = normalize(queryText);
             const queryTokens = query.split(' ').filter(t => t.length > 0);
-            
             return baseDatosProyectos.map(proyecto => {
                 let puntaje = 0;
                 const titleNorm = normalize(proyecto.title);
@@ -108,20 +150,25 @@
             .slice(0, limite);
         }
 
-        // Lógica de Resultados
+        // 2. Obtener variables de la URL
         const urlParams = new URLSearchParams(window.location.search);
         const rawQuery = urlParams.get('q') || '';
+        let currentPage = parseInt(urlParams.get('page')) || 1;
+        
+        const ITEMS_PER_PAGE = 10; // Límite por página
+        
         const searchInputDisplay = document.getElementById('search-query-display');
         const autocompleteList = document.getElementById('autocomplete-list');
         const resultsContainer = document.getElementById('results-container');
         const resultsCount = document.getElementById('results-count');
+        const paginationContainer = document.getElementById('pagination-container');
 
         document.getElementById('link-todos').href = `./results.html?q=${encodeURIComponent(rawQuery)}`;
         document.getElementById('link-imagenes').href = `./imagenes.html?q=${encodeURIComponent(rawQuery)}`;
 
         if (searchInputDisplay) { searchInputDisplay.value = rawQuery; }
 
-        // Autocompletado
+        // Autocompletado (se mantiene igual)
         if (searchInputDisplay && autocompleteList) {
             searchInputDisplay.addEventListener('input', function() {
                 const val = this.value;
@@ -132,12 +179,7 @@
                     autocompleteList.style.display = 'block';
                     matches.forEach(match => {
                         const li = document.createElement('li');
-                        li.innerHTML = `
-                            <a href="${match.url}" target="_blank">
-                                <img src="${match.image}" alt="${match.title}" class="autocomplete-thumbnail">
-                                <span class="suggestion-text">${match.title}</span>
-                            </a>
-                        `;
+                        li.innerHTML = `<a href="${match.url}" target="_blank"><img src="${match.image}" class="autocomplete-thumbnail"><span class="suggestion-text">${match.title}</span></a>`;
                         autocompleteList.appendChild(li);
                     });
                 } else {
@@ -151,14 +193,29 @@
             });
         }
 
-        const resultados = buscarProyectos(rawQuery);
+        // 3. Calcular resultados y paginación
+        const todosLosResultados = buscarProyectos(rawQuery);
+        const totalResults = todosLosResultados.length;
+        const totalPages = Math.ceil(totalResults / ITEMS_PER_PAGE);
 
-        if (resultados.length > 0) {
-            resultsCount.innerHTML = rawQuery ? `Aproximadamente ${resultados.length} resultados para "<strong>${rawQuery}</strong>"` : `Mostrando 15 proyectos recomendados.`;
+        // Validar que la página exista (si alguien pone page=99)
+        if (currentPage > totalPages && totalPages > 0) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        // Cortar el array para mostrar solo los 10 de esta página
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        const endIndex = startIndex + ITEMS_PER_PAGE;
+        const resultadosPaginados = todosLosResultados.slice(startIndex, endIndex);
+
+        // 4. Renderizar resultados
+        if (totalResults > 0) {
+            resultsCount.innerHTML = rawQuery 
+                ? `Mostrando resultados ${startIndex + 1}-${Math.min(endIndex, totalResults)} de ${totalResults} para "<strong>${rawQuery}</strong>"` 
+                : `Mostrando proyectos ${startIndex + 1}-${Math.min(endIndex, totalResults)} de ${totalResults}`;
             
-            resultados.forEach(res => {
+            resultadosPaginados.forEach(res => {
                 const div = document.createElement('div');
-                div.className = 'result-item result-layout animated-border';
+                div.className = 'result-item';
                 div.innerHTML = `
                     <div class="result-image-wrapper">
                         <img src="${res.image}" alt="${res.title}" class="result-thumbnail">
@@ -171,16 +228,38 @@
                 `;
                 resultsContainer.appendChild(div);
             });
+
+            // 5. Renderizar Paginación (Solo si hay más de 1 página)
+            if (totalPages > 1) {
+                let paginationHTML = '<ul class="pagination flex-wrap justify-content-center">';
+                
+                // Botón Anterior
+                const prevDisabled = currentPage === 1 ? 'disabled' : '';
+                paginationHTML += `<li class="page-item ${prevDisabled}"><a class="page-link" href="?q=${encodeURIComponent(rawQuery)}&page=${currentPage - 1}">Anterior</a></li>`;
+
+                // Números de Página
+                for (let i = 1; i <= totalPages; i++) {
+                    const active = currentPage === i ? 'active' : '';
+                    paginationHTML += `<li class="page-item ${active}"><a class="page-link" href="?q=${encodeURIComponent(rawQuery)}&page=${i}">${i}</a></li>`;
+                }
+
+                // Botón Siguiente
+                const nextDisabled = currentPage === totalPages ? 'disabled' : '';
+                paginationHTML += `<li class="page-item ${nextDisabled}"><a class="page-link" href="?q=${encodeURIComponent(rawQuery)}&page=${currentPage + 1}">Siguiente</a></li>`;
+
+                paginationHTML += '</ul>';
+                paginationContainer.innerHTML = paginationHTML;
+            }
+
         } else {
+            // Estado vacío (Sugerencias)
             resultsCount.innerHTML = `No se encontraron resultados para "<strong>${rawQuery}</strong>"`;
-            
             const sugerencias = [
                 { titulo: "💻 Tecnologías", palabras: ["JavaScript", "HTML", "CSS", "Bootstrap", "Python", "Git", "UML"] },
                 { titulo: "🎓 Conceptos ADSO", palabras: ["RUP", "Scrum", "Requisitos", "Algoritmia", "TGS", "Clínica Dental"] },
                 { titulo: "🚀 Proyectos", palabras: ["AnimeShop", "Mokepon", "Google Clone", "Okini", "Portafolio"] },
                 { titulo: "📚 Trimestres", palabras: ["Trimestre 1", "Trimestre 2", "Trimestre 3", "Trimestre 4"] }
             ];
-
             let sugerenciasHTML = '';
             sugerencias.forEach(cat => {
                 sugerenciasHTML += `
@@ -192,7 +271,6 @@
                     </div>
                 `;
             });
-
             resultsContainer.innerHTML = `
                 <div class="alert animated-border" style="background-color: var(--bg-input); border: 2px solid var(--border-color); color: var(--text-main); border-radius: 20px; padding: 30px; box-shadow: var(--shadow-card);">
                     <div class="text-center mb-4">
@@ -204,6 +282,34 @@
                 </div>
             `;
         }
+
+        // --- DEFINICIÓN DE VARIABLES DE DOODLES ---
+        const DOODLE_LIGHT = "https://www.google.com/logos/doodles/2026/the-art-of-hip-hop-beat-making-6753651837111032.2-2xa.gif";
+        const DOODLE_DARK = "https://www.google.com/logos/doodles/2021/muhammad-al-fayturis-85th-birthday-6753651837109143-2x.png";
+
+        // --- FUNCIÓN PARA ACTUALIZAR EL DOODLE ---
+        function updateDoodleImage() {
+            const doodleImg = document.getElementById('theme-doodle');
+            if (!doodleImg) return; // Si la imagen no existe en esta página, no hace nada
+
+            const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+            
+            // Se asigna la URL correspondiente según el tema actual
+            if (currentTheme === 'dark') {
+                doodleImg.src = DOODLE_DARK;
+            } else {
+                doodleImg.src = DOODLE_LIGHT;
+            }
+        }
+
+        // Ejecución inicial al cargar la página
+        updateDoodleImage();
+
+        // Uso de MutationObserver para vigilar el cambio de tema
+        new MutationObserver(() => {
+            updateDoodleImage();
+            initParticles(); // Re-inicializa las partículas del fondo con los nuevos colores
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
     </script>
 </body>
 </html>

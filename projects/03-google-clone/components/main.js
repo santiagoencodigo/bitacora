@@ -3,46 +3,67 @@ const normalize = (text) => {
     return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 };
 
-// Motor de Búsqueda Inteligente (Ahora incluye Aliases)
 function buscarProyectos(queryText, limite = 15) {
     if (!queryText || queryText.trim() === "") return baseDatosProyectos.slice(0, limite);
-    
     const query = normalize(queryText);
     const queryTokens = query.split(' ').filter(t => t.length > 0);
     
     return baseDatosProyectos.map(proyecto => {
         let puntaje = 0;
         const titleNorm = normalize(proyecto.title);
-        
-        // 1. Coincidencia Exacta
         if (titleNorm === query) puntaje += 300;
         else if (titleNorm.includes(query)) puntaje += 100;
-        
-        // 2. Coincidencia con Keywords
         if (proyecto.keywords.includes(query)) puntaje += 200;
         proyecto.keywords.forEach(kw => { if (kw.includes(query)) puntaje += 50; });
-        
-        // 3. Coincidencia con Alias
         if (proyecto.aliases) {
             if (proyecto.aliases.some(alias => normalize(alias) === query)) puntaje += 250;
             proyecto.aliases.forEach(alias => { if (normalize(alias).includes(query)) puntaje += 80; });
         }
-
-        // 4. Coincidencia por Tokens (Palabras múltiples)
         queryTokens.forEach(token => {
             if (titleNorm.includes(token)) puntaje += 20;
             proyecto.keywords.forEach(kw => { if (kw.includes(token)) puntaje += 10; });
-            if (proyecto.aliases) {
-                proyecto.aliases.forEach(alias => { if (normalize(alias).includes(token)) puntaje += 15; });
-            }
+            if (proyecto.aliases) proyecto.aliases.forEach(alias => { if (normalize(alias).includes(token)) puntaje += 15; });
         });
-        
         return { proyecto, puntaje };
     })
     .filter(item => item.puntaje > 0)
     .sort((a, b) => b.puntaje - a.puntaje)
     .map(item => item.proyecto)
     .slice(0, limite);
+}
+
+// --- INICIALIZACIÓN DE PARTÍCULAS (Opción 2) ---
+function buildParticleOptions(theme) {
+    const dark = theme === "dark";
+    const tone = dark ? "#ffffff" : "#374151";
+    return {
+        fullScreen: { enable: false },
+        background: { color: "transparent" },
+        fpsLimit: 60,
+        detectRetina: true,
+        interactivity: { events: { resize: { enable: true } } },
+        particles: {
+            number: { value: window.innerWidth < 768 ? 45 : 90, density: { enable: true } },
+            color: { value: tone },
+            shape: { type: "circle" },
+            shadow: { enable: true, color: tone, blur: 14, offset: { x: 0, y: 0 } },
+            opacity: { value: { min: 0.15, max: 0.9 }, animation: { enable: true, speed: 0.5, sync: false } },
+            size: { value: { min: 2, max: 7 }, animation: { enable: true, speed: 1.5, sync: false } },
+            links: { enable: false },
+            move: { enable: true, speed: 0.5, direction: "none", random: true, straight: false, outModes: { default: "out" } },
+        },
+    };
+}
+
+let particlesContainer = null;
+async function initParticles() {
+    if (typeof tsParticles === 'undefined') return; // Si no se cargó el script
+    try {
+        await loadFull(tsParticles);
+        if (particlesContainer) particlesContainer.destroy();
+        const theme = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
+        particlesContainer = await tsParticles.load({ id: "particles-js", options: buildParticleOptions(theme) });
+    } catch (e) { console.error("tsParticles:", e); }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -53,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
         htmlElement.setAttribute('data-bs-theme', 'dark');
         if(themeSwitch) themeSwitch.checked = true;
     }
+    
     if (themeSwitch) {
         themeSwitch.addEventListener('change', function() {
             if (this.checked) {
@@ -65,6 +87,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Iniciar Partículas
+    initParticles();
+    new MutationObserver(initParticles).observe(htmlElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
+
     // Modal
     const welcomeModalElement = document.getElementById('welcomeModal');
     if (welcomeModalElement) {
@@ -74,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         welcomeModalElement.addEventListener('hidden.bs.modal', () => { clearTimeout(timer); });
     }
 
-    // Autocompletado con Imágenes
+    // Autocompletado
     const searchInput = document.getElementById('search-input');
     const autocompleteList = document.getElementById('autocomplete-list');
 
@@ -89,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 autocompleteList.style.display = 'block';
                 matches.forEach(match => {
                     const li = document.createElement('li');
-                    // Se usa match.image en lugar del icono
                     li.innerHTML = `
                         <a href="${match.url}" target="_blank">
                             <img src="${match.image}" alt="${match.title}" class="autocomplete-thumbnail">
@@ -119,3 +144,32 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+// --- DEFINICIÓN DE VARIABLES DE DOODLES ---
+const DOODLE_LIGHT = "https://www.google.com/logos/doodles/2026/the-art-of-hip-hop-beat-making-6753651837111032.2-2xa.gif";
+const DOODLE_DARK = "https://www.google.com/logos/doodles/2021/muhammad-al-fayturis-85th-birthday-6753651837109143-2x.png";
+
+// --- FUNCIÓN PARA ACTUALIZAR EL DOODLE ---
+function updateDoodleImage() {
+    const doodleImg = document.getElementById('theme-doodle');
+    if (!doodleImg) return;
+
+    const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+    
+    if (currentTheme === 'dark') {
+        doodleImg.src = DOODLE_DARK;
+    } else {
+        doodleImg.src = DOODLE_LIGHT;
+    }
+}
+
+// --- INICIALIZACIÓN ---
+
+// 1. Ejecutamos la función al cargar la página para asegurar que se vea el correcto
+updateDoodleImage();
+
+// 2. Observamos los cambios en el atributo data-bs-theme
+new MutationObserver(() => {
+    updateDoodleImage(); // Actualiza la imagen
+    initParticles();     // Vuelve a inicializar las partículas (tu lógica actual)
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
