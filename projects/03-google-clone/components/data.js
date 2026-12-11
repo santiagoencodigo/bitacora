@@ -18,6 +18,12 @@ const ADSO_URL = "https://santiagoencodigo.github.io/analisis-y-desarrollo-de-so
 const BIT_URL = "https://santiagoencodigo.github.io/bitacora";
 
 const baseDatosProyectos = [
+
+
+
+
+
+
     // --- BITÁCORA ---
     new Proyecto("Bitácora Principal", `${BIT_URL}/index.html`,
         "bitacora, home, principal, inicio, portafolio, santiago, proyectos web, desarrollo frontend, github pages",
@@ -52,11 +58,31 @@ const baseDatosProyectos = [
         "Bitácora", "bi-scissors", `${BIT_IMG}/proyectos/06-piedra-papel-tijera.png`,
         "El clásico duelo de azar y estrategia, reinterpretado con condicionales y números aleatorios."),
 
+
+
+
+
+
+
+
+
+
+
+
     // --- ADSO PRINCIPAL ---
     new Proyecto("ADSO Principal", `${ADSO_URL}/`,
         "adso, analisis, desarrollo, software, sena, portafolio, tecnologo, formacion, trimestres, ficha 3171608",
         "ADSO - Análisis", "bi-mortarboard", `${BIT_IMG}/proyectos/00-adso.png`,
         "Portafolio académico que recorre la formación tecnológica en análisis y desarrollo de software."),
+
+
+
+
+
+
+
+
+
 
     // --- TRIMESTRE 1 ---
     new Proyecto("ADSO Trimestre 1", `${ADSO_URL}/trimestre-1/index.html`,
@@ -102,18 +128,30 @@ const baseDatosProyectos = [
         "ADSO - Desarrollo", "bi-globe-americas", `${ADSO_IMG}/homepage/4-worldskills.PNG`,
         "Preparación para la competencia mundial de habilidades técnicas en desarrollo web."),
 
-    // --- TRIMESTRE 2 ---
+
+
+
+
+
+
+
+
+
+
+        // ============================================================
+    // TRIMESTRE 2 (imágenes corregidas)
+    // ============================================================
     new Proyecto("ADSO Trimestre 2", `${ADSO_URL}/trimestre-2/index.html`,
         "trimestre 2, adso, sena, segundo trimestre, planeacion, algoritmia, verificacion, modelos, indice",
         "ADSO - Análisis", "bi-2-circle", `${BIT_IMG}/proyectos/00-adso.png`,
         "Índice del segundo trimestre: lógica algorítmica, planeación y verificación de modelos."),
     new Proyecto("Pseudocódigo", `${ADSO_URL}/trimestre-2/01-pseudocodigo/index.html`,
         "pseudocodigo, logica, programacion, diagramas, diagramas de flujo, algoritmos, psint, estructuras de control, ejercicios",
-        "ADSO - Diseño", "bi-code-square", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/01-pseudocodigo.png`,
+        "ADSO - Diseño", "bi-code-square", `${ADSO_IMG}/trimestre-2/01-speudocodigo.png`,
         "Ejercicios que formalizan el pensamiento lógico antes de escribir la primera línea de código."),
     new Proyecto("Algoritmia y Estructuras de Datos", `${ADSO_URL}/trimestre-2/02-algoritmia/index.html`,
         "algoritmia, algoritmos, logica, estructuras, datos, arreglos, listas, pilas, colas, ordenamiento, busqueda, eda",
-        "ADSO - Diseño", "bi-diagram-3", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/02-algoritmia-y-estructuras-de-datos.PNG`,
+        "ADSO - Diseño", "bi-diagram-3", `${ADSO_IMG}/trimestre-2/02-algoritmia-y-estructuras-de-datos.PNG`,
         "Fundamentos para diseñar soluciones eficientes mediante algoritmos y estructuras de datos."),
     new Proyecto("Planeación de Actividades de Análisis", `${ADSO_URL}/trimestre-2/03-planeacion-de-actividades/pages/01-planear-actividades-analisis.html`,
         "planear, actividades, analisis, cronograma, planificacion, tareas, wbs, gestion, fases, proyecto de software",
@@ -143,43 +181,117 @@ const baseDatosProyectos = [
         "Estrategias para definir alcance, recursos y riesgos en proyectos tecnológicos."),
     new Proyecto("Verificación de Modelos", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/01-verificacion-modelos.html`,
         "verificacion, modelos, validacion, calidad, revision, consistencia, uml, analisis, diagramas, aseguramiento",
-        "ADSO - Diseño", "bi-check2-square", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/00-validacion-modelos.png`,
+        "ADSO - Diseño", "bi-check2-square", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/01-verificacion-modelos.png`,
         "Criterios para comprobar que los modelos de análisis son correctos, completos y coherentes."),
     new Proyecto("Reglas de Consistencia", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/02-reglas-de-consistencia.html`,
         "reglas, consistencia, modelos, coherencia, validacion, diagramas, uml, integridad, verificacion, calidad",
-        "ADSO - Diseño", "bi-shield-check", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/01-reglas-de-consistencia.png`,
+        "ADSO - Diseño", "bi-shield-check", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/02-reglas-de-consistencia.png`,
         "Normas que garantizan la coherencia entre los distintos diagramas de un sistema."),
     new Proyecto("Modelado de Funciones", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/03-modelado-de-funciones.html`,
         "modelado, funciones, casos, uso, actores, uml, requisitos funcionales, diagramas, sistema, escenarios",
-        "ADSO - Diseño", "bi-bezier", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/02-casos-de-uso.png`,
+        "ADSO - Diseño", "bi-bezier", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/03-modelado-de-funciones.png`,
         "Representación de las funciones de un sistema mediante actores y casos de uso."),
     new Proyecto("Modelado de Funciones: Clínica Dental", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/04-modelado-de-funciones-caso-clinica-dental.html`,
         "clinica, dental, modelado, funciones, caso, estudio de caso, casos de uso, diagramas de clase, uml, odontologia, salud",
-        "ADSO - Diseño", "bi-hospital", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/03-diagramas-de-clase.png`,
+        "ADSO - Diseño", "bi-hospital", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/04-modelado-de-funciones-caso-clinica-dental.png`,
         "Estudio de caso que aplica el modelado de funciones a la gestión de una clínica."),
     new Proyecto("Recursos de Verificación", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/05-recursos.html`,
         "recursos, verificacion, material de apoyo, herramientas, referencias, modelos, guias, documentacion, plantillas, consulta",
-        "ADSO - Diseño", "bi-folder", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/03-planeacion-de-actividades-de-analisis.png`,
+        "ADSO - Diseño", "bi-folder", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/05-recursos.png`,
         "Selección de materiales de apoyo para verificar y validar modelos de software."),
     new Proyecto("Plantilla de Proyectos", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/06-plantilla-proyectos.html`,
         "plantilla, proyectos, formato, template, documentacion, estructura, entregables, modelo de documento, guia, estandar",
-        "ADSO - Diseño", "bi-file-earmark-code", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/00-validacion-modelos.png`,
+        "ADSO - Diseño", "bi-file-earmark-code", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/06-plantilla-proyectos.png`,
         "Formato base que estandariza la presentación y documentación de proyectos académicos."),
 
-    // --- TRIMESTRE 3 ---
+
+
+
+
+
+
+
+
+
+
+    // ============================================================
+    // TRIMESTRE 3 (reemplaza por completo el bloque anterior)
+    // ============================================================
     new Proyecto("ADSO Trimestre 3", `${ADSO_URL}/trimestre-3/index.html`,
-        "trimestre 3, adso, sena, tercer trimestre, javascript, programacion, prueba tecnica, desarrollo, indice",
-        "ADSO - Desarrollo", "bi-3-circle", `${BIT_IMG}/proyectos/00-adso.png`,
-        "Índice del tercer trimestre: programación en JavaScript y evaluación técnica."),
-    new Proyecto("JavaScript Básico", `${ADSO_URL}/trimestre-3/02-javascript/index.html`,
+        "trimestre 3, adso, sena, tercer trimestre, investigacion, javascript, bases de datos, python, prueba tecnica, indice",
+        "ADSO - Desarrollo", "bi-3-circle", `${ADSO_IMG}/trimestre-3/index.html.png`,
+        "Índice del tercer trimestre: investigación, JavaScript, bases de datos, Python y evaluación técnica."),
+
+    // --- 01 Investigación ---
+    new Proyecto("Introducción a la Investigación", `${ADSO_URL}/trimestre-3/01-investigacion/pages/01-introduccion-investigacion.html`,
+        "investigacion, introduccion, metodo cientifico, metodologia, investigacion aplicada, conceptos, problema, objetivos, academico",
+        "ADSO - Análisis", "bi-journal-richtext", `${ADSO_IMG}/trimestre-3/01-investigacion/01-introduccion-investigacion.png`,
+        "Primer acercamiento al método científico y a la investigación aplicada al desarrollo de software."),
+    new Proyecto("Guía de Estructura de la Investigación", `${ADSO_URL}/trimestre-3/01-investigacion/pages/02-guia-estructura-investigacion.html`,
+        "guia, estructura, investigacion, informe, planteamiento del problema, justificacion, marco teorico, metodologia, redaccion, academico",
+        "ADSO - Análisis", "bi-signpost-split", `${ADSO_IMG}/trimestre-3/01-investigacion/02-guia-estructura-investigacion.png`,
+        "Esquema ordenado para planear, redactar y presentar un trabajo de investigación con rigor."),
+    new Proyecto("Caso Bienestar a la Mano", `${ADSO_URL}/trimestre-3/01-investigacion/pages/03-caso-bienestar-a-la-mano.html`,
+        "bienestar a la mano, caso, estudio de caso, investigacion, proyecto, practica, analisis, propuesta, aplicacion, sena",
+        "ADSO - Análisis", "bi-heart-pulse", `${ADSO_IMG}/trimestre-3/01-investigacion/03-caso-bienestar-a-la-mano.png`,
+        "Caso de estudio que lleva la investigación a un proyecto real: Bienestar a la Mano."),
+    new Proyecto("Diseño de la Investigación", `${ADSO_URL}/trimestre-3/01-investigacion/pages/04-dise%C3%B1o-investigacion.html`,
+        "diseño, investigacion, metodologia, enfoque, muestra, instrumentos, encuestas, entrevistas, variables, cualitativo, cuantitativo",
+        "ADSO - Análisis", "bi-compass", `${ADSO_IMG}/trimestre-3/01-investigacion/04-diseno-investigacion.png`,
+        "Decisiones metodológicas que definen enfoque, muestra e instrumentos de una investigación sólida."),
+    new Proyecto("Normas APA", `${ADSO_URL}/trimestre-3/01-investigacion/pages/05-normas-apa.html`,
+        "normas apa, apa, citas, referencias, bibliografia, formato, trabajos academicos, redaccion, citacion, investigacion",
+        "ADSO - Análisis", "bi-quote", `${ADSO_IMG}/trimestre-3/01-investigacion/05-normas-apa.png`,
+        "Guía de citación y referencias para presentar trabajos académicos con formato impecable."),
+
+    // --- 02 JavaScript ---
+    new Proyecto("JavaScript", `${ADSO_URL}/trimestre-3/02-javascript/index.html`,
         "javascript, basico, programacion, js, variables, funciones, condicionales, ciclos, dom, ecmascript, ejercicios, prompt",
-        "ADSO - Desarrollo", "bi-filetype-js", `${ADSO_IMG}/trimestre-3/01-javascript.png`,
+        "ADSO - Desarrollo", "bi-filetype-js", `${ADSO_IMG}/trimestre-3/02-javascript.png`,
         "Fundamentos del lenguaje que da vida a la web: variables, funciones y lógica.",
         ["JS"]),
-    new Proyecto("Prueba Técnica", `${ADSO_URL}/trimestre-3/prueba-tecnica/index.html`,
+
+    // --- 03 Bases de datos ---
+    new Proyecto("Modelado de Artefactos de Software", `${ADSO_URL}/trimestre-3/03-databases/pages/01-modelado-artefactos-software.html`,
+        "modelado, artefactos, software, diagramas, uml, entidad relacion, modelo de datos, diseño, bases de datos, documentacion",
+        "ADSO - Diseño", "bi-boxes", `${ADSO_IMG}/trimestre-3/03-databases/01-modelado-artefactos-software.png`,
+        "Representación visual de los elementos que componen un sistema antes de construirlo."),
+    new Proyecto("Introducción a las Bases de Datos", `${ADSO_URL}/trimestre-3/03-databases/pages/02-introduccion-bases-de-datos.html`,
+        "bases de datos, introduccion, db, dbms, sgbd, relacional, tablas, registros, llaves, mysql, almacenamiento de datos",
+        "ADSO - Diseño", "bi-database", `${ADSO_IMG}/trimestre-3/03-databases/02-introduccion-bases-de-datos.png`,
+        "Conceptos esenciales para almacenar, organizar y recuperar información de forma estructurada.",
+        ["BD", "DB"]),
+    new Proyecto("Sintaxis SQL", `${ADSO_URL}/trimestre-3/03-databases/pages/03-sintaxis-sql.html`,
+        "sql, sintaxis, consultas, select, insert, update, delete, joins, ddl, dml, mysql, bases de datos",
+        "ADSO - Desarrollo", "bi-filetype-sql", `${ADSO_IMG}/trimestre-3/03-databases/03-sintaxis-sql.png`,
+        "El lenguaje de consultas que permite crear, leer y transformar datos relacionales.",
+        ["SQL"]),
+    new Proyecto("XAMPP", `${ADSO_URL}/trimestre-3/03-databases/pages/04-xampp.html`,
+        "xampp, servidor local, apache, mysql, phpmyadmin, instalacion, localhost, bases de datos, php, entorno de desarrollo",
+        "ADSO - Desarrollo", "bi-hdd-network", `${ADSO_IMG}/trimestre-3/03-databases/04-xampp.png`,
+        "Entorno local de servidor y base de datos para probar aplicaciones web."),
+
+    // --- 04 Python ---
+    new Proyecto("Python", `${ADSO_URL}/trimestre-3/04-python/index.html`,
+        "python, programacion, backend, variables, funciones, listas, diccionarios, sintaxis, scripts, lenguaje, py",
+        "ADSO - Desarrollo", "bi-filetype-py", `${ADSO_IMG}/trimestre-3/04-python.png`,
+        "Introducción a un lenguaje versátil y legible, base del desarrollo backend."),
+
+    // --- 05 Prueba técnica ---
+    new Proyecto("Prueba Técnica", `${ADSO_URL}/trimestre-3/05-prueba-tecnica/index.html`,
         "prueba, tecnica, examen, logica, javascript, evaluacion, ejercicios, algoritmos, resolucion de problemas, js, practica",
-        "ADSO - Desarrollo", "bi-clipboard-check", `${ADSO_IMG}/homepage/0-prueba-tecnica.png`,
-        "Evaluación práctica que mide la destreza lógica y el dominio de JavaScript."),
+        "ADSO - Desarrollo", "bi-clipboard-check", `${ADSO_IMG}/trimestre-3/05-prueba-tecnica.png`,
+        "Evaluación práctica que mide la destreza lógica y el dominio técnico adquirido."),
+
+
+
+
+
+
+
+
+
+
 
     // --- TRIMESTRE 4 ---
     new Proyecto("ADSO Trimestre 4", `${ADSO_URL}/trimestre-4/index.html`,
@@ -211,6 +323,12 @@ const baseDatosProyectos = [
         "ADSO - Diseño", "bi-layout-sidebar", `${ADSO_IMG}/1-paginas-cuarto-trimestre/2-maquetacion-6.png`,
         "Sexto ejercicio de maquetación: culminación del módulo de interfaces gráficas."),
 
+
+
+
+
+
+
     // --- TRIMESTRE 5 ---
     new Proyecto("ADSO Trimestre 5", `${ADSO_URL}/trimestre-5/index.html`,
         "trimestre 5, adso, sena, quinto trimestre, componentes, frontend, bootstrap, laika, framework, indice",
@@ -225,11 +343,21 @@ const baseDatosProyectos = [
         "ADSO - Desarrollo", "bi-bootstrap", `${ADSO_IMG}/2-paginas-quinto-trimestre/2-ejercicio-1-bootstrap.png`,
         "Ejercicios prácticos para dominar el framework CSS más utilizado de la web."),
 
+
+
+
+
+
     // --- TRIMESTRE 6 ---
     new Proyecto("ADSO Trimestre 6", `${ADSO_URL}/trimestre-6/index.html`,
         "trimestre 6, adso, sena, sexto trimestre, desarrollo, backend, bases de datos, proyecto, indice, software",
         "ADSO - Desarrollo", "bi-6-circle", `${BIT_IMG}/proyectos/00-adso.png`,
         "Índice del sexto trimestre: consolidación de competencias en desarrollo de software."),
+
+
+
+
+
 
     // --- TRIMESTRE 7 ---
     new Proyecto("ADSO Trimestre 7", `${ADSO_URL}/trimestre-7/index.html`,
