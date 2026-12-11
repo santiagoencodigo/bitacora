@@ -215,7 +215,7 @@ const baseDatosProyectos = [
 
 
     // ============================================================
-    // TRIMESTRE 3
+    // TRIMESTRE 3 
     // ============================================================
     new Proyecto("ADSO Trimestre 3", `${ADSO_URL}/trimestre-3/index.html`,
         "trimestre 3, adso, sena, tercer trimestre, investigacion, javascript, bases de datos, python, prueba tecnica, indice",
