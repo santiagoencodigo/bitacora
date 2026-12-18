@@ -1,780 +1,401 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Instant Talent Outsourcing - Brindamos soluciones ágiles en outsourcing para impulsar la productividad de tu empresa.">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Instant Talent Outsourcing - Soluciones ágiles">
-    <meta property="og:description" content="Brindamos soluciones ágiles en outsourcing para impulsar la productividad de tu empresa.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://github.com/santiagoencodigo">
-    <meta property="og:image" content="img/hero.jpg">
-    
-    <title>Instant Talent Outsourcing | Soluciones Ágiles</title>
-    
-    <!-- Favicon -->
+<!doctype html>
+<html lang="es-CO" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Conectamos organizaciones con el talento que las hace crecer. Reclutamiento, capacitación y outsourcing operativo en Colombia.">
+    <meta name="theme-color" content="#14151a">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://santiagoencodigo.github.io/bitacora/projects/07-instant-talent-outsourcing/">
     <link rel="icon" type="image/png" href="./img/01-logo-instant-talent.png">
-    
-    <!-- Google Fonts - Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Stylesheet -->
+    <link rel="preload" as="image" href="./img/01-logo-instant-talent.png" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
-</head>
 
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Instant Talent Outsourcing S.A.S">
+    <meta property="og:title" content="Instant Talent Outsourcing | Talento que impulsa">
+    <meta property="og:description" content="Conectamos organizaciones con el talento que las hace crecer.">
+    <meta property="og:url" content="https://santiagoencodigo.github.io/bitacora/projects/07-instant-talent-outsourcing/">
+    <meta property="og:image" content="https://santiagoencodigo.github.io/bitacora/projects/07-instant-talent-outsourcing/img/01-logo-instant-talent.png">
+    <meta property="og:image:alt" content="Identidad gráfica de Instant Talent Outsourcing">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Instant Talent Outsourcing | Talento que impulsa">
+    <meta name="twitter:description" content="Conectamos organizaciones con el talento que las hace crecer.">
+    <meta name="twitter:image" content="https://santiagoencodigo.github.io/bitacora/projects/07-instant-talent-outsourcing/img/01-logo-instant-talent.png">
+    <meta name="twitter:image:alt" content="Identidad gráfica de Instant Talent Outsourcing">
 
-<body>
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Instant Talent Outsourcing S.A.S",
+        "description": "Empresa colombiana de gestión humana especializada en reclutamiento, capacitación y outsourcing operativo.",
+        "url": "https://santiagoencodigo.github.io/bitacora/projects/07-instant-talent-outsourcing/",
+        "logo": "https://santiagoencodigo.github.io/bitacora/projects/07-instant-talent-outsourcing/img/01-logo-instant-talent.png",
+        "email": "hola@instanttalent.co",
+        "telephone": "+57 601 555 0148",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bogotá",
+          "addressRegion": "Bogotá D.C.",
+          "addressCountry": "CO"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/instant-talent-outsourcing/",
+          "https://www.instagram.com/instanttalent.co/"
+        ]
+      }
+    </script>
+    <title>Instant Talent Outsourcing | Talento que impulsa</title>
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
 
-    <!-- Header -->
-    <header class="header" role="banner">
-        <div class="header__container">
-            <!-- Logo/Brand -->
-            <div class="header__brand">
-                <a href="#" aria-label="Instant Talent - Ir al inicio">
-                    Instant Talent
-                </a>
-            </div>
+    <header class="site-header" data-header>
+      <div class="site-header__inner container">
+        <a class="brand" href="#inicio" aria-label="Instant Talent, ir al inicio">
+          <img class="brand__logo" src="./img/01-logo-instant-talent.png" alt="" width="741" height="698" fetchpriority="high">
+          <span class="brand__wordmark"><strong>INSTANT</strong><span>TALENT</span></span>
+        </a>
 
-            <!-- Navegación Desktop -->
+        <nav class="site-nav" aria-label="Navegación principal">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="#nosotros">Nosotros</a></li>
+            <li><a class="site-nav__link" href="#servicios">Servicios</a></li>
+            <li><a class="site-nav__link" href="#proceso">Proceso</a></li>
+            <li><a class="site-nav__link" href="#equipo">Equipo</a></li>
+          </ul>
+        </nav>
 
-            <nav class="header__nav" role="navigation" aria-label="Navegación principal">
-                <ul class="nav__list">
-                    <li class="nav__item"><a href="#inicio" class="nav__link">Inicio</a></li>
-                    <li class="nav__item"><a href="#sobre-nosotros" class="nav__link">Sobre nosotros</a></li>
-                    <li class="nav__item"><a href="#especificaciones" class="nav__link">Servicios</a></li>
-                    <li class="nav__item"><a href="#contacto" class="nav__link">Contacto</a></li>
-                </ul>
-            </nav>
-
-            <!-- Botón Hamburguesa Mobile -->
-
-            <button 
-                class="header__hamburger" 
-                aria-label="Abrir menú de navegación"
-                aria-expanded="false"
-                aria-controls="mobile-menu"
-                type="button">
-                <span class="hamburger__line"></span>
-                <span class="hamburger__line"></span>
-                <span class="hamburger__line"></span>
-            </button>
-        </div>
-
-        <!-- Menú Mobile -->
-
-        <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-            <nav class="mobile-menu__nav" role="navigation" aria-label="Navegación móvil">
-                <ul class="mobile-menu__list">
-                    <li class="mobile-menu__item"><a href="#inicio" class="mobile-menu__link">Inicio</a></li>
-                    <li class="mobile-menu__item"><a href="#sobre-nosotros" class="mobile-menu__link">Sobre nosotros</a></li>
-                    <li class="mobile-menu__item"><a href="#servicios" class="mobile-menu__link">Servicios</a></li>
-                    <li class="mobile-menu__item"><a href="#contacto" class="mobile-menu__link">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
+        <a class="button button--small site-header__cta" href="#contacto" data-cta="header-consultoria">Hablemos <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-navigation" data-menu-toggle>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobile-navigation" aria-label="Navegación móvil" hidden>
+        <ul class="mobile-nav__list">
+          <li><a class="mobile-nav__link" href="#nosotros">Nosotros</a></li>
+          <li><a class="mobile-nav__link" href="#servicios">Servicios</a></li>
+          <li><a class="mobile-nav__link" href="#valores">Valores</a></li>
+          <li><a class="mobile-nav__link" href="#objetivos">Objetivos</a></li>
+          <li><a class="mobile-nav__link" href="#politicas">Políticas</a></li>
+          <li><a class="mobile-nav__link" href="#estrategias">Estrategias</a></li>
+          <li><a class="mobile-nav__link" href="#proceso">Proceso</a></li>
+          <li><a class="mobile-nav__link" href="#equipo">Equipo</a></li>
+          <li><a class="mobile-nav__link mobile-nav__link--cta" href="#contacto" data-cta="menu-consultoria">Agenda una consultoría <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
     </header>
 
-
-
-
-
-    <!-- Sección Hero -->
-
-
-
-
-
-        <section class="hero" id="inicio" role="region" aria-label="Sección principal">
-            <div class="hero__container">
-                <!-- Contenido Hero Izquierda -->
-                <div class="hero__content">
-                    <h1 class="hero__title">
-                        Instant Talent<br>
-                        Outsourcing<br>
-                        S.A.S
-                    </h1>
-                    <p class="hero__description">
-                        Brindamos soluciones ágiles en outsourcing para impulsar la productividad de tu empresa.
-                    </p>
-                    <div class="hero__cta">
-                        <a href="#especificaciones" class="btn btn--primary">Servicios</a>
-                        <a href="#contacto" class="btn btn--secondary">Contáctanos</a>
-                    </div>
-                </div>
-
-                <!-- Imagen/Arte Visual Derecha -->
-                <div class="hero__visual" aria-hidden="true">
-                    <!-- Decoración visual abstracta -->
-                    <div class="hero__visual-decoration"></div>
-                </div>
-            </div>
-
-            <!-- Overlay degradado para legibilidad -->
-            <div class="hero__overlay" aria-hidden="true"></div>
-        </section>
-
-
-
-
-
-    <!-- Sección Talento -->
-
-
-
-
-
-    <section class="talento">
-        <div class="talento__logo">
-            <img 
-                src="./img/01-logo-instant-talent.png" 
-                alt="Instant Talent Logo - Talent Outsourcing"
-                class="talento__logo-img"
-            >
-        </div>
-
-        <div class="talento__content">
-            <h1 class="talento__title talento__title--animate">
-                Impulsamos tu empresa con el mejor talento
+    <main id="contenido">
+      <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__ambient hero__ambient--one" aria-hidden="true"></div>
+        <div class="hero__ambient hero__ambient--two" aria-hidden="true"></div>
+        <div class="hero__grid container">
+          <div class="hero__content">
+            <p class="eyebrow hero__eyebrow" data-reveal="fade-up"><span class="eyebrow__dot"></span> Gestión humana, con intención</p>
+            <h1 class="hero__title" id="hero-title" data-reveal="fade-up">
+              <span class="hero__title-mask">Conectamos organizaciones con el talento que <span class="text-gradient">las hace crecer.</span></span>
             </h1>
-
-            <p class="talento__description">
-                En <strong>Instant Talent</strong> conectamos empresas con el mejor talento de forma 
-                rápida, eficiente y confiable. Ofrecemos soluciones en 
-                <strong>outsourcing, selección y administración de personal</strong>, ayudando a tu 
-                negocio a crecer con equipos comprometidos y resultados reales.
-            </p>
+            <p class="hero__description" data-reveal="fade-up">Estrategia, experiencia y cercanía para construir equipos que mueven el negocio.</p>
+            <div class="hero__actions" data-reveal="fade-up">
+              <a class="button button--primary" href="#contacto" data-cta="hero-consultoria">Agenda una consultoría <span aria-hidden="true">↗</span></a>
+              <a class="button button--text" href="#servicios" data-cta="hero-servicios">Conoce nuestros servicios <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero__proof" data-reveal="fade-up">
+              <span class="hero__proof-line" aria-hidden="true"></span>
+              <p>Personas primero. <strong>Resultados que perduran.</strong></p>
+            </div>
+          </div>
+          <div class="hero-art" role="img" aria-label="Identidad gráfica de Instant Talent sobre una red de talento y colaboración">
+            <div class="hero-art__orbit hero-art__orbit--outer" aria-hidden="true"></div>
+            <div class="hero-art__orbit hero-art__orbit--inner" aria-hidden="true"></div>
+            <div class="hero-art__core">
+              <img src="./img/01-logo-instant-talent.png" alt="" width="741" height="698" fetchpriority="high">
+            </div>
+            <div class="hero-art__node hero-art__node--top" aria-hidden="true"><span>+</span></div>
+            <div class="hero-art__node hero-art__node--right" aria-hidden="true"><span>01</span></div>
+            <div class="hero-art__node hero-art__node--bottom" aria-hidden="true"><span>↗</span></div>
+            <div class="hero-art__node hero-art__node--left" aria-hidden="true"><span>IT</span></div>
+            <div class="hero-art__label hero-art__label--top" aria-hidden="true">Talento con propósito</div>
+            <div class="hero-art__label hero-art__label--bottom" aria-hidden="true">Personas × futuro</div>
+          </div>
         </div>
-    </section>
-
-
-
-
-
-    <!-- Servicios -->
-
-
-
-
-
-    <section class="servicios">
-        <div class="servicios__grid">
-
-            <div class="servicios__card">
-                <span class="servicios__icon">♦</span>
-                <h3 class="servicios__title">Reclutamiento y Selección</h3>
-                <p class="servicios__description">
-                    Encontramos el perfil ideal para cada cargo. Aplicamos procesos de selección profesionales, 
-                    evaluaciones por competencias y filtros personalizados para asegurar el mejor talento para tu organización.
-                </p>
-            </div>
-
-            <div class="servicios__card">
-                <span class="servicios__icon">⬢</span>
-                <h3 class="servicios__title">Capacitación y Desarrollo</h3>
-                <p class="servicios__description">
-                    Impulsamos el crecimiento del talento de tu empresa a través de programas de 
-                    <strong>formación y desarrollo continuo</strong>. Diseñamos capacitaciones adaptadas a tus 
-                    necesidades, fortaleciendo competencias, liderazgo y productividad.
-                </p>
-            </div>
-
-            <div class="servicios__card">
-                <span class="servicios__icon">▲</span>
-                <h3 class="servicios__title">Outsourcing de Personal Operativo</h3>
-                <p class="servicios__description">
-                    Optimizamos tu operación con soluciones de <strong>outsourcing especializado</strong>. 
-                    Nos encargamos del <strong>reclutamiento, contratación y administración</strong> de personal 
-                    operativo calificado, entre otras habilidades.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-
-
-
-
-
-    <!-- Vision y Misión -->
-
-
-
-
-
-    <section class="proposito proposito--vision">
-        <h2 class="proposito__titulo proposito__titulo--animado">Nuestra Visión</h2>
-
-        <div class="proposito__contenido">
-            <span class="proposito__icono">❝</span>
-            <p class="proposito__texto proposito__texto--animado">
-                Ser una empresa líder en <strong>outsourcing y gestión del talento humano</strong>, 
-                reconocida por <strong>impulsar el crecimiento empresarial</strong> a través de 
-                soluciones ágiles, innovadoras y centradas en las personas.
-            </p>
-        </div>
-    </section>
-
-
-
-    <section class="proposito proposito--mision">
-        <h2 class="proposito__titulo proposito__titulo--animado">Nuestra Misión</h2>
-
-        <div class="proposito__contenido">
-            <span class="proposito__icono">❝</span>
-            <p class="proposito__texto proposito__texto--animado">
-                Conectamos empresas con el mejor talento, ofreciendo soluciones en outsourcing y 
-                gestión humana que impulsan la productividad y el crecimiento empresarial.
-            </p>
-        </div>
-    </section>
-
-
-
-
-
-
-
-    <!-- Valores -->
-
-
-
-
-
-<section class="valores">
-    <div class="valores__container">
-
-        <h2 class="valores__titulo">Valores Corporativos</h2>
-
-        <div class="valores__grid">
-
-            <!-- Valor 1 -->
-            <div class="valores__item">
-                <span class="valores__icono">🔥</span>
-                <h3 class="valores__nombre">Compromiso</h3>
-                <p class="valores__descripcion">
-                    Cumplir con excelencia, garantizando confianza y resultados a clientes y colaboradores.
-                </p>
-            </div>
-
-            <!-- Valor 2 -->
-            <div class="valores__item">
-                <span class="valores__icono">⚖️</span>
-                <h3 class="valores__nombre">Responsabilidad</h3>
-                <p class="valores__descripcion">
-                    Actuar con ética y transparencia en cada proceso, asegurando el cumplimiento legal.
-                </p>
-            </div>
-
-            <!-- Valor 3 -->
-            <div class="valores__item">
-                <span class="valores__icono">💡</span>
-                <h3 class="valores__nombre">Innovación</h3>
-                <p class="valores__descripcion">
-                    Implementar soluciones modernas y tecnológicas para optimizar la gestión del talento.
-                </p>
-            </div>
-
-            <!-- Valor 4 -->
-            <div class="valores__item">
-                <span class="valores__icono">🤝</span>
-                <h3 class="valores__nombre">Trabajo en Equipo</h3>
-                <p class="valores__descripcion">
-                    Fomentar la colaboración para alcanzar mejores resultados de manera conjunta.
-                </p>
-            </div>
-
-            <!-- Valor 5 -->
-            <div class="valores__item">
-                <span class="valores__icono">🎯</span>
-                <h3 class="valores__nombre">Calidad en el Servicio</h3>
-                <p class="valores__descripcion">
-                    Ofrecer atención personalizada, eficiente y orientada a las necesidades del cliente.
-                </p>
-            </div>
-
-            <!-- Valor 6 -->
-            <div class="valores__item">
-                <span class="valores__icono">💜</span>
-                <h3 class="valores__nombre">Empatía</h3>
-                <p class="valores__descripcion">
-                    Valorar a las personas y promover un trato humano, justo y cercano.
-                </p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-
-
-
-    
-    <!-- Sección Objetivos -->
-
-
-
-
-    
-<section class="objetivos">
-    <div class="objetivos__container">
-
-        <h2 class="objetivos__titulo">Objetivos</h2>
-
-        <!-- Objetivo General -->
-        <h3 class="objetivos__general-titulo">Objetivo General</h3>
-        <p class="objetivos__general-texto">
-            Brindar soluciones integrales en outsourcing y gestión del talento humano, optimizando los procesos laborales 
-            y contribuyendo al crecimiento mediante un servicio ágil, confiable e innovador.
-        </p>
-
-        <!-- Objetivos Específicos -->
-        <h3 class="objetivos__especificos-titulo objetivos__especificos-titulo--bounce">
-            Objetivos Específicos
-        </h3>
-
-        <ol class="objetivos__lista-grid">
-            <li class="objetivos__item">
-                Conectar empresas con personal calificado, garantizando eficiencia y resultados en cada proceso de contratación.
-            </li>
-
-            <li class="objetivos__item">
-                Fortalecer la capacitación y desarrollo del talento humano, promoviendo el crecimiento profesional y la productividad.
-            </li>
-
-            <li class="objetivos__item">
-                Implementar herramientas tecnológicas que mejoren la gestión y reduzcan los tiempos operativos.
-            </li>
-
-            <li class="objetivos__item">
-                Consolidar alianzas estratégicas con empresas de diferentes sectores para ampliar el alcance del servicio.
-            </li>
-        </ol>
-    </div>
-</section>
-
-
-
-
-
-    <!-- Sección Nuestro Enfoque -->
-
-
-
-
-
-<section id="nuestro-enfoque" class="enfoque">
-    <div class="enfoque__container">
-
-        <h2 class="enfoque__titulo">Nuestro Enfoque</h2>
-
-        <div class="enfoque__contenido">
-            <p class="enfoque__texto">
-                En <strong>Instant Talent</strong> trabajamos con enfoque humano, tecnológico y estratégico
-                para garantizar que cada empresa encuentre el talento que necesita y cada persona 
-                cuente con oportunidades reales de crecimiento.
-            </p>
-        </div>
-    </div>
-</section>
-
-    
-
-
-
-    <!-- Sección Politicas -->
-
-    
-
-
-
-    <section id="politicas">
+        <a class="hero__scroll" href="#nosotros" aria-label="Desplazarse a la sección Nosotros"><span aria-hidden="true"></span> Desliza para descubrir</a>
+        <div class="hero__index" aria-hidden="true">01 <span></span> 10</div>
+      </section>
+
+      <section class="about section section--muted" id="nosotros" aria-labelledby="about-title">
         <div class="container">
-            <h2>Políticas</h2>
-            
-            <div class="politicas-layout">
-                <dl class="politicas-lista">
-                    <dt class="politica-titulo">Política de Calidad:</dt>
-                    <dd class="politica-descripcion">Garantizamos un servicio eficiente, confiable y orientado a la satisfacción del cliente, cumpliendo estándares legales.</dd>
-                    
-                    <dt class="politica-titulo">Política de Talento Humano:</dt>
-                    <dd class="politica-descripcion">Promovemos la igualdad y el bienestar del equipo, reconociendo el talento como motor principal.</dd>
-                    
-                    <dt class="politica-titulo">Política de Confidencialidad:</dt>
-                    <dd class="politica-descripcion">Protegemos la información de clientes, aliados y colaboradores con integridad, discreción y responsabilidad.</dd>
-                    
-                    <dt class="politica-titulo">Política de Responsabilidad Empresarial:</dt>
-                    <dd class="politica-descripcion">Actuamos con ética, respeto y compromiso social, contribuyendo al desarrollo sostenible y al empleo digno.</dd>
-                    
-                    <dt class="politica-titulo">Política de Innovación y Mejora Continua:</dt>
-                    <dd class="politica-descripcion">Fomentamos la innovación y actualización constante, buscando siempre la mejora y eficiencia en el servicio.</dd>
-                </dl>
-                
-                <div class="politicas-visual">
-                    <img src="./img/02-politicas.png">
-                </div>
+          <div class="section-heading section-heading--split" data-reveal="fade-up">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__number">01</span> Quiénes somos</p>
+              <h2 class="section-title" id="about-title">El trabajo cambia<br><span class="text-gradient">cuando las personas cuentan.</span></h2>
             </div>
-        </div>
-    </section>
+            <p class="section-heading__intro">Somos una firma colombiana de gestión humana que acompaña a las organizaciones a atraer, desarrollar y cuidar el talento que necesitan para avanzar.</p>
+          </div>
 
-
-
-
-
-    <!-- Sección Estrategias -->
-
-
-
-
-
-    <section id="estrategias">
-        <div class="container">
-            <div class="estrategias-layout">
-                <div class="estrategias-visual">
-                    <span class="icon-ajedrez">♞</span>
-                </div>
-
-                <div class="estrategias-contenido">
-                    <h2>Estrategias</h2>
-                    <ol class="estrategias-lista">
-                        <li class="estrategia-item">
-                            <h3 class="estrategia-titulo">Estrategia de crecimiento:</h3>
-                            <p class="estrategia-texto">Expandir la presencia de la empresa mediante alianzas estratégicas y posicionamiento digital.</p>
-                        </li>
-                        <li class="estrategia-item">
-                            <h3 class="estrategia-titulo">Estrategia de innovación:</h3>
-                            <p class="estrategia-texto">Implementar herramientas tecnológicas que optimicen el reclutamiento, la selección y la gestión de personal.</p>
-                        </li>
-                        <li class="estrategia-item">
-                            <h3 class="estrategia-titulo">Estrategia de fidelización:</h3>
-                            <p class="estrategia-texto">Fortalecer las relaciones con los clientes mediante un servicio personalizado, ágil y de alta calidad.</p>
-                        </li>
-                        <li class="estrategia-item">
-                            <h3 class="estrategia-titulo">Estrategia de talento humano:</h3>
-                            <p class="estrategia-texto">Capacitar y desarrollar continuamente al personal para garantizar un servicio profesional, ético y eficiente.</p>
-                        </li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-
-
-    <!-- Sección Equipo/Team -->
-
-
-
-
-
-<section class="team" id="sobre-nosotros" aria-label="Nuestro Equipo">
-    <div class="team__container">
-
-        <h2 class="team__title">Nuestro Equipo</h2>
-        <p>
-            Contamos con un equipo comprometido, profesional y multidisciplinario, apasionado por 
-            la gestión del talento humano. Nos caracteriza la responsabilidad, eficiencia y cercanía 
-            con nuestros clientes, trabajando juntos para ofrecer soluciones ágiles, confiables y 
-            orientadas a resultados.
-        </p>
-
-        <p class="team__subtitle">Conoce a los profesionales que lideran Instant Talent</p>
-
-        <div class="team__grid">
-
-            <!-- 1 -->
-            <article class="team__card">
-                <div class="team__avatar">AA</div>
-                <h3 class="team__name">Ana Maria Aguirre Reina</h3>
-                <p class="team__role">Gerente General</p>
-                <p class="team__description">
-                    Lidera la dirección estratégica de la empresa, garantizando crecimiento, 
-                    rentabilidad y posicionamiento en outsourcing.
-                </p>
+          <div class="about__grid">
+            <article class="statement-card statement-card--mission" data-reveal="fade-up">
+              <span class="statement-card__index">01 / MISIÓN</span>
+              <h3>Activamos el potencial de las personas y los equipos.</h3>
+              <p>Diseñamos soluciones responsables de gestión humana que conectan las necesidades del negocio con experiencias de trabajo dignas, productivas y sostenibles.</p>
+              <span class="statement-card__mark" aria-hidden="true">M</span>
             </article>
-
-            <!-- 2 -->
-            <article class="team__card">
-                <div class="team__avatar">BJ</div>
-                <h3 class="team__name">Brayan Javier Caceres Sanchez</h3>
-                <p class="team__role">Jefe Contable</p>
-                <p class="team__description">
-                    Controla la contabilidad y asegura el cumplimiento legal y fiscal para soporte 
-                    estratégico.
-                </p>
+            <article class="statement-card statement-card--vision" data-reveal="fade-up">
+              <span class="statement-card__index">02 / VISIÓN</span>
+              <h3>Ser el aliado que transforma la manera de trabajar.</h3>
+              <p>Construiremos relaciones de largo plazo reconocidas por su confianza, agilidad y capacidad de generar oportunidades de crecimiento para empresas y personas.</p>
+              <span class="statement-card__mark" aria-hidden="true">V</span>
             </article>
+            <div class="about__purpose" data-reveal="fade-up">
+              <span class="about__purpose-icon" aria-hidden="true">✳</span>
+              <p><strong>Nuestro propósito</strong> es hacer que el encuentro entre talento y oportunidad se convierta en progreso compartido.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- 3 -->
-            <article class="team__card">
-                <div class="team__avatar">KG</div>
-                <h3 class="team__name">Kevin Andres Garzon Vohorquez</h3>
-                <p class="team__role">Jefe de TI</p>
-                <p class="team__description">
-                    Dirige la infraestructura tecnológica, garantizando seguridad y continuidad 
-                    operativa.
-                </p>
+      <section class="services section" id="servicios" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-heading section-heading--center" data-reveal="fade-up">
+            <p class="eyebrow"><span class="eyebrow__number">02</span> Lo que hacemos</p>
+            <h2 class="section-title" id="services-title">Soluciones que mueven<br><span class="text-gradient">tu organización.</span></h2>
+            <p class="section-heading__intro">Nos integramos a tus retos para convertir la gestión de personas en una ventaja competitiva.</p>
+          </div>
+          <div class="card-grid services__grid">
+            <article class="service-card card-surface" data-reveal="fade-up" data-tilt>
+              <div class="service-card__top"><span class="service-card__number">01</span><span class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="20" cy="18" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M5 41c1.8-7.5 7-11.2 15-11.2 4.1 0 7.4 1 9.8 3M32 8l2.4 5.2 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1-5.5-4-3.8 5.6-.7L32 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span></div>
+              <h3>Reclutamiento y Selección</h3>
+              <p>Encontramos personas que encajan con el rol, la cultura y el momento de tu organización. Evaluamos competencias con procesos claros y cercanos.</p>
+              <a class="text-link" href="#contacto" data-cta="servicio-reclutamiento">Encontrar el perfil ideal <span aria-hidden="true">↗</span></a>
+              <span class="service-card__glow" aria-hidden="true"></span>
             </article>
-
-            <!-- 4 -->
-            <article class="team__card">
-                <div class="team__avatar">EB</div>
-                <h3 class="team__name">Engel Eilyn Bernal Garrido</h3>
-                <p class="team__role">Jefe de Marketing</p>
-                <p class="team__description">
-                    Diseña estrategias de mercadeo para posicionar la marca y atraer nuevos clientes.
-                </p>
+            <article class="service-card card-surface" data-reveal="fade-up" data-tilt>
+              <div class="service-card__top"><span class="service-card__number">02</span><span class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M7 39h34M11 39V19l13-9 13 9v20M18 39V27h12v12M18 20h.01M30 20h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m19 15 4 4 7-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span></div>
+              <h3>Capacitación y Desarrollo</h3>
+              <p>Fortalecemos habilidades, liderazgo y colaboración con experiencias de aprendizaje alineadas con los objetivos de cada equipo.</p>
+              <a class="text-link" href="#contacto" data-cta="servicio-capacitacion">Desarrollar el talento <span aria-hidden="true">↗</span></a>
+              <span class="service-card__glow" aria-hidden="true"></span>
             </article>
-
-            <!-- 5 -->
-            <article class="team__card">
-                <div class="team__avatar">JG</div>
-                <h3 class="team__name">Joseph Nicolas Guevara Garnica</h3>
-                <p class="team__role">Jefe de RRHH</p>
-                <p class="team__description">
-                    Gestiona el talento humano, fomentando bienestar, desarrollo y retención.
-                </p>
+            <article class="service-card card-surface" data-reveal="fade-up" data-tilt>
+              <div class="service-card__top"><span class="service-card__number">03</span><span class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M8 37V14l16-7 16 7v23M15 37V20h18v17M20 26h.01M28 26h.01M20 32h.01M28 32h.01M5 41h38" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m19 15 3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span></div>
+              <h3>Outsourcing Operativo</h3>
+              <p>Administramos equipos operativos con atención integral, acompañamiento continuo y prácticas que priorizan la seguridad y el bienestar.</p>
+              <a class="text-link" href="#contacto" data-cta="servicio-outsourcing">Optimizar la operación <span aria-hidden="true">↗</span></a>
+              <span class="service-card__glow" aria-hidden="true"></span>
             </article>
-
-            <!-- 6 -->
-            <article class="team__card">
-                <div class="team__avatar">IT</div>
-                <h3 class="team__name">Instant Talent</h3>
-                <p class="team__role">Equipo Complementario</p>
-                <p class="team__description">
-                    Profesionales de apoyo en áreas administrativas, operativas y estratégicas.
-                </p>
-            </article>
-
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-
-
-
-
-
-    <!-- Sección de Especificaciones -->
-
-
-
-
-
-    <section id="especificaciones">
+      <section class="values section section--muted" id="valores" aria-labelledby="values-title">
         <div class="container">
-            <div class="especificaciones-content">
-                <h2 class="section-title">Servicio integral para tu negocio</h2>
-                <p class="especificaciones-text">
-                    En Instant Talent, ofrecemos soluciones completas en 
-                    <strong>outsourcing, gestión del talento y capacitación</strong>, diseñadas para optimizar 
-                    tus procesos, reducir costos y fortalecer el crecimiento de tu empresa con personal 
-                    calificado y comprometido.
-                </p>
-            </div>
+          <div class="section-heading section-heading--center" data-reveal="fade-up">
+            <p class="eyebrow"><span class="eyebrow__number">03</span> Nuestra forma de hacer</p>
+            <h2 class="section-title" id="values-title">Principios para trabajar<br><span class="text-gradient">mejor, juntos.</span></h2>
+          </div>
+          <div class="card-grid values__grid">
+            <article class="value-card" data-reveal="fade-up"><span class="value-card__symbol" aria-hidden="true">✳</span><h3>Empatía</h3><p>Escuchamos a las personas y entendemos su contexto antes de proponer soluciones.</p></article>
+            <article class="value-card" data-reveal="fade-up"><span class="value-card__symbol" aria-hidden="true">◈</span><h3>Integridad</h3><p>Actuamos con transparencia, respeto y coherencia en cada relación y decisión.</p></article>
+            <article class="value-card" data-reveal="fade-up"><span class="value-card__symbol" aria-hidden="true">↗</span><h3>Agilidad</h3><p>Respondemos con criterio y oportunidad, sin perder de vista la calidad del proceso.</p></article>
+            <article class="value-card" data-reveal="fade-up"><span class="value-card__symbol" aria-hidden="true">◎</span><h3>Excelencia</h3><p>Aprendemos y mejoramos continuamente para entregar resultados consistentes.</p></article>
+            <article class="value-card" data-reveal="fade-up"><span class="value-card__symbol" aria-hidden="true">⌘</span><h3>Colaboración</h3><p>Construimos soluciones con nuestros clientes, equipos y comunidades.</p></article>
+            <article class="value-card" data-reveal="fade-up"><span class="value-card__symbol" aria-hidden="true">✦</span><h3>Equidad</h3><p>Promovemos oportunidades justas y ambientes de trabajo incluyentes y seguros.</p></article>
+          </div>
         </div>
-    </section>
+      </section>
 
+      <section class="objectives section" id="objetivos" aria-labelledby="objectives-title">
+        <div class="container objectives__layout">
+          <div class="objectives__intro" data-reveal="fade-up">
+            <p class="eyebrow"><span class="eyebrow__number">04</span> Ambición con dirección</p>
+            <h2 class="section-title" id="objectives-title">Crecimiento que<br><span class="text-gradient">se puede medir.</span></h2>
+            <p class="section-heading__intro">Nuestros objetivos convierten el propósito en compromisos concretos para clientes, colaboradores y candidatos.</p>
+            <a class="text-link" href="#contacto" data-cta="objetivos-contacto">Hablemos de tus metas <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="objectives__list">
+            <article class="objective" data-reveal="fade-up"><span class="objective__value" data-count="90">90<span>%</span></span><div><h3>Shortlists oportunas</h3><p>Presentar perfiles finalistas en máximo 10 días hábiles, según la complejidad del rol.</p></div></article>
+            <article class="objective" data-reveal="fade-up"><span class="objective__value" data-count="85">85<span>%</span></span><div><h3>Experiencias memorables</h3><p>Alcanzar una satisfacción igual o superior al 85% en la evaluación anual de clientes.</p></div></article>
+            <article class="objective" data-reveal="fade-up"><span class="objective__value" data-count="100">100<span>%</span></span><div><h3>Aprendizaje aplicado</h3><p>Diseñar cada programa de capacitación con indicadores de aprendizaje y seguimiento.</p></div></article>
+          </div>
+        </div>
+      </section>
 
+      <section class="policies section section--muted" id="politicas" aria-labelledby="policies-title">
+        <div class="container policies__layout">
+          <div class="policies__content" data-reveal="fade-left">
+            <p class="eyebrow"><span class="eyebrow__number">05</span> Confianza en cada decisión</p>
+            <h2 class="section-title" id="policies-title">Hacemos lo correcto,<br><span class="text-gradient">incluso cuando nadie mira.</span></h2>
+            <p class="section-heading__intro">Nuestras políticas son el marco común para prestar un servicio responsable, cuidar la información y respetar los derechos de todas las personas.</p>
+            <ul class="policy-list">
+              <li><span class="policy-list__check" aria-hidden="true">✓</span><div><h3>Calidad y mejora continua</h3><p>Medimos el servicio, atendemos oportunidades y aprendemos de cada proceso.</p></div></li>
+              <li><span class="policy-list__check" aria-hidden="true">✓</span><div><h3>Bienestar, diversidad y equidad</h3><p>Prevenimos la discriminación y promovemos condiciones de trabajo seguras y dignas.</p></div></li>
+              <li><span class="policy-list__check" aria-hidden="true">✓</span><div><h3>Privacidad y confidencialidad</h3><p>Tratamos los datos personales con responsabilidad, finalidad legítima y reserva.</p></div></li>
+              <li><span class="policy-list__check" aria-hidden="true">✓</span><div><h3>Ética y cumplimiento</h3><p>Actuamos con integridad y observamos la normativa laboral aplicable en Colombia.</p></div></li>
+            </ul>
+          </div>
+          <figure class="policy-visual" data-reveal="zoom-in">
+            <div class="policy-visual__frame">
+              <img src="./img/02-politicas.png" alt="Ilustración gráfica de políticas, cumplimiento y mejora continua" width="649" height="495" loading="lazy" decoding="async">
+              <span class="policy-visual__ring" aria-hidden="true"></span>
+            </div>
+            <figcaption><span>Principios claros</span><span>Procesos responsables</span></figcaption>
+          </figure>
+        </div>
+      </section>
 
-
-
-    <!-- Seccion Servicios -->
-
-
-
-
-
-    <section id="servicios">
+      <section class="strategy section" id="estrategias" aria-labelledby="strategy-title">
         <div class="container">
-            <div class="services__grid">
-                
-                <div class="service-card">
-                    <div class="service-icon-placeholder">
-                        <span class="icon-stack">👨‍🎓</span> </div>
-                    <h3 class="service-card-title">Reclutamiento y Selección</h3>
-                    <p class="service-card-description">
-                        Encontramos el perfil ideal para cada cargo. Aplicamos procesos de selección profesionales, evaluaciones por 
-                        competencias y filtros personalizados para asegurar el mejor talento para tu organización.
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon-placeholder">
-                        <span class="icon-circle">📚</span> </div>
-                    <h3 class="service-card-title">Capacitación y Desarrollo</h3>
-                    <p class="service-card-description">
-                        Impulsamos el crecimiento del talento de tu empresa a través de programas de formación y desarrollo continuo. 
-                        Diseñamos capacitaciones adaptadas a tus necesidades, fortaleciendo competencias, liderazgo y productividad para 
-                        alcanzar los objetivos organizacionales.
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon-placeholder">
-                        <span class="icon-triangle">💼</span> </div>
-                    <h3 class="service-card-title">Outsourcing de Personal Operativo</h3>
-                    <p class="service-card-description">
-                        Optimizamos tu operación con soluciones de outsourcing especializado. Nos encargamos del reclutamiento, contratación 
-                        y administración de personal operativo calificado, garantizando eficiencia, cumplimiento y resultados inmediatos 
-                        para tu negocio.
-                    </p>
-                </div>
+          <div class="section-heading section-heading--split" data-reveal="fade-up">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__number">06</span> Nuestra diferencia</p>
+              <h2 class="section-title" id="strategy-title">Pensamos en personas.<br><span class="text-gradient">Actuamos con estrategia.</span></h2>
             </div>
+            <p class="section-heading__intro">Cada intervención parte de escuchar, entender el negocio y diseñar una respuesta a la medida.</p>
+          </div>
+          <div class="strategy__grid">
+            <article class="strategy-card" data-reveal="fade-up"><span class="strategy-card__number">A</span><h3>Diagnóstico cercano</h3><p>Conversamos con los equipos y revisamos el contexto antes de definir alcance, perfiles e indicadores.</p></article>
+            <article class="strategy-card" data-reveal="fade-up"><span class="strategy-card__number">B</span><h3>Datos con criterio humano</h3><p>Usamos herramientas de evaluación como apoyo, combinando evidencia con juicio profesional y trato digno.</p></article>
+            <article class="strategy-card" data-reveal="fade-up"><span class="strategy-card__number">C</span><h3>Acompañamiento continuo</h3><p>Seguimos presentes después de la contratación para cuidar la integración, el desempeño y la relación.</p></article>
+            <article class="strategy-card" data-reveal="fade-up"><span class="strategy-card__number">D</span><h3>Mejora compartida</h3><p>Revisamos avances junto al cliente y ajustamos el plan para mantener el servicio relevante y medible.</p></article>
+          </div>
         </div>
-    </section>
+      </section>
 
-
-
-
-    <!-- Sección Beneficios -->
-
-
-
-
-    <section id="beneficios">
+      <section class="process section section--muted" id="proceso" aria-labelledby="process-title">
         <div class="container">
-            <div class="beneficios-layout">
-                <div class="beneficios-visual">
-                    <span class="icon-beneficios">💰</span>
-                </div>
-                
-                <div class="beneficios-contenido">
-                    <h2>Beneficios de Elegirnos</h2>
-                    <ul class="beneficios-lista">
-                        <li class="beneficio-item">Reducción de costos y tiempos de contratación.</li>
-                        <li class="beneficio-item">Procesos confiables y 100% legales.</li>
-                        <li class="beneficio-item">Personal calificado y evaluado por competencias.</li>
-                        <li class="beneficio-item">Asesoría continua y acompañamiento personalizado.</li>
-                        <li class="beneficio-item">Adaptabilidad a las necesidades de cada cliente.</li>
-                    </ul>
-                </div>
-            </div>
+          <div class="section-heading section-heading--center" data-reveal="fade-up">
+            <p class="eyebrow"><span class="eyebrow__number">07</span> De la necesidad al impacto</p>
+            <h2 class="section-title" id="process-title">Un proceso claro.<br><span class="text-gradient">Un equipo más fuerte.</span></h2>
+            <p class="section-heading__intro">Cinco momentos para convertir una necesidad en una solución acompañada de principio a fin.</p>
+          </div>
+          <ol class="process__timeline">
+            <li class="process-step" data-reveal="fade-up"><span class="process-step__number">01</span><span class="process-step__line" aria-hidden="true"></span><h3>Diagnóstico</h3><p>Escuchamos el reto, entendemos el contexto y acordamos cómo medir el éxito.</p></li>
+            <li class="process-step" data-reveal="fade-up"><span class="process-step__number">02</span><span class="process-step__line" aria-hidden="true"></span><h3>Búsqueda</h3><p>Activamos canales pertinentes y conectamos con personas alineadas al perfil.</p></li>
+            <li class="process-step" data-reveal="fade-up"><span class="process-step__number">03</span><span class="process-step__line" aria-hidden="true"></span><h3>Selección</h3><p>Evaluamos competencias y presentamos recomendaciones transparentes.</p></li>
+            <li class="process-step" data-reveal="fade-up"><span class="process-step__number">04</span><span class="process-step__line" aria-hidden="true"></span><h3>Onboarding</h3><p>Facilitamos una integración clara, acogedora y preparada para el rol.</p></li>
+            <li class="process-step" data-reveal="fade-up"><span class="process-step__number">05</span><span class="process-step__line" aria-hidden="true"></span><h3>Seguimiento</h3><p>Acompañamos los primeros hitos y conversamos sobre oportunidades de mejora.</p></li>
+          </ol>
         </div>
-    </section>
+      </section>
 
-
-
-
-
-    <!-- Sección Proceso -->
-
-
-
-
-
-    <section id="proceso">
+      <section class="team section" id="equipo" aria-labelledby="team-title">
         <div class="container">
-            <div class="proceso-visual">
-                <span class="icon-engranaje">⚙️</span>
+          <div class="section-heading section-heading--split" data-reveal="fade-up">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__number">08</span> Personas detrás del propósito</p>
+              <h2 class="section-title" id="team-title">Experiencia diversa.<br><span class="text-gradient">Una misma convicción.</span></h2>
             </div>
-            <div class="proceso-header">
-                <h2>Cómo Funciona Nuestro Proceso</h2>
-            </div>  
-                <ul class="proceso-pasos">
-                    <li class="paso-item"><strong>1.</strong> La empresa solicita el personal.</li>
-                    <li class="paso-item"><strong>2.</strong> Instant Talent realiza la búsqueda y selección.</li>
-                    <li class="paso-item"><strong>3.</strong> Se presenta el candidato ideal.</li>
-                    <li class="paso-item"><strong>4.</strong> Se firma el contrato y se inicia la gestión.</li>
-                </ul>
+            <p class="section-heading__intro">Un equipo interdisciplinario que une visión de negocio, conocimiento humano y compromiso con las personas.</p>
+          </div>
+          <div class="card-grid team__grid">
+            <article class="team-card card-surface" data-reveal="fade-up"><div class="team-card__avatar team-card__avatar--one" aria-hidden="true">AR</div><div><h3>Ana María Rojas</h3><p class="team-card__role">Dirección general</p></div><p>Conecta la visión de la compañía con alianzas de largo plazo y crecimiento responsable.</p></article>
+            <article class="team-card card-surface" data-reveal="fade-up"><div class="team-card__avatar team-card__avatar--two" aria-hidden="true">CM</div><div><h3>Camilo Méndez</h3><p class="team-card__role">Liderazgo de selección</p></div><p>Diseña procesos de atracción centrados en competencias, potencial y afinidad cultural.</p></article>
+            <article class="team-card card-surface" data-reveal="fade-up"><div class="team-card__avatar team-card__avatar--three" aria-hidden="true">LP</div><div><h3>Laura Pardo</h3><p class="team-card__role">Desarrollo organizacional</p></div><p>Impulsa experiencias de aprendizaje que fortalecen habilidades y colaboración.</p></article>
+            <article class="team-card card-surface" data-reveal="fade-up"><div class="team-card__avatar team-card__avatar--four" aria-hidden="true">JS</div><div><h3>Julián Salcedo</h3><p class="team-card__role">Operaciones y servicio</p></div><p>Acompaña la operación diaria para construir equipos estables, seguros y comprometidos.</p></article>
+          </div>
+          <p class="team__note">Perfiles ficticios creados para esta experiencia demostrativa.</p>
         </div>
-    </section>
+      </section>
 
-
-
-
-
-    <!-- Sección Compromiso -->
-
-
-
-
-
-    <section id="compromiso">
-        <div class="container">
-            <div class="compromiso-contenido">
-                <h2>Nuestro Compromiso</h2>
-                <p class="compromiso-texto">
-                    En Instant Talent trabajamos con pasión y responsabilidad para conectar a las empresas con el 
-                    talento que necesitan, fortaleciendo el crecimiento de ambos.
-                </p>
+      <section class="contact section" id="contacto" aria-labelledby="contact-title">
+        <div class="contact__ambient" aria-hidden="true"></div>
+        <div class="container contact__layout">
+          <div class="contact__intro" data-reveal="fade-left">
+            <p class="eyebrow"><span class="eyebrow__number">09</span> El siguiente paso empieza aquí</p>
+            <h2 class="section-title" id="contact-title">Hagamos que el<br><span class="text-gradient">talento avance.</span></h2>
+            <p class="section-heading__intro">Cuéntanos qué necesita tu organización. Conversemos para explorar una solución que se ajuste a tu contexto.</p>
+            <div class="contact__details">
+              <a href="mailto:hola@instanttalent.co"><span class="contact__detail-label">Escríbenos</span><span>hola@instanttalent.co</span></a>
+              <a href="tel:+576015550148"><span class="contact__detail-label">Llámanos</span><span>+57 (601) 555 0148</span></a>
+              <p><span class="contact__detail-label">Encuéntranos</span><span>Bogotá, Colombia</span></p>
             </div>
+          </div>
+          <form class="contact-form card-surface" action="mailto:hola@instanttalent.co" method="post" enctype="text/plain" data-contact-form data-reveal="fade-right">
+            <p class="contact-form__heading">Cuéntanos sobre tu reto</p>
+            <div class="contact-form__row">
+              <div class="form-field"><label for="contact-name">Nombre</label><input id="contact-name" name="nombre" autocomplete="name" required minlength="2" placeholder="Tu nombre"></div>
+              <div class="form-field"><label for="contact-company">Empresa</label><input id="contact-company" name="empresa" autocomplete="organization" required minlength="2" placeholder="Nombre de tu empresa"></div>
+            </div>
+            <div class="contact-form__row">
+              <div class="form-field"><label for="contact-email">Correo corporativo</label><input id="contact-email" name="correo" type="email" autocomplete="email" required placeholder="nombre@empresa.com"></div>
+              <div class="form-field"><label for="contact-service">¿Qué necesitas?</label><select id="contact-service" name="servicio" required>
+                <option value="" selected disabled>Selecciona un servicio</option>
+                <option value="seleccion">Reclutamiento y selección</option>
+                <option value="capacitacion">Capacitación y desarrollo</option>
+                <option value="outsourcing">Outsourcing operativo</option>
+                <option value="otro">Otro desafío de talento</option>
+              </select></div>
+            </div>
+            <div class="form-field"><label for="contact-message">Cuéntanos un poco más</label><textarea id="contact-message" name="mensaje" rows="4" required minlength="10" placeholder="¿Qué reto quieres resolver?"></textarea></div>
+            <label class="form-consent"><input type="checkbox" name="autorizacion" required><span>Autorizo el contacto para atender esta solicitud y el tratamiento de mis datos conforme a la <a href="#politicas">política de privacidad</a>.</span></label>
+            <button class="button button--primary contact-form__submit" type="submit" data-cta="formulario-contacto">Enviar solicitud <span aria-hidden="true">↗</span></button>
+            <p class="contact-form__status" role="status" aria-live="polite" data-form-status></p>
+            <noscript><p class="contact-form__fallback">Para enviar el formulario, se abrirá tu aplicación de correo.</p></noscript>
+            <p class="contact-form__disclaimer">En esta demostración el envío se simula localmente; no se transmite ni almacena información.</p>
+          </form>
         </div>
-    </section>
+      </section>
+    </main>
 
-
-
-
-
-    <!-- Sección Contacto y Footer -->
-
-
-
-
-
-
-<footer id="contacto" class="footer" role="contentinfo">
-
-    <div class="footer__container">
-
-        <!-- Contacto -->
-        <div class="footer-contact">
-            <h3 class="contact-title">Ponte en contacto</h3>
-
-            <p class="contact-group">
-                <strong>Visítanos</strong><br>
-                <span class="contact-detail">Bogotá, Colombia</span>
-            </p>
-
-            <p class="contact-group">
-                <strong>Llámanos</strong><br>
-                <span class="contact-detail">(+57) ### #### ###</span>
-            </p>
-
-            <p class="contact-group">
-                <strong>Email</strong><br>
-                <span class="contact-detail">www.munetonsantiago@gmail.com</span>
-            </p>
+    <footer class="site-footer">
+      <div class="container site-footer__main">
+        <div class="site-footer__brand">
+          <a class="brand brand--footer" href="#inicio" aria-label="Instant Talent, volver al inicio">
+            <img class="brand__logo" src="./img/01-logo-instant-talent.png" alt="" width="741" height="698" loading="lazy" decoding="async">
+            <span class="brand__wordmark"><strong>INSTANT</strong><span>TALENT</span></span>
+          </a>
+          <p>Conectamos organizaciones<br>con el talento que las hace crecer.</p>
         </div>
-
-        <!-- Redes -->
-        <div class="footer__social">
-            <a href="#" aria-label="LinkedIn" class="footer__social-link">
-                <!-- Icono LinkedIn -->
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" fill="currentColor"/>
-                </svg>
+        <div class="site-footer__column">
+          <h2>Explora</h2>
+          <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a>
+        </div>
+        <div class="site-footer__column">
+          <h2>Contacto</h2>
+          <address>
+            <a href="mailto:hola@instanttalent.co">hola@instanttalent.co</a>
+            <a href="tel:+576015550148">+57 (601) 555 0148</a>
+            <span>Bogotá, Colombia</span>
+          </address>
+        </div>
+        <div class="site-footer__column site-footer__column--social">
+          <h2>Sigamos conectados</h2>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/company/instant-talent-outsourcing/" target="_blank" rel="noopener noreferrer" aria-label="Instant Talent en LinkedIn, abre en una pestaña nueva">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.3H2V22h3.2V8.3ZM3.6 2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM22 14.1c0-4.1-2.2-6-5.2-6a4.5 4.5 0 0 0-4.1 2.3V8.3H9.5V22h3.2v-6.8c0-1.8.4-3.6 2.6-3.6s2.3 2.1 2.3 3.7V22H22v-7.9Z"/></svg>
             </a>
-
-            <a href="#" aria-label="Twitter" class="footer__social-link">
-                <!-- Icono Twitter -->
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M22.46 6c-.85.38-1.75.63-2.7.75a4.7 4.7 0 0 0 2.07-2.6c-.9.54-1.9.93-3 1.14a4.7 4.7 0 0 0-8 4.29A13.36 13.36 0 0 1 1.64 4.48a4.7 4.7 0 0 0 1.46 6.28 4.65 4.65 0 0 1-2.13-.59v.06a4.7 4.7 0 0 0 3.77 4.6 4.7 4.7 0 0 1-2.12.08 4.7 4.7 0 0 0 4.39 3.26A9.42 9.42 0 0 1 .96 19.74a13.3 13.3 0 0 0 7.21 2.11c8.65 0 13.38-7.17 13.38-13.38 0-.2 0-.4-.02-.6A9.54 9.54 0 0 0 24 5.34a9.36 9.36 0 0 1-2.7.74z" fill="currentColor"/>
-                </svg>
+            <a href="https://www.instagram.com/instanttalent.co/" target="_blank" rel="noopener noreferrer" aria-label="Instant Talent en Instagram, abre en una pestaña nueva">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
             </a>
-
-            <a href="#" aria-label="Instagram" class="footer__social-link">
-                <!-- Icono Instagram -->
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" fill="currentColor"/>
-                </svg>
-            </a>
+          </div>
+          <p class="site-footer__social-note">Perfiles de ejemplo</p>
         </div>
+      </div>
+      <div class="container site-footer__bottom">
+        <p>© <span data-current-year>2026</span> Instant Talent Outsourcing S.A.S. Todos los derechos reservados.</p>
+        <a href="#inicio" class="site-footer__back">Volver al inicio <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
 
-    </div>
-
-    <div class="footer__credits">
-        <p>&copy; 2025 Instant Talent Outsourcing. Todos los derechos reservados.</p>
-    </div>
-</footer>
-
-    <!-- JavaScript -->
-    <script src="main.js"></script>
-</body>
+    <a class="back-to-top" href="#inicio" aria-label="Volver arriba" data-back-to-top><span aria-hidden="true">↑</span></a>
+  </body>
 </html>

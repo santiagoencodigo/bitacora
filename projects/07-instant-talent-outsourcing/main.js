@@ -1,250 +1,256 @@
-/**
- * INSTANT TALENT - JavaScript Principal
- * Funcionalidades: menú hamburguesa, tracking de CTAs, accesibilidad
- */
+/* Instant Talent: navegación, movimiento accesible e interacciones. */
+(() => {
+  "use strict";
 
-// ========================================
-// VARIABLES GLOBALES
-// ========================================
-const hamburgerBtn = document.querySelector('.header__hamburger');
-const mobileMenu = document.querySelector('.mobile-menu');
-const mobileMenuLinks = document.querySelectorAll('.mobile-menu__link');
-const ctaButtons = document.querySelectorAll('[data-cta]');
+  const menuButton = document.querySelector("[data-menu-toggle]");
+  const mobileNavigation = document.querySelector("#mobile-navigation");
+  const mobileLinks = mobileNavigation
+    ? Array.from(mobileNavigation.querySelectorAll("a[href^='#']"))
+    : [];
+  const header = document.querySelector("[data-header]");
+  const progressBar = document.querySelector(".scroll-progress__bar");
+  const backToTop = document.querySelector("[data-back-to-top]");
+  const hero = document.querySelector(".hero");
+  const heroArt = document.querySelector(".hero-art");
+  const policyFrame = document.querySelector(".policy-visual__frame");
+  const contactForm = document.querySelector("[data-contact-form]");
+  const formStatus = document.querySelector("[data-form-status]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const desktopViewport = window.matchMedia("(min-width: 768px)");
+  const desktopParallax = window.matchMedia(
+    "(min-width: 1024px) and (hover: hover) and (pointer: fine)"
+  );
+  let previousBodyOverflow = "";
+  let scrollFrame = 0;
 
-// Detectar preferencia de movimiento reducido
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setMenuOpen(isOpen, returnFocus = false) {
+    if (!menuButton || !mobileNavigation) return;
 
-// ========================================
-// MENÚ HAMBURGUESA - Toggle y Accesibilidad
-// ========================================
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+    );
+    mobileNavigation.hidden = !isOpen;
 
-/**
- * Abre o cierra el menú mobile
- */
-function toggleMobileMenu() {
-    const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
-    
-    // Toggle aria-expanded
-    hamburgerBtn.setAttribute('aria-expanded', !isExpanded);
-    
-    // Toggle aria-hidden en el menú
-    mobileMenu.setAttribute('aria-hidden', isExpanded);
-    
-    // Prevenir scroll del body cuando el menú está abierto
-    document.body.style.overflow = isExpanded ? '' : 'hidden';
-    
-    // Focus trap simple: enfocar primer enlace al abrir
-    if (!isExpanded && mobileMenuLinks.length > 0) {
-        setTimeout(() => {
-            mobileMenuLinks[0].focus();
-        }, 300);
+    if (isOpen) {
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.classList.add("menu-open");
+      window.requestAnimationFrame(() => mobileLinks[0]?.focus());
+      return;
     }
-    
-    console.log(`Menú móvil ${isExpanded ? 'cerrado' : 'abierto'}`);
-}
 
-/**
- * Cierra el menú mobile
- */
-function closeMobileMenu() {
-    hamburgerBtn.setAttribute('aria-expanded', 'false');
-    mobileMenu.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    console.log('Menú móvil cerrado');
-}
+    document.body.classList.remove("menu-open");
+    document.body.style.overflow = previousBodyOverflow;
+    if (returnFocus) menuButton.focus();
+  }
 
-// Event listener para botón hamburguesa
-if (hamburgerBtn) {
-    hamburgerBtn.addEventListener('click', toggleMobileMenu);
-}
+  menuButton?.addEventListener("click", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+  });
 
-// Cerrar menú al hacer click en un enlace
-mobileMenuLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        closeMobileMenu();
-    });
-});
+  mobileLinks.forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
 
-// Cerrar menú con tecla Escape
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && hamburgerBtn.getAttribute('aria-expanded') === 'true') {
-        closeMobileMenu();
-        hamburgerBtn.focus(); // Devolver foco al botón
+  document.addEventListener("click", (event) => {
+    if (
+      menuButton?.getAttribute("aria-expanded") === "true" &&
+      !mobileNavigation?.contains(event.target) &&
+      !menuButton.contains(event.target)
+    ) {
+      setMenuOpen(false);
     }
-});
+  });
 
-// Cerrar menú al hacer click fuera de él
-document.addEventListener('click', (e) => {
-    const isClickInsideMenu = mobileMenu.contains(e.target);
-    const isClickOnHamburger = hamburgerBtn.contains(e.target);
-    const isMenuOpen = hamburgerBtn.getAttribute('aria-expanded') === 'true';
-    
-    if (!isClickInsideMenu && !isClickOnHamburger && isMenuOpen) {
-        closeMobileMenu();
+  document.addEventListener("keydown", (event) => {
+    if (menuButton?.getAttribute("aria-expanded") !== "true") return;
+
+    if (event.key === "Escape") {
+      setMenuOpen(false, true);
+      return;
     }
-});
 
-// ========================================
-// TRACKING DE CTAs - Console logs
-// ========================================
+    if (event.key !== "Tab" || mobileLinks.length === 0) return;
+    const firstLink = mobileLinks[0];
+    const lastLink = mobileLinks[mobileLinks.length - 1];
 
-/**
- * Registra clicks en botones CTA
- */
-function trackCTAClick(ctaName) {
-    console.log(`[CTA CLICKED] Botón: ${ctaName}`);
-    console.log(`[TIMESTAMP] ${new Date().toISOString()}`);
-    
-    // Aquí podrías integrar Google Analytics, Meta Pixel, etc.
-    // Ejemplo: gtag('event', 'click', { 'event_category': 'CTA', 'event_label': ctaName });
-}
-
-// Event listeners para todos los botones CTA
-ctaButtons.forEach(button => {
-    button.addEventListener('click', (e) => {
-        const ctaName = e.currentTarget.getAttribute('data-cta');
-        trackCTAClick(ctaName);
-        
-        // Simular navegación (en producción esto iría a la página correspondiente)
-        e.preventDefault();
-        alert(`Navegando a: ${ctaName}`);
-    });
-});
-
-// ========================================
-// ANIMACIONES Y EFECTOS VISUALES
-// ========================================
-
-/**
- * Efecto parallax suave en el hero (DESHABILITADO)
- * Se puede habilitar si se desea, pero puede causar problemas de scroll
- */
-function initParallax() {
-    // Función deshabilitada para evitar problemas de scroll
-    // Si deseas habilitarla, descomenta el código y ajusta el parallaxSpeed
-    
-    /*
-    if (prefersReducedMotion) {
-        console.log('Parallax deshabilitado: usuario prefiere movimiento reducido');
-        return;
+    if (event.shiftKey && document.activeElement === firstLink) {
+      event.preventDefault();
+      lastLink.focus();
+    } else if (!event.shiftKey && document.activeElement === lastLink) {
+      event.preventDefault();
+      firstLink.focus();
     }
-    
-    const heroVisual = document.querySelector('.hero__visual-decoration');
-    
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const parallaxSpeed = 0.3;
-        
-        if (heroVisual && scrolled < 1000) {
-            heroVisual.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
+  });
+
+  desktopViewport.addEventListener("change", (event) => {
+    if (event.matches) setMenuOpen(false);
+  });
+
+  function updateScrollUI() {
+    scrollFrame = 0;
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const progress =
+      scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+    }
+
+    header?.classList.toggle("is-compact", window.scrollY > 24);
+    backToTop?.classList.toggle("is-visible", window.scrollY > 560);
+
+    if (!reducedMotion.matches && desktopParallax.matches) {
+      if (hero && heroArt) {
+        const bounds = hero.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+          const offset = Math.max(-28, Math.min(28, -bounds.top * 0.045));
+          heroArt.style.transform = `translate3d(0, ${offset}px, 0)`;
         }
-    });
-    
-    console.log('Efecto parallax inicializado');
-    */
-    
-    console.log('Efecto parallax deshabilitado para mejor experiencia de scroll');
-}
-
-// No inicializar parallax por defecto
-// initParallax();
-
-// ========================================
-// SMOOTH SCROLL PARA NAVEGACIÓN
-// ========================================
-
-/**
- * Scroll suave para enlaces internos
- */
-function initSmoothScroll() {
-    const navLinks = document.querySelectorAll('a[href^="#"]');
-    
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            const targetId = link.getAttribute('href');
-            
-            // Ignorar el skip link
-            if (targetId === '#main-content') return;
-            
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                e.preventDefault();
-                
-                // Cerrar menú mobile si está abierto
-                if (window.innerWidth < 769) {
-                    closeMobileMenu();
-                }
-                
-                // Scroll suave
-                targetSection.scrollIntoView({
-                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
-                    block: 'start'
-                });
-                
-                console.log(`Navegando a sección: ${targetId}`);
-            }
-        });
-    });
-}
-
-// Inicializar smooth scroll
-initSmoothScroll();
-
-// ========================================
-// MANEJO DE RESIZE - Cerrar menú en desktop
-// ========================================
-
-/**
- * Cierra el menú mobile si la ventana se redimensiona a desktop
- */
-function handleResize() {
-    if (window.innerWidth > 768) {
-        closeMobileMenu();
+      }
+      if (policyFrame) {
+        const bounds = policyFrame.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+          const centerOffset =
+            window.innerHeight / 2 - (bounds.top + bounds.height / 2);
+          const offset = Math.max(-12, Math.min(12, centerOffset * 0.025));
+          policyFrame.style.setProperty("--policy-parallax-y", `${offset}px`);
+        }
+      }
+    } else {
+      heroArt?.style.removeProperty("transform");
+      policyFrame?.style.removeProperty("--policy-parallax-y");
     }
-}
+  }
 
-// Debounce para optimizar el evento resize
-let resizeTimer;
-window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(handleResize, 250);
-});
+  function requestScrollUpdate() {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollUI);
+  }
 
-// ========================================
-// INICIALIZACIÓN
-// ========================================
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  requestScrollUpdate();
 
-/**
- * Función principal de inicialización
- */
-function init() {
-    console.log('🚀 Instant Talent - Sitio inicializado correctamente');
-    console.log(`📱 Viewport: ${window.innerWidth}x${window.innerHeight}`);
-    console.log(`♿ Movimiento reducido: ${prefersReducedMotion ? 'Sí' : 'No'}`);
-    
-    // Verificar que todos los elementos críticos existen
-    if (!hamburgerBtn) console.warn('⚠️ Botón hamburguesa no encontrado');
-    if (!mobileMenu) console.warn('⚠️ Menú mobile no encontrado');
-    if (ctaButtons.length === 0) console.warn('⚠️ No se encontraron botones CTA');
-}
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -36px 0px" }
+    );
 
-// Ejecutar cuando el DOM esté listo
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
-}
+    revealItems.forEach((item) => revealObserver.observe(item));
+  }
 
-// ========================================
-// PREFERS REDUCED MOTION - Listener dinámico
-// ========================================
+  const sections = Array.from(
+    document.querySelectorAll("main section[id]")
+  );
+  const navigationLinks = document.querySelectorAll(
+    ".site-nav__link, .mobile-nav__link"
+  );
 
-/**
- * Escuchar cambios en la preferencia de movimiento
- */
-const motionMediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-motionMediaQuery.addEventListener('change', () => {
-    console.log('Preferencia de movimiento cambiada');
-    location.reload(); // Recargar para aplicar cambios
-});
+  if ("IntersectionObserver" in window && sections.length > 0) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries.filter((entry) => entry.isIntersecting);
+        if (visibleSections.length === 0) return;
+
+        visibleSections.sort(
+          (first, second) =>
+            second.intersectionRatio - first.intersectionRatio
+        );
+        const activeId = visibleSections[0].target.id;
+
+        navigationLinks.forEach((link) => {
+          const isActive = link.getAttribute("href") === `#${activeId}`;
+          if (isActive) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+          link.classList.toggle("is-active", isActive);
+        });
+      },
+      { rootMargin: "-34% 0px -54% 0px", threshold: [0, 0.2, 0.5, 0.8] }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  const counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const counterObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const counter = entry.target;
+          const target = Number(counter.dataset.count);
+          const numberText = counter.firstChild;
+          if (!Number.isFinite(target) || !numberText) {
+            observer.unobserve(counter);
+            return;
+          }
+
+          const startTime = performance.now();
+          const duration = 1100;
+
+          function animateCounter(now) {
+            const progress = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - (1 - progress) ** 3;
+            numberText.nodeValue = String(Math.round(target * eased));
+            if (progress < 1) window.requestAnimationFrame(animateCounter);
+          }
+
+          window.requestAnimationFrame(animateCounter);
+          observer.unobserve(counter);
+        });
+      },
+      { threshold: 0.55 }
+    );
+
+    counters.forEach((counter) => counterObserver.observe(counter));
+  }
+
+  document.querySelectorAll("[data-cta]").forEach((cta) => {
+    cta.addEventListener("click", () => {
+      console.log("[Instant Talent · CTA]", {
+        accion: cta.dataset.cta,
+        fecha: new Date().toISOString()
+      });
+    });
+  });
+
+  contactForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+
+    if (formStatus) {
+      formStatus.textContent =
+        "Solicitud validada. Esta demostración no envía ni almacena tus datos.";
+    }
+
+    console.log("[Instant Talent · Contacto]", {
+      evento: "solicitud_simulada",
+      servicio: contactForm.elements.servicio.value,
+      fecha: new Date().toISOString()
+    });
+  });
+
+  document.querySelectorAll("[data-current-year]").forEach((year) => {
+    year.textContent = String(new Date().getFullYear());
+  });
+
+  reducedMotion.addEventListener?.("change", (event) => {
+    if (!event.matches || !("IntersectionObserver" in window)) return;
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+    heroArt?.style.removeProperty("transform");
+    policyFrame?.style.removeProperty("--policy-parallax-y");
+  });
+})();
