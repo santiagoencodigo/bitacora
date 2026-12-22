@@ -6,6 +6,8 @@ Todo empezó con una pregunta sencilla: quería comprobar si era posible inserta
 
 La idea de fondo es evaluar si esta tecnología se puede incorporar más adelante al proyecto `mobile-first` que tengo en desarrollo, con el objetivo de hacerlo más atractivo visualmente añadiendo algún modelo 3D. Antes de integrarlo al proyecto principal, lo correcto era hacer una prueba piloto por primera vez y documentar qué tal funciona.
 
+Link pagina desplegada del index de esta pagina: https://santiagoencodigo.github.io/bitacora/projects/10-mobile-first/changelog/index.html
+
 ---
 
 ## Fecha y registro del commit

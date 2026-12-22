@@ -14,3 +14,14 @@
 - **3.1.14-2** – `docs: ./projects/14-fundamentos-js/ upload ./docs/02-estructuras-de-control-y-logica.md & update changelog.md`
 
   - Se añadió el documento de Estructuras de Control y Lógica: operadores de comparación y lógicos, condicionales (`if`, `else if`, `else`, ternario), `switch`, y ciclos (`for`, `for of`, `for in`, `forEach`, `while`, `do while`), con ejemplos prácticos y el juego de adivinanza.
+
+
+
+---
+
+
+## 2026-12-21
+
+- **3.1.14-3** – `docs: ./projects/14-fundamentos-js/docs/ upload 03-funciones-y-this.md`
+
+  - Se añadió el documento de Funciones y `this`: funciones vs. métodos, POO, funciones puras e impuras, arrow functions y lexical binding, scope chain, closures y ámbito léxico.
