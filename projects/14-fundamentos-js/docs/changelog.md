@@ -25,3 +25,14 @@
 - **3.1.14-3** – `docs: ./projects/14-fundamentos-js/docs/ upload 03-funciones-y-this.md`
 
   - Se añadió el documento de Funciones y `this`: funciones vs. métodos, POO, funciones puras e impuras, arrow functions y lexical binding, scope chain, closures y ámbito léxico.
+
+
+
+---
+
+
+
+## 2026-12-22
+
+- **3.1.14-4** – `docs: ./projects/14-fundamentos-js/docs/ upload 04-manipulacion-de-arrays.md`
+  - Se añadió el documento de Manipulación de Arrays: creación, acceso, mutabilidad e inmutabilidad, `push`, `pop`, `map`, `forEach`, `filter`, `reduce`, `find`, `findIndex`, `slice` y spread operator.
