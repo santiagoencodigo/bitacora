@@ -45,3 +45,14 @@
 
 - **3.1.14-5** – `docs: ./projects/14-fundamentos-js/docs/ upload 05-poo.md`
   - Se añadió el documento de POO: objetos y métodos, funciones constructoras, `prototype`, clases con `class`, herencia con `extends` y `super`, `this`, y el ejercicio de validación de usuarios.
+
+
+
+---
+
+
+
+## 2026-12-22
+
+- **3.1.14-6** – `docs: ./projects/14-fundamentos-js/docs/ upload 06-asincronia.md`
+  - Se añadió el documento de Asincronía: Event Loop, promesas, `async`/`await`, `for await`, fundamentos de HTTP, `fetch`, POST con formularios y DELETE con delegation pattern.
