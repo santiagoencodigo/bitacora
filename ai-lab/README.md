@@ -1,11 +1,8 @@
 <!-- ¿Qué es este proyecto? -->
 
-# AI Learning 🤖
+# ai-lab
 
 > *"Driven by a deep curiosity for Artificial Intelligence"*
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Status: Learning](https://img.shields.io/badge/Status-Active-2ea44f)]()
 
 I'm [santiagoencodigo](https://github.com/santiagoencodigo "https://github.com/santiagoencodigo") a Software Analysis and Development student at SENA [(Colombia)](https://www.undp.org/es/colombia/sobre-colombia "https://www.undp.org/es/colombia/sobre-colombia"). I'm passionate about web development and Generative AI. I believe in Learning by Doing - this repository is my public notebook where I document my journey into AI. 
 
@@ -28,17 +25,6 @@ These are my personal notes and interpretations, for official content please ref
 - Format: Markdown (simple, versionable, readable)
 
 - Structure per module: My personal notes, questions, doubts, resources and links.
-
-**Web Version**
-
-This repository is also a live website: [https://santiagoencodigo.github.io/AI-LEARNING/](https://santiagoencodigo.github.io/AI-LEARNING/ "https://santiagoencodigo.github.io/AI-LEARNING/")
-
-**License**
-
-Mit License - You are free to use, modify, and distribute this code and notes, as long as you keep the original copyright notice.
-
-
-
 
 
 <!-- ¿Cómo usar este proyecto? -->

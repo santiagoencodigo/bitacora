@@ -1,0 +1,52 @@
+# =========================
+# ARCHIVOS DEL SISTEMA
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# EDITORES Y ENTORNOS
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =========================
+# LOGS Y TEMPORALES
+# =========================
+*.log
+*.tmp
+*.temp
+npm-debug.log*
+
+# =========================
+# DEPENDENCIAS
+# =========================
+node_modules/
+
+# =========================
+# VARIABLES DE ENTORNO
+# =========================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
+
+# =========================
+# ARCHIVOS DEL PROYECTO
+# =========================
+*.backup
+*.old
+
+# =========================
+# BUILD / CACHÉ 
+# =========================
+dist/
+build/
+.cache/
+coverage/
