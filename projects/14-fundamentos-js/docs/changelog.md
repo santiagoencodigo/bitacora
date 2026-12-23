@@ -36,3 +36,12 @@
 
 - **3.1.14-4** – `docs: ./projects/14-fundamentos-js/docs/ upload 04-manipulacion-de-arrays.md`
   - Se añadió el documento de Manipulación de Arrays: creación, acceso, mutabilidad e inmutabilidad, `push`, `pop`, `map`, `forEach`, `filter`, `reduce`, `find`, `findIndex`, `slice` y spread operator.
+
+
+---
+
+
+## 2026-12-22
+
+- **3.1.14-5** – `docs: ./projects/14-fundamentos-js/docs/ upload 05-poo.md`
+  - Se añadió el documento de POO: objetos y métodos, funciones constructoras, `prototype`, clases con `class`, herencia con `extends` y `super`, `this`, y el ejercicio de validación de usuarios.
