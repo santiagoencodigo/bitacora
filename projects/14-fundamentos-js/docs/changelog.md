@@ -56,3 +56,17 @@
 
 - **3.1.14-6** – `docs: ./projects/14-fundamentos-js/docs/ upload 06-asincronia.md`
   - Se añadió el documento de Asincronía: Event Loop, promesas, `async`/`await`, `for await`, fundamentos de HTTP, `fetch`, POST con formularios y DELETE con delegation pattern.
+
+
+
+
+---
+
+
+
+
+## 2026-12-22
+
+- **3.1.14-7** – `docs: ./projects/14-fundamentos-js/docs/ upload README.md`
+
+  - Se añadió el README de la carpeta 14-fundamentos-js con la descripción del proyecto, enlaces de la bitácora y el proyecto desplegado, la tabla de los seis documentos de la serie, la estructura de la carpeta y notas de cierre.
