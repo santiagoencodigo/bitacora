@@ -234,7 +234,7 @@ const baseDatosProyectos = [
         "Primer acercamiento a Laravel, el framework de PHP para aplicaciones web robustas."),
 
 
-        
+
 
 
 
@@ -325,78 +325,84 @@ const baseDatosProyectos = [
 
 
 
-
-
+        
 
     // ============================================================
-    // TRIMESTRE 3 
+    // TRIMESTRE 3
     // ============================================================
     new Proyecto("ADSO Trimestre 3", `${ADSO_URL}/trimestre-3/index.html`,
-        "trimestre 3, adso, sena, tercer trimestre, investigacion, javascript, bases de datos, python, prueba tecnica, indice",
+        "trimestre 3, adso, sena, tercer trimestre, investigacion aplicada, javascript, bases de datos, sql, python, poo, prueba tecnica, indice, desarrollo datos y logica",
         "ADSO - Desarrollo", "bi-3-circle", `${ADSO_IMG}/trimestre-3/index.html.png`,
-        "Índice del tercer trimestre: investigación, JavaScript, bases de datos, Python y evaluación técnica."),
+        "Índice del tercer trimestre: investigación, JavaScript, bases de datos, Python y reto técnico."),
 
-    // --- 01 Investigación ---
+    // --- 01 Investigación aplicada ---
     new Proyecto("Introducción a la Investigación", `${ADSO_URL}/trimestre-3/01-investigacion/pages/01-introduccion-investigacion.html`,
-        "investigacion, introduccion, metodo cientifico, metodologia, investigacion aplicada, conceptos, problema, objetivos, academico",
+        "investigacion, introduccion, investigacion aplicada, proceso de investigacion, fuentes, enfoques, metodo cientifico, conceptos clave, contexto tecnologico, academico",
         "ADSO - Análisis", "bi-journal-richtext", `${ADSO_IMG}/trimestre-3/01-investigacion/01-introduccion-investigacion.png`,
-        "Primer acercamiento al método científico y a la investigación aplicada al desarrollo de software."),
+        "Conceptos clave, proceso, fuentes y enfoques de la investigación aplicada al contexto tecnológico."),
     new Proyecto("Guía de Estructura de la Investigación", `${ADSO_URL}/trimestre-3/01-investigacion/pages/02-guia-estructura-investigacion.html`,
-        "guia, estructura, investigacion, informe, planteamiento del problema, justificacion, marco teorico, metodologia, redaccion, academico",
+        "guia, estructura, informe de investigacion, objetivos, planteamiento del problema, metodologia, resultados, justificacion, marco teorico, redaccion",
         "ADSO - Análisis", "bi-signpost-split", `${ADSO_IMG}/trimestre-3/01-investigacion/02-guia-estructura-investigacion.png`,
-        "Esquema ordenado para planear, redactar y presentar un trabajo de investigación con rigor."),
-    new Proyecto("Caso Bienestar a la Mano", `${ADSO_URL}/trimestre-3/01-investigacion/pages/03-caso-bienestar-a-la-mano.html`,
-        "bienestar a la mano, caso, estudio de caso, investigacion, proyecto, practica, analisis, propuesta, aplicacion, sena",
+        "Estructura estándar de un informe: objetivos, planteamiento, metodología y resultados."),
+    new Proyecto("Caso: Bienestar a la Mano", `${ADSO_URL}/trimestre-3/01-investigacion/pages/03-caso-bienestar-a-la-mano.html`,
+        "bienestar a la mano, caso practico, investigacion aplicada, aplicacion movil, app movil institucional, estudio de caso, analisis, propuesta, sena, proyecto",
         "ADSO - Análisis", "bi-heart-pulse", `${ADSO_IMG}/trimestre-3/01-investigacion/03-caso-bienestar-a-la-mano.png`,
-        "Caso de estudio que lleva la investigación a un proyecto real: Bienestar a la Mano."),
+        "Caso práctico de investigación aplicada para una aplicación móvil institucional."),
+    // Nota: en el repositorio el archivo se llama "04-diseño-investigacion.html" (con ñ).
     new Proyecto("Diseño de la Investigación", `${ADSO_URL}/trimestre-3/01-investigacion/pages/04-dise%C3%B1o-investigacion.html`,
-        "diseño, investigacion, metodologia, enfoque, muestra, instrumentos, encuestas, entrevistas, variables, cualitativo, cuantitativo",
+        "diseño de investigacion, metodos, tecnicas de muestreo, muestreo, recoleccion de datos, design thinking, encuestas, entrevistas, instrumentos, planificacion",
         "ADSO - Análisis", "bi-compass", `${ADSO_IMG}/trimestre-3/01-investigacion/04-diseno-investigacion.png`,
-        "Decisiones metodológicas que definen enfoque, muestra e instrumentos de una investigación sólida."),
-    new Proyecto("Normas APA", `${ADSO_URL}/trimestre-3/01-investigacion/pages/05-normas-apa.html`,
-        "normas apa, apa, citas, referencias, bibliografia, formato, trabajos academicos, redaccion, citacion, investigacion",
+        "Planificación de métodos, muestreo y recolección de datos con Design Thinking."),
+    new Proyecto("Normas APA (7ª Edición)", `${ADSO_URL}/trimestre-3/01-investigacion/pages/05-normas-apa.html`,
+        "normas apa, apa 7, septima edicion, formato, citas, referencias, bibliografia, uso etico de la ia, informes academicos, citacion",
         "ADSO - Análisis", "bi-quote", `${ADSO_IMG}/trimestre-3/01-investigacion/05-normas-apa.png`,
-        "Guía de citación y referencias para presentar trabajos académicos con formato impecable."),
+        "Formato, citas, referencias y uso ético de la IA en informes académicos.",
+        ["APA"]),
 
     // --- 02 JavaScript ---
-    new Proyecto("JavaScript", `${ADSO_URL}/trimestre-3/02-javascript/index.html`,
-        "javascript, basico, programacion, js, variables, funciones, condicionales, ciclos, dom, ecmascript, ejercicios, prompt",
+    new Proyecto("JavaScript: Sintaxis Básica", `${ADSO_URL}/trimestre-3/02-javascript/index.html`,
+        "javascript, sintaxis basica, dom, manipulacion del dom, eventos, condicionales, bucles, funciones, validacion de datos, modales, ejercicios desplegables, js",
         "ADSO - Desarrollo", "bi-filetype-js", `${ADSO_IMG}/trimestre-3/02-javascript.png`,
-        "Fundamentos del lenguaje que da vida a la web: variables, funciones y lógica.",
+        "Página interactiva con los fundamentos de JavaScript: DOM, condicionales, bucles y funciones.",
         ["JS"]),
 
-    // --- 03 Bases de datos ---
+    // --- 03 Bases de datos y SQL ---
     new Proyecto("Modelado de Artefactos de Software", `${ADSO_URL}/trimestre-3/03-databases/pages/01-modelado-artefactos-software.html`,
-        "modelado, artefactos, software, diagramas, uml, entidad relacion, modelo de datos, diseño, bases de datos, documentacion",
+        "modelado, artefactos de diseño, software, motores de bd, tipos de datos, modelo entidad relacion, mer, entidades, relaciones, diagramas",
         "ADSO - Diseño", "bi-boxes", `${ADSO_IMG}/trimestre-3/03-databases/01-modelado-artefactos-software.png`,
-        "Representación visual de los elementos que componen un sistema antes de construirlo."),
+        "Artefactos de diseño, motores de BD, tipos de datos y el modelo Entidad-Relación.",
+        ["MER"]),
     new Proyecto("Introducción a las Bases de Datos", `${ADSO_URL}/trimestre-3/03-databases/pages/02-introduccion-bases-de-datos.html`,
-        "bases de datos, introduccion, db, dbms, sgbd, relacional, tablas, registros, llaves, mysql, almacenamiento de datos",
+        "bases de datos, introduccion, normalizacion, reglas de integridad, diccionario de datos, sgbd, sistemas gestores, relacional, entidades, atributos, db",
         "ADSO - Diseño", "bi-database", `${ADSO_IMG}/trimestre-3/03-databases/02-introduccion-bases-de-datos.png`,
-        "Conceptos esenciales para almacenar, organizar y recuperar información de forma estructurada.",
-        ["BD", "DB"]),
+        "Normalización, reglas de integridad, diccionario de datos y sistemas gestores de bases de datos.",
+        ["BD", "DB", "SGBD"]),
     new Proyecto("Sintaxis SQL", `${ADSO_URL}/trimestre-3/03-databases/pages/03-sintaxis-sql.html`,
-        "sql, sintaxis, consultas, select, insert, update, delete, joins, ddl, dml, mysql, bases de datos",
+        "sql, sintaxis, create, insert, update, delete, select, join, procedimientos almacenados, triggers, disparadores, mysql, consultas",
         "ADSO - Desarrollo", "bi-filetype-sql", `${ADSO_IMG}/trimestre-3/03-databases/03-sintaxis-sql.png`,
-        "El lenguaje de consultas que permite crear, leer y transformar datos relacionales.",
+        "Apuntes prácticos: CREATE, INSERT, UPDATE, procedimientos almacenados y triggers.",
         ["SQL"]),
-    new Proyecto("XAMPP", `${ADSO_URL}/trimestre-3/03-databases/pages/04-xampp.html`,
-        "xampp, servidor local, apache, mysql, phpmyadmin, instalacion, localhost, bases de datos, php, entorno de desarrollo",
+    new Proyecto("XAMPP y MariaDB", `${ADSO_URL}/trimestre-3/03-databases/pages/04-xampp.html`,
+        "xampp, mariadb, mysql, mysql workbench, sql server, servidor local, apache, phpmyadmin, normalizacion, consola sql, entorno de desarrollo, localhost",
         "ADSO - Desarrollo", "bi-hdd-network", `${ADSO_IMG}/trimestre-3/03-databases/04-xampp.png`,
-        "Entorno local de servidor y base de datos para probar aplicaciones web."),
+        "Entorno local de desarrollo con MySQL Workbench, normalización y manejo de consolas SQL."),
 
     // --- 04 Python ---
-    new Proyecto("Python", `${ADSO_URL}/trimestre-3/04-python/index.html`,
-        "python, programacion, backend, variables, funciones, listas, diccionarios, sintaxis, scripts, lenguaje, py",
+    new Proyecto("Python: Ejercicios y Módulos", `${ADSO_URL}/trimestre-3/04-python/index.html`,
+        "python, ejercicios, modulos, paquetes, poo, clases, objetos, algoritmia, condicionales, operadores, listas, calculadora, login, scripts",
         "ADSO - Desarrollo", "bi-filetype-py", `${ADSO_IMG}/trimestre-3/04-python.png`,
-        "Introducción a un lenguaje versátil y legible, base del desarrollo backend."),
+        "Scripts, algoritmos y ejercicios de POO: de las estructuras de control a clases y objetos.",
+        ["POO"]),
 
     // --- 05 Prueba técnica ---
-    new Proyecto("Prueba Técnica", `${ADSO_URL}/trimestre-3/05-prueba-tecnica/index.html`,
-        "prueba, tecnica, examen, logica, javascript, evaluacion, ejercicios, algoritmos, resolucion de problemas, js, practica",
+    new Proyecto("Prueba Técnica: Cálculo de Afiliados", `${ADSO_URL}/trimestre-3/05-prueba-tecnica/index.html`,
+        "prueba tecnica, calculo de afiliados, calculadora, iva, descuentos, recargos, trm, divisas, logica financiera, javascript, contrato de aprendizaje, ia",
         "ADSO - Desarrollo", "bi-clipboard-check", `${ADSO_IMG}/trimestre-3/05-prueba-tecnica.png`,
-        "Evaluación práctica que mide la destreza lógica y el dominio técnico adquirido."),
-
+        "Reto de la industria: IVA, descuentos y divisas resueltos con JavaScript y apoyo de IA."),
+    new Proyecto("Calculadora de Afiliados", `${ADSO_URL}/trimestre-3/05-prueba-tecnica/calculadora.html`,
+        "calculadora, afiliados, calculadora de afiliados, iva 19, tarifas de inscripcion, comprador, vendedor, expositor, trm, formulario, javascript",
+        "ADSO - Desarrollo", "bi-calculator", "https://raw.githubusercontent.com/santiagoencodigo/analisis-y-desarrollo-de-software/main/trimestre-3/05-prueba-tecnica/calculadora.png",
+        "Calculadora interactiva que aplica IVA, descuentos, recargos y conversión de moneda a cada afiliado."),
 
 
 

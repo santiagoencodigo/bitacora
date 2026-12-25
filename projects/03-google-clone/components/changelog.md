@@ -1,7 +1,7 @@
 # Changelog
 
 
-
+---
 
 
 
@@ -41,3 +41,16 @@ Se actualizó data.js, la base de datos del buscador del proyecto Google Clone, 
 **Commit:** `3.1.3-6 - feat: ./projects/03-google-clone/components/ update data.js with 2 trimestre(adso)`
 
 Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clone**, enriqueciendo las 15 entradas del **trimestre 2** con los temas reales del README y de las cards del `index.html`: keywords y descripciones más precisas, nuevos alias (`PSeInt`, `OCL`, `DFD`, `XP`, entre otros), *Recursos de Verificación* renombrado a *Recursos Complementarios* y Pseudocódigo y Algoritmia movidos a `ADSO - Desarrollo`. El archivo se mantiene en 81 entradas.
+
+
+
+---
+
+
+
+
+**Fecha:** 24 de diciembre de 2026
+
+**Commit:** `3.1.3-7 - feat: ./projects/03-google-clone/components/ update data.js with 3 trimestre(adso)`
+
+Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clone**, enriqueciendo las entradas del **trimestre 3** con los temas reales del README y de las cards del `index.html`: keywords y descripciones más precisas, nuevos alias (`APA`, `MER`, `SGBD`, `POO`), títulos alineados con el índice y una entrada nueva, *Calculadora de Afiliados*. El archivo pasó de 81 a 82 entradas.
