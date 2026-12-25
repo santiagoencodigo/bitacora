@@ -234,7 +234,7 @@ const baseDatosProyectos = [
         "Primer acercamiento a Laravel, el framework de PHP para aplicaciones web robustas."),
 
 
-
+        
 
 
 
@@ -243,72 +243,82 @@ const baseDatosProyectos = [
 
 
     // ============================================================
-    // TRIMESTRE 2 
+    // TRIMESTRE 2
     // ============================================================
     new Proyecto("ADSO Trimestre 2", `${ADSO_URL}/trimestre-2/index.html`,
-        "trimestre 2, adso, sena, segundo trimestre, planeacion, algoritmia, verificacion, modelos, indice",
+        "trimestre 2, adso, sena, segundo trimestre, python, pseint, pseudocodigo, algoritmia, planeacion, verificacion de modelos, indice, logica modelos y analisis",
         "ADSO - Análisis", "bi-2-circle", `${BIT_IMG}/proyectos/00-adso.png`,
-        "Índice del segundo trimestre: lógica algorítmica, planeación y verificación de modelos."),
-    new Proyecto("Pseudocódigo", `${ADSO_URL}/trimestre-2/01-pseudocodigo/index.html`,
-        "pseudocodigo, logica, programacion, diagramas, diagramas de flujo, algoritmos, psint, estructuras de control, ejercicios",
-        "ADSO - Diseño", "bi-code-square", `${ADSO_IMG}/trimestre-2/01-speudocodigo.png`,
-        "Ejercicios que formalizan el pensamiento lógico antes de escribir la primera línea de código."),
+        "Índice del segundo trimestre: lógica, modelos y análisis, de PSeInt a la verificación."),
+
+    // --- 01 y 02: Fundamentos de programación ---
+    new Proyecto("Ejercicios de Pseudocódigo", `${ADSO_URL}/trimestre-2/01-pseudocodigo/index.html`,
+        "pseudocodigo, pseint, logica de programacion, ejercicios, 36 ejercicios, condicionales, ciclos, variables, simulador, paso a paso, menus, validaciones, algoritmos, diagramas de flujo",
+        "ADSO - Desarrollo", "bi-code-square", `${ADSO_IMG}/trimestre-2/01-speudocodigo.png`,
+        "Treinta y seis ejercicios en PSeInt con simulador paso a paso para dominar la lógica.",
+        ["PSeInt"]),
     new Proyecto("Algoritmia y Estructuras de Datos", `${ADSO_URL}/trimestre-2/02-algoritmia/index.html`,
-        "algoritmia, algoritmos, logica, estructuras, datos, arreglos, listas, pilas, colas, ordenamiento, busqueda, eda",
-        "ADSO - Diseño", "bi-diagram-3", `${ADSO_IMG}/trimestre-2/02-algoritmia-y-estructuras-de-datos.PNG`,
-        "Fundamentos para diseñar soluciones eficientes mediante algoritmos y estructuras de datos."),
+        "algoritmia, python, estructuras de datos, 106 ejercicios, listas, diccionarios, tuplas, conjuntos, poo, clases, objetos, herencia, polimorfismo, condicionales, ciclos",
+        "ADSO - Desarrollo", "bi-diagram-3", `${ADSO_IMG}/trimestre-2/02-algoritmia-y-estructuras-de-datos.PNG`,
+        "Ciento seis ejercicios de Python: de la lógica básica a estructuras de datos y POO.",
+        ["EDA", "Python"]),
+
+    // --- 03: Planeación de actividades de análisis ---
     new Proyecto("Planeación de Actividades de Análisis", `${ADSO_URL}/trimestre-2/03-planeacion-de-actividades/pages/01-planear-actividades-analisis.html`,
-        "planear, actividades, analisis, cronograma, planificacion, tareas, wbs, gestion, fases, proyecto de software",
+        "planear, actividades, analisis, ingenieria de software, crisis del software, etapas del desarrollo, componentes del software, perfiles ti, cronograma, planificacion, proyectos de ti",
         "ADSO - Análisis", "bi-calendar-check", `${ADSO_IMG}/trimestre-2/03-planeacion-de-actividades/01-planear-actividades-analisis.png`,
-        "Método para organizar, secuenciar y asignar las actividades de la fase de análisis."),
+        "Ingeniería de software, etapas del desarrollo, crisis del software y perfiles de TI."),
     new Proyecto("Planificación con Scrum", `${ADSO_URL}/trimestre-2/03-planeacion-de-actividades/pages/02-planificacion-scrum.html`,
-        "scrum, planificacion, agiles, sprint, backlog, product owner, scrum master, roles, ceremonias, daily, metodologia agil",
+        "scrum, planificacion, agiles, sprint, daily, product backlog, incremento, product owner, scrum master, dev team, pilares, roles, eventos, artefactos",
         "ADSO - Análisis", "bi-kanban", `${ADSO_IMG}/trimestre-2/03-planeacion-de-actividades/02-planificacion-scrum.png`,
-        "Marco ágil que organiza el trabajo en ciclos breves, iterativos y colaborativos."),
+        "Pilares, roles, eventos y artefactos del marco ágil que organiza el trabajo por sprints."),
     new Proyecto("Modelos de Ciclo de Vida del Software", `${ADSO_URL}/trimestre-2/03-planeacion-de-actividades/pages/03-modelos-ciclo-de-vida-software.html`,
-        "ciclo, vida, software, modelos, cascada, espiral, incremental, prototipado, sdlc, fases, desarrollo, metodologia",
+        "ciclo de vida, software, modelos, cascada, modelo v, iterativo, incremental, espiral, prototipos, ventajas, desventajas, sdlc",
         "ADSO - Análisis", "bi-arrow-repeat", `${ADSO_IMG}/trimestre-2/03-planeacion-de-actividades/03-modelos-ciclo-de-vida-software.png`,
-        "Comparativa de los enfoques que gobiernan las etapas de creación del software.",
+        "Cascada, V, iterativo, incremental, espiral y prototipos: ventajas, desventajas y cuándo usarlos.",
         ["SDLC"]),
     new Proyecto("Proceso Unificado Racional (RUP)", `${ADSO_URL}/trimestre-2/03-planeacion-de-actividades/pages/04-proceso-unificado-racional.html`,
-        "rup, proceso, unificado, racional, rational unified process, iterativo, fases, inception, elaboracion, construccion, transicion, uml",
+        "rup, rational unified process, proceso unificado, racional, incepcion, elaboracion, construccion, transicion, disciplinas, roles, metodologia tradicional, iterativo, incremental, fichas bibliograficas, manuales de uso",
         "ADSO - Análisis", "bi-diagram-2", `${ADSO_IMG}/trimestre-2/03-planeacion-de-actividades/04-proceso-unificado-racional.png`,
-        "Metodología iterativa y dirigida por casos de uso para proyectos de gran envergadura.",
+        "Fases, disciplinas y roles de la metodología tradicional que estructura el desarrollo en cuatro etapas.",
         ["RUP"]),
     new Proyecto("Metodologías Ágiles", `${ADSO_URL}/trimestre-2/03-planeacion-de-actividades/pages/05-metodologias-agiles.html`,
-        "agiles, metodologias, scrum, kanban, xp, extreme programming, manifiesto agil, iteraciones, lean, colaboracion",
+        "agiles, metodologias, manifiesto agil, xp, programacion extrema, extreme programming, rad, design thinking, scrum, kanban, comparativa, iteraciones, adaptabilidad",
         "ADSO - Análisis", "bi-lightning", `${ADSO_IMG}/trimestre-2/03-planeacion-de-actividades/05-metodologias-agiles.png`,
-        "Principios y prácticas que privilegian la adaptación, la entrega continua y las personas."),
+        "Manifiesto Ágil, XP, RAD y Design Thinking comparados para elegir la mejor opción.",
+        ["XP", "RAD"]),
     new Proyecto("Planeación de Proyectos Informáticos", `${ADSO_URL}/trimestre-2/03-planeacion-de-actividades/pages/06-planeacion-proyectos-informaticos.html`,
-        "planeacion, proyectos, informaticos, gestion de proyectos, recursos, riesgos, cronograma, alcance, pmbok, costos",
+        "planeacion, proyectos informaticos, administracion de proyectos, gantt, diagrama de gantt, estructura organizacional, ciclo de planificacion, elementos del proyecto, gestion, cronograma",
         "ADSO - Análisis", "bi-clipboard-data", `${ADSO_IMG}/trimestre-2/03-planeacion-de-actividades/06-planeacion-proyectos-informaticos-png.PNG`,
-        "Estrategias para definir alcance, recursos y riesgos en proyectos tecnológicos."),
+        "Elementos del proyecto, estructuras organizacionales, ciclo de planificación y diagramas de Gantt.",
+        ["Gantt"]),
+
+    // --- 04: Verificación de modelos ---
     new Proyecto("Verificación de Modelos", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/01-verificacion-modelos.html`,
-        "verificacion, modelos, validacion, calidad, revision, consistencia, uml, analisis, diagramas, aseguramiento",
+        "verificacion, validacion, modelos, reglas de negocio, casos de uso, diagramas de clases, consistencia, analisis, uml, calidad",
         "ADSO - Diseño", "bi-check2-square", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/01-verificacion-modelos.png`,
-        "Criterios para comprobar que los modelos de análisis son correctos, completos y coherentes."),
+        "Fundamentos de verificación: reglas de negocio, casos de uso, diagramas de clases y consistencia."),
     new Proyecto("Reglas de Consistencia", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/02-reglas-de-consistencia.html`,
-        "reglas, consistencia, modelos, coherencia, validacion, diagramas, uml, integridad, verificacion, calidad",
+        "reglas de consistencia, ocl, object constraint language, uml, consistencia, diagramas de clases, casos de uso, interfaces, restricciones, verificacion, modelos",
         "ADSO - Diseño", "bi-shield-check", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/02-reglas-de-consistencia.png`,
-        "Normas que garantizan la coherencia entre los distintos diagramas de un sistema."),
+        "OCL para verificar la consistencia entre diagramas de clases, casos de uso e interfaces.",
+        ["OCL"]),
     new Proyecto("Modelado de Funciones", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/03-modelado-de-funciones.html`,
-        "modelado, funciones, casos, uso, actores, uml, requisitos funcionales, diagramas, sistema, escenarios",
+        "modelado de funciones, requisitos verificables, reglas de negocio, smart, criterios smart, dfd, diagramas de flujo de datos, draw.io, drawio, casos de uso, requerimientos",
         "ADSO - Diseño", "bi-bezier", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/03-modelado-de-funciones.png`,
-        "Representación de las funciones de un sistema mediante actores y casos de uso."),
+        "Requisitos verificables, reglas de negocio, criterios SMART y DFD con herramientas como DRAW.IO.",
+        ["DFD", "SMART"]),
     new Proyecto("Modelado de Funciones: Clínica Dental", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/04-modelado-de-funciones-caso-clinica-dental.html`,
-        "clinica, dental, modelado, funciones, caso, estudio de caso, casos de uso, diagramas de clase, uml, odontologia, salud",
+        "clinica dental, sonrisa perfecta, caso practico, modelado de funciones, requerimientos, casos de uso, agenda, historial, diagramas, uml, estudio de caso",
         "ADSO - Diseño", "bi-hospital", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/04-modelado-de-funciones-caso-clinica-dental.png`,
-        "Estudio de caso que aplica el modelado de funciones a la gestión de una clínica."),
-    new Proyecto("Recursos de Verificación", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/05-recursos.html`,
-        "recursos, verificacion, material de apoyo, herramientas, referencias, modelos, guias, documentacion, plantillas, consulta",
+        "Caso práctico completo de la clínica Sonrisa Perfecta: requerimientos y casos de uso."),
+    new Proyecto("Recursos Complementarios", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/05-recursos.html`,
+        "recursos, complementarios, cursos, plataformas, herramientas, simuladores, apis, youtube, canales, ingles tecnico, guias, aprendizaje",
         "ADSO - Diseño", "bi-folder", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/05-recursos.png`,
-        "Selección de materiales de apoyo para verificar y validar modelos de software."),
+        "Plataformas de cursos, simuladores, APIs, canales de YouTube y guías de inglés técnico."),
     new Proyecto("Plantilla de Proyectos", `${ADSO_URL}/trimestre-2/04-verificacion-de-modelos/pages/06-plantilla-proyectos.html`,
-        "plantilla, proyectos, formato, template, documentacion, estructura, entregables, modelo de documento, guia, estandar",
+        "plantilla, proyectos de software, documentacion, guia, introduccion, analisis, implantacion, estructura, entregables, formato, template",
         "ADSO - Diseño", "bi-file-earmark-code", `${ADSO_IMG}/trimestre-2/04-verificacion-de-modelos/06-plantilla-proyectos.png`,
-        "Formato base que estandariza la presentación y documentación de proyectos académicos."),
-
-
+        "Guía y plantilla para documentar proyectos de software, de la introducción a la implantación."),
 
 
 

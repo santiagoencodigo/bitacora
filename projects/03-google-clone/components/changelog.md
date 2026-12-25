@@ -1,7 +1,7 @@
 # Changelog
 
 
----
+
 
 
 
@@ -24,10 +24,20 @@ Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clo
 
 
 
+**Fecha:** 24 de diciembre de 2026
 
-
-Fecha: 24 de diciembre de 2026
-
-Commit: 3.1.3-5 - feat: ./projects/03-google-clone/components/ update data.js with 1 trimestre(adso) & world-skills
+**Commit:** `3.1.3-5 - feat: ./projects/03-google-clone/components/ update data.js with 1 trimestre(adso) & world-skills`
 
 Se actualizó data.js, la base de datos del buscador del proyecto Google Clone, ampliando el trimestre 1 de 10 a 30 entradas: se enriquecieron los 8 módulos de documentación con los temas reales del README y de las cards del index.html, y se incorporaron los 20 ejercicios de WorldSkills como entradas propias, cada una con su página, imagen, keywords y descripción. El archivo pasó de 61 a 81 entradas.
+
+
+
+---
+
+
+
+**Fecha:** 24 de diciembre de 2026
+
+**Commit:** `3.1.3-6 - feat: ./projects/03-google-clone/components/ update data.js with 2 trimestre(adso)`
+
+Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clone**, enriqueciendo las 15 entradas del **trimestre 2** con los temas reales del README y de las cards del `index.html`: keywords y descripciones más precisas, nuevos alias (`PSeInt`, `OCL`, `DFD`, `XP`, entre otros), *Recursos de Verificación* renombrado a *Recursos Complementarios* y Pseudocódigo y Algoritmia movidos a `ADSO - Desarrollo`. El archivo se mantiene en 81 entradas.
