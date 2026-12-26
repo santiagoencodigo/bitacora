@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Switch Buttons - Bitacora Santiago</title>
+
+    <style>
+        :root {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #d1d5db;
+            --accent: #2563eb;
+            --accent-soft: rgba(37, 99, 235, 0.15);
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        html[data-theme="dark"] {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --border: #334155;
+            --accent: #60a5fa;
+            --accent-soft: rgba(96, 165, 250, 0.2);
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            padding: 28px 16px 48px;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        header {
+            max-width: 1100px;
+            margin: 0 auto 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        header h1 {
+            font-size: 1.55rem;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-top: 4px;
+        }
+
+        .status-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            box-shadow: var(--shadow);
+        }
+
+        .status-box strong {
+            color: var(--accent);
+        }
+
+        .grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: background 0.35s ease, border-color 0.35s ease;
+        }
+
+        .card h2 {
+            font-size: 1.05rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.84rem;
+            line-height: 1.45;
+        }
+
+        .switch-demo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            background: var(--bg);
+            border: 1px dashed var(--border);
+        }
+
+        .switch-label-text {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Ocultar checkbox real manteniendo accesibilidad */
+        .sw-input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            pointer-events: none;
+        }
+
+        /* Base comun para todos los switches con checkbox */
+        .sw {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .sw:focus-within .sw-track,
+        .sw:focus-within .sw-knob,
+        button.sw:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* =========================================
+           1. ESTILO BOOTSTRAP ACTUAL (replica)
+           ========================================= */
+        .sw-bootstrap .sw-track {
+            width: 42px;
+            height: 22px;
+            background: #cbd5e1;
+            border-radius: 999px;
+            position: relative;
+            transition: background 0.25s ease;
+        }
+
+        .sw-bootstrap .sw-track::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: transform 0.25s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+        }
+
+        .sw-bootstrap .sw-input:checked + .sw-track {
+            background: var(--accent);
+        }
+
+        .sw-bootstrap .sw-input:checked + .sw-track::after {
+            transform: translateX(20px);
+        }
+
+        /* =========================================
+           2. PILDORA DESLIZANTE MINIMALISTA
+           ========================================= */
+        .sw-pill .sw-track {
+            width: 54px;
+            height: 28px;
+            background: var(--border);
+            border-radius: 999px;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        .sw-pill .sw-track::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+        }
+
+        .sw-pill .sw-input:checked + .sw-track {
+            background: var(--accent);
+        }
+
+        .sw-pill .sw-input:checked + .sw-track::after {
+            transform: translateX(26px);
+        }
+
+        /* =========================================
+           3. PISTA CON ICONOS SOL / LUNA DENTRO
+           ========================================= */
+        .sw-track-icons .sw-track {
+            width: 64px;
+            height: 32px;
+            background: #93c5fd;
+            border-radius: 999px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8px;
+            transition: background 0.3s ease;
+        }
+
+        .sw-track-icons .sw-track svg {
+            width: 15px;
+            height: 15px;
+            fill: #ffffff;
+            opacity: 0.75;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            pointer-events: none;
+        }
+
+        .sw-track-icons .sw-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .sw-track-icons .sw-input:checked + .sw-track {
+            background: #1e3a8a;
+        }
+
+        .sw-track-icons .sw-input:checked + .sw-track .sw-knob {
+            transform: translateX(32px);
+        }
+
+        /* =========================================
+           4. PERILLA CON ICONO INTEGRADO
+           ========================================= */
+        .sw-knob-icon .sw-track {
+            width: 58px;
+            height: 30px;
+            background: var(--border);
+            border-radius: 999px;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        .sw-knob-icon .sw-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .sw-knob-icon .sw-knob svg {
+            width: 14px;
+            height: 14px;
+            fill: #f59e0b;
+            transition: fill 0.25s ease, transform 0.3s ease;
+        }
+
+        .sw-knob-icon .sw-input:checked + .sw-track {
+            background: #312e81;
+        }
+
+        .sw-knob-icon .sw-input:checked + .sw-track .sw-knob {
+            transform: translateX(28px);
+        }
+
+        .sw-knob-icon .sw-input:checked + .sw-track .sw-knob svg {
+            fill: #e2e8f0;
+            transform: rotate(-20deg);
+        }
+
+        /* =========================================
+           5. CIELO DIA / NOCHE ANIMADO
+           ========================================= */
+        .sw-sky .sw-track {
+            width: 72px;
+            height: 34px;
+            border-radius: 999px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #38bdf8, #bae6fd);
+            transition: background 0.4s ease;
+        }
+
+        .sw-sky .sw-knob {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 26px;
+            height: 26px;
+            background: #facc15;
+            border-radius: 50%;
+            transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+            z-index: 2;
+        }
+
+        .sw-sky .sw-track::after {
+            content: "";
+            position: absolute;
+            right: 10px;
+            top: 8px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: none;
+            transition: all 0.4s ease;
+        }
+
+        .sw-sky .sw-input:checked + .sw-track {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+        }
+
+        .sw-sky .sw-input:checked + .sw-track .sw-knob {
+            transform: translateX(38px);
+            background: #e2e8f0;
+            box-shadow: 0 0 10px rgba(226, 232, 240, 0.6);
+        }
+
+        .sw-sky .sw-input:checked + .sw-track::after {
+            width: 3px;
+            height: 3px;
+            background: #ffffff;
+            box-shadow: -14px 4px 0 #ffffff, -8px 12px 0 #93c5fd, -20px 14px 0 #ffffff;
+        }
+
+        /* =========================================
+           6. TEXTO DUAL (DIA / NOCHE)
+           ========================================= */
+        .sw-dual-label .sw-track {
+            width: 82px;
+            height: 30px;
+            background: var(--border);
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .sw-dual-label .sw-track::before {
+            content: "DIA";
+            position: absolute;
+            left: 10px;
+            color: var(--text);
+            z-index: 2;
+        }
+
+        .sw-dual-label .sw-track::after {
+            content: "NOCHE";
+            position: absolute;
+            right: 7px;
+            color: #ffffff;
+            z-index: 2;
+        }
+
+        .sw-dual-label .sw-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 40px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 6px;
+            transition: transform 0.3s ease, background 0.3s ease;
+            z-index: 1;
+        }
+
+        .sw-dual-label .sw-input:checked + .sw-track .sw-knob {
+            transform: translateX(36px);
+            background: #4f46e5;
+        }
+
+        /* =========================================
+           7. LINEA MINIMALISTA
+           ========================================= */
+        .sw-minimal-line .sw-track {
+            width: 48px;
+            height: 20px;
+            border-bottom: 3px solid var(--border);
+            position: relative;
+            transition: border-color 0.3s ease;
+        }
+
+        .sw-minimal-line .sw-knob {
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--muted);
+            border-radius: 50%;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .sw-minimal-line .sw-input:checked + .sw-track {
+            border-color: var(--accent);
+        }
+
+        .sw-minimal-line .sw-input:checked + .sw-track .sw-knob {
+            transform: translateX(36px);
+            background: var(--accent);
+        }
+
+        /* =========================================
+           8. NEUMORFICO SUAVE
+           ========================================= */
+        .sw-neumorphic .sw-track {
+            width: 56px;
+            height: 28px;
+            border-radius: 999px;
+            background: var(--bg);
+            box-shadow: inset 3px 3px 6px rgba(0,0,0,0.12),
+                        inset -3px -3px 6px rgba(255,255,255,0.5);
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        html[data-theme="dark"] .sw-neumorphic .sw-track {
+            box-shadow: inset 3px 3px 6px rgba(0,0,0,0.5),
+                        inset -3px -3px 6px rgba(255,255,255,0.05);
+        }
+
+        .sw-neumorphic .sw-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--card);
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .sw-neumorphic .sw-input:checked + .sw-track .sw-knob {
+            transform: translateX(28px);
+        }
+
+        /* =========================================
+           9. BOTON NATIVO ROLE="SWITCH"
+           ========================================= */
+        button.sw-button-role {
+            width: 56px;
+            height: 28px;
+            border-radius: 999px;
+            border: none;
+            background: var(--border);
+            position: relative;
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.3s ease;
+        }
+
+        button.sw-button-role::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        button.sw-button-role[aria-checked="true"] {
+            background: var(--accent);
+        }
+
+        button.sw-button-role[aria-checked="true"]::after {
+            transform: translateX(28px);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Laboratorio de Switch Buttons</h1>
+            <p>Todos los interruptores estan sincronizados y controlan el tema de esta pagina.</p>
+        </div>
+        <div class="status-box">
+            Tema actual: <strong id="current-theme-label">LIGHT</strong>
+        </div>
+    </header>
+
+    <main class="grid">
+
+        <!-- 1. BOOTSTRAP ACTUAL -->
+        <article class="card">
+            <h2>1. Bootstrap actual (replica)</h2>
+            <p>Es el mismo comportamiento de <code>.form-check.form-switch</code> que ya usas en Google Clone, pero sin depender de Bootstrap.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Sol / Luna separados</span>
+                <label class="sw sw-bootstrap">
+                    <input type="checkbox" class="sw-input" data-theme-switch role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track"></span>
+                </label>
+            </div>
+        </article>
+
+        <!-- 2. PILDORA MINIMALISTA -->
+        <article class="card">
+            <h2>2. Pildora deslizante</h2>
+            <p>Interruptor limpio con rebote suave en la perilla. Facil de integrar sin iconos externos.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Track + Knob</span>
+                <label class="sw sw-pill">
+                    <input type="checkbox" class="sw-input" data-theme-switch role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track"></span>
+                </label>
+            </div>
+        </article>
+
+        <!-- 3. ICONOS EN LA PISTA -->
+        <article class="card">
+            <h2>3. Iconos dentro de la pista</h2>
+            <p>Sol y luna viven en la pista y la perilla se desliza por encima. Comunica el estado de inmediato.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Sol y luna integrados</span>
+                <label class="sw sw-track-icons">
+                    <input type="checkbox" class="sw-input" data-theme-switch role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"/>
+                            <path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <span class="sw-knob"></span>
+                    </span>
+                </label>
+            </div>
+        </article>
+
+        <!-- 4. PERILLA CON ICONO -->
+        <article class="card">
+            <h2>4. Perilla con icono integrado</h2>
+            <p>La perilla cambia de sol a luna y rota ligeramente al pasar a modo oscuro.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Icono en la perilla</span>
+                <label class="sw sw-knob-icon">
+                    <input type="checkbox" class="sw-input" data-theme-switch role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track">
+                        <span class="sw-knob">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="5"/>
+                            </svg>
+                        </span>
+                    </span>
+                </label>
+            </div>
+        </article>
+
+        <!-- 5. CIELO ANIMADO -->
+        <article class="card">
+            <h2>5. Cielo dia / noche</h2>
+            <p>Track con degradado de cielo, sol amarillo que se convierte en luna y estrellas que aparecen en modo oscuro.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Efecto narrativo</span>
+                <label class="sw sw-sky">
+                    <input type="checkbox" class="sw-input" data-theme-switch role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track">
+                        <span class="sw-knob"></span>
+                    </span>
+                </label>
+            </div>
+        </article>
+
+        <!-- 6. TEXTO DUAL -->
+        <article class="card">
+            <h2>6. Texto dual DIA / NOCHE</h2>
+            <p>Muestra explicitamente las dos opciones en texto. Util si el usuario no reconoce iconos.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Etiquetas visibles</span>
+                <label class="sw sw-dual-label">
+                    <input type="checkbox" class="sw-input" data-theme-switch role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track">
+                        <span class="sw-knob"></span>
+                    </span>
+                </label>
+            </div>
+        </article>
+
+        <!-- 7. LINEA MINIMALISTA -->
+        <article class="card">
+            <h2>7. Linea minimalista</h2>
+            <p>Sin pista rellena: solo una linea base y un punto que se desplaza. Muy discreto para cabeceras limpias.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Estilo sutil</span>
+                <label class="sw sw-minimal-line">
+                    <input type="checkbox" class="sw-input" data-theme-switch role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track">
+                        <span class="sw-knob"></span>
+                    </span>
+                </label>
+            </div>
+        </article>
+
+        <!-- 8. NEUMORFICO -->
+        <article class="card">
+            <h2>8. Neumorfismo suave</h2>
+            <p>Usa sombras internas para simular volumen. Encaja mejor si el resto de la interfaz tambien usa relieves suaves.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Sombras suaves</span>
+                <label class="sw sw-neumorphic">
+                    <input type="checkbox" class="sw-input" data-theme-switch role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track">
+                        <span class="sw-knob"></span>
+                    </span>
+                </label>
+            </div>
+        </article>
+
+        <!-- 9. BOTON CON ROLE=SWITCH -->
+        <article class="card">
+            <h2>9. Boton nativo role="switch"</h2>
+            <p>No usa checkbox: es un <code>&lt;button role="switch"&gt;</code> con <code>aria-checked</code>. Util si prefieres controlar el estado por JavaScript puro.</p>
+            <div class="switch-demo">
+                <span class="switch-label-text">Sin input checkbox</span>
+                <button type="button" class="sw-button-role" id="nativeSwitchBtn" role="switch" aria-checked="false" aria-label="Cambiar tema"></button>
+            </div>
+        </article>
+
+    </main>
+
+    <script>
+        const html = document.documentElement;
+        const checkboxes = document.querySelectorAll('[data-theme-switch]');
+        const nativeBtn = document.getElementById('nativeSwitchBtn');
+        const themeLabel = document.getElementById('current-theme-label');
+
+        function aplicarTema(tema) {
+            html.setAttribute('data-theme', tema);
+            const esOscuro = tema === 'dark';
+            checkboxes.forEach(cb => { cb.checked = esOscuro; });
+            nativeBtn.setAttribute('aria-checked', String(esOscuro));
+            themeLabel.textContent = esOscuro ? 'DARK' : 'LIGHT';
+            localStorage.setItem('theme-lab', tema);
+        }
+
+        // Inicializar desde localStorage
+        const temaGuardado = localStorage.getItem('theme-lab');
+        if (temaGuardado === 'dark') {
+            aplicarTema('dark');
+        } else {
+            aplicarTema('light');
+        }
+
+        // Sincronizar todos los checkboxes
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                aplicarTema(cb.checked ? 'dark' : 'light');
+            });
+        });
+
+        // Sincronizar el boton nativo
+        nativeBtn.addEventListener('click', () => {
+            const actual = nativeBtn.getAttribute('aria-checked') === 'true';
+            aplicarTema(actual ? 'light' : 'dark');
+        });
+    </script>
+
+</body>
+</html>

@@ -57,13 +57,25 @@ Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clo
 
 
 
+
 ---
 
 
----
 
 **Fecha:** 25 de diciembre de 2026
 
 **Commit:** `3.1.3-8 - feat: ./projects/03-google-clone/components/ update data.js with bitacora`
 
 Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clone**, ampliando la **Bitácora** de 8 a 17 entradas, una por cada módulo del README: se añadieron el mapa neuronal, los módulos de solo documentación (Internet, Computadores, Ingeniería de Software, Terminal y Git/GitHub), Fundamentos de CSS, Mobile First y Fundamentos de JavaScript. Se corrigió la descripción de *Okini* (cafetería japonesa, no tienda en línea), se afinaron keywords y descripciones, y se agregaron alias (`Bash`, `Git`, `GitHub`, `PPT`, `JS`, entre otros). El archivo pasó de 82 a 91 entradas.
+
+
+
+---
+
+
+
+**Fecha:** 25 de diciembre de 2026
+
+**Commit:** `3.1.3-9 - docs: ./projects/03-google-clone/components/ add switches.html & 02-changelog.md (theme switch lab)`
+
+Se creó `switches.html`, en /docs un laboratorio autónomo con 9 variantes de interruptor para el cambio de tema del proyecto **Google Clone**, todas sincronizadas entre sí y con soporte de accesibilidad (`role="switch"`, `aria-label`). Se documentó en `02-changelog.md` el análisis de la implementación actual (`.form-check.form-switch` de Bootstrap) y las oportunidades de mejora, además de la guía para integrar la variante elegida en `index.html`, `imagenes.html` y `results.html` sin romper la lógica existente de `data-bs-theme` y `localStorage`.
