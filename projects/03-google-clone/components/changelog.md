@@ -54,3 +54,16 @@ Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clo
 **Commit:** `3.1.3-7 - feat: ./projects/03-google-clone/components/ update data.js with 3 trimestre(adso)`
 
 Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clone**, enriqueciendo las entradas del **trimestre 3** con los temas reales del README y de las cards del `index.html`: keywords y descripciones más precisas, nuevos alias (`APA`, `MER`, `SGBD`, `POO`), títulos alineados con el índice y una entrada nueva, *Calculadora de Afiliados*. El archivo pasó de 81 a 82 entradas.
+
+
+
+---
+
+
+---
+
+**Fecha:** 25 de diciembre de 2026
+
+**Commit:** `3.1.3-8 - feat: ./projects/03-google-clone/components/ update data.js with bitacora`
+
+Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clone**, ampliando la **Bitácora** de 8 a 17 entradas, una por cada módulo del README: se añadieron el mapa neuronal, los módulos de solo documentación (Internet, Computadores, Ingeniería de Software, Terminal y Git/GitHub), Fundamentos de CSS, Mobile First y Fundamentos de JavaScript. Se corrigió la descripción de *Okini* (cafetería japonesa, no tienda en línea), se afinaron keywords y descripciones, y se agregaron alias (`Bash`, `Git`, `GitHub`, `PPT`, `JS`, entre otros). El archivo pasó de 82 a 91 entradas.

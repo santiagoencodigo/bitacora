@@ -15,6 +15,8 @@ class Proyecto {
 const ADSO_IMG = "https://raw.githubusercontent.com/santiagoencodigo/analisis-y-desarrollo-de-software/main/Assets/img";
 const BIT_IMG = "https://raw.githubusercontent.com/santiagoencodigo/bitacora/main/assets/img";
 const ADSO_URL = "https://santiagoencodigo.github.io/analisis-y-desarrollo-de-software";
+
+const BIT_GH = "https://github.com/santiagoencodigo/bitacora/blob/main/projects";
 const BIT_URL = "https://santiagoencodigo.github.io/bitacora";
 
 // Acortador para mi tecnologo
@@ -29,40 +31,89 @@ const baseDatosProyectos = [
 
 
 
-    // --- BITÁCORA ---
+    // ============================================================
+    // BITÁCORA
+    // ============================================================
     new Proyecto("Bitácora Principal", `${BIT_URL}/index.html`,
-        "bitacora, home, principal, inicio, portafolio, santiago, proyectos web, desarrollo frontend, github pages",
-        "Bitácora", "bi-journal-text", `${BIT_IMG}/proyectos/05-portafolio.png`,
-        "Registro cronológico de proyectos web que documenta el camino de un desarrollador en formación."),
-    new Proyecto("Fundamentos HTML", `${BIT_URL}/projects/02-fundamentos-html/index.html`,
-        "html, fundamentos, basico, web, maquetacion, etiquetas, estructura, semantica, html5, css",
-        "Bitácora", "bi-filetype-html", `${BIT_IMG}/proyectos/03-fundamentos-html.png`,
-        "Primeros pasos en el lenguaje de marcado que da forma a toda la web."),
-    new Proyecto("Google Clone", `${BIT_URL}/projects/03-google-clone/index.html`,
-        "google, clone, buscador, clon, js, html, css, motor de busqueda, interfaz, replica, frontend",
-        "Bitácora", "bi-search", `${BIT_IMG}/proyectos/04-google-clone.png`,
-        "Réplica fiel del buscador más célebre del mundo, construida con tecnologías web esenciales."),
-    new Proyecto("Instant Talent Outsourcing", `${BIT_URL}/projects/07-instant-talent-outsourcing/index.html`,
-        "talent, outsourcing, empresa, landing, page, maquetacion, mobile, responsive, reclutamiento, corporativo, html, css",
-        "Bitácora", "bi-briefcase", `${BIT_IMG}/instant-talent/07-mobile.png`,
-        "Landing page corporativa, adaptable a cualquier pantalla, para una firma de talento tercerizado."),
-    new Proyecto("AnimeShop", `${BIT_URL}/projects/11-animeshop/index.html`,
-        "anime, shop, tienda, manga, otaku, ecommerce, carrito, compras, catalogo, comercio electronico, javascript, css",
-        "Bitácora", "bi-shop", `${BIT_IMG}/animeshop/01-hero.png`,
-        "Tienda virtual dedicada a la cultura del anime, con catálogo y carrito de compras."),
-    new Proyecto("Okini", `${BIT_URL}/projects/12-okini/index.html`,
-        "okini, tienda, ecommerce, diseño, comercio electronico, catalogo, productos, interfaz, frontend, html, css",
-        "Bitácora", "bi-cart", `${BIT_IMG}/proyectos/08-okini.png`,
-        "Propuesta de comercio electrónico donde el diseño cuidado guía la experiencia de compra."),
-    new Proyecto("Mokepon", `${BIT_URL}/projects/13-programacion-basica/mokepon/mokepon.html`,
-        "mokepon, juego, javascript, programacion, logica, combate, dom, eventos, videojuego, interactivo, js",
-        "Bitácora", "bi-controller", `${BIT_IMG}/proyectos/07-mokepon.png`,
-        "Juego interactivo de combates por turnos que pone a prueba la lógica en JavaScript."),
-    new Proyecto("Piedra Papel o Tijera", `${BIT_URL}/projects/13-programacion-basica/piedra-papel-o-tijera/piedra-papel-o-tijera.html`,
-        "piedra, papel, tijera, juego, javascript, logica, condicionales, aleatorio, dom, js, programacion basica",
-        "Bitácora", "bi-scissors", `${BIT_IMG}/proyectos/06-piedra-papel-tijera.png`,
-        "El clásico duelo de azar y estrategia, reinterpretado con condicionales y números aleatorios."),
+        "bitacora, home, principal, inicio, portafolio, santiago, proyectos web, desarrollo frontend, github pages, aprendizaje, red de conocimiento, apuntes, desarrollo web profesional",
+        "Bitácora", "bi-journal-text", `${BIT_IMG}/proyectos/01-indexhtmlview.png`,
+        "Bitácora de aprendizaje en desarrollo web: apuntes, proyectos prácticos y una red de conocimiento.",
+        ["Bitacora"]),
+    new Proyecto("Mapa Neuronal Interactivo", `${BIT_URL}/sitemap.html`,
+        "mapa neuronal, sitemap, grafo, red de conocimiento, d3.js, d3, particles.js, visualizacion, obsidian, nodos, zoom, interactivo",
+        "Bitácora", "bi-share", `${BIT_IMG}/proyectos/02-sitemap.png`,
+        "Grafo interactivo inspirado en Obsidian que conecta todos los proyectos y apuntes del repositorio.",
+        ["Sitemap", "Grafo"]),
 
+    // --- 01 al 06: Fundamentos ---
+    new Proyecto("Historia y Funcionamiento de Internet", `${BIT_GH}/01-la-web-e-internet/README.md`,
+        "internet, historia, funcionamiento, bits, bytes, codigo maquina, ascii, rgb, unicode, arpanet, http, https, navegadores, w3c, world wide web",
+        "Bitácora", "bi-globe2", `${BIT_IMG}/proyectos/docs-01-fundamentos-web.png`,
+        "Apuntes sobre bits, ASCII, ARPANET, protocolos HTTP y la evolución de la World Wide Web."),
+    new Proyecto("Fundamentos HTML", `${BIT_URL}/projects/02-fundamentos-html/index.html`,
+        "html, fundamentos, basico, web, maquetacion, etiquetas, estructura, semantica, html5, accesibilidad, seo, buenas practicas, html semantico",
+        "Bitácora", "bi-filetype-html", `${BIT_IMG}/proyectos/03-fundamentos-html.png`,
+        "HTML semántico, accesibilidad y SEO: los cimientos de una página web bien estructurada."),
+    new Proyecto("Google Clone", `${BIT_URL}/projects/03-google-clone/index.html`,
+        "google, clone, buscador, clon, js, html, css, motor de busqueda, interfaz, replica, frontend, flexbox, grid, bem, devtools, estructura semantica",
+        "Bitácora", "bi-search", `${BIT_IMG}/proyectos/04-google-clone.png`,
+        "Réplica del buscador de Google con HTML5 y CSS3: Flexbox, Grid, BEM y DevTools."),
+    new Proyecto("Fundamentos de CSS: Portfolio", `${BIT_URL}/projects/04-portfolio/index.html`,
+        "css, fundamentos, portfolio, portafolio, tipografia, colores, layouts responsivos, animaciones, efectos visuales, responsive, diseño de interfaces, variables css",
+        "Bitácora", "bi-palette", `${BIT_IMG}/proyectos/05-portafolio.png`,
+        "Tipografía, color, layouts responsivos y animaciones para construir interfaces atractivas."),
+    new Proyecto("Computadores e Informática Básica", `${BIT_GH}/05-computadores-e-informatica/README.md`,
+        "computadores, informatica basica, computacion, instalacion de software, navegacion segura, gestion de archivos, ciberseguridad, hardware, fundamentos, apuntes",
+        "Bitácora", "bi-pc", `${BIT_IMG}/proyectos/docs-02-computadores-e-informatica-basica.png`,
+        "Funcionamiento de una computadora, instalación de software, gestión de archivos y ciberseguridad esencial."),
+    new Proyecto("Fundamentos de Ingeniería de Software", `${BIT_GH}/06-fundamentos-ingenieria-software/README.md`,
+        "ingenieria de software, fundamentos, bits, bytes, internet, chips, ia, inteligencia artificial, sistemas, arquitectura de software, conceptos clave",
+        "Bitácora", "bi-gear-wide-connected", `${BIT_IMG}/proyectos/docs-03-fundamentos-de-ingenieria-de-software.png`,
+        "Conceptos clave: bits, chips, inteligencia artificial, sistemas y arquitectura de software."),
+
+    // --- 07 al 12: Frontend, herramientas y proyectos ---
+    new Proyecto("Instant Talent Outsourcing", `${BIT_URL}/projects/07-instant-talent-outsourcing/index.html`,
+        "talent, outsourcing, empresa, landing, page, maquetacion, mobile, responsive, reclutamiento, corporativo, html, css, javascript, menu hamburguesa, parallax, animaciones, gestion del talento humano",
+        "Bitácora", "bi-briefcase", `${BIT_IMG}/instant-talent/07-mobile.png`,
+        "Sitio corporativo responsive con menú hamburguesa, parallax y animaciones para una firma de outsourcing."),
+    new Proyecto("Terminal y Línea de Comandos", `${BIT_GH}/08-terminal-y-linea-de-comandos/README.md`,
+        "terminal, linea de comandos, bash, comandos, permisos, procesos, grep, curl, shell, personalizacion, navegacion, archivos",
+        "Bitácora", "bi-terminal", `${BIT_IMG}/proyectos/docs-04-terminal-y-linea-de-comandos.png`,
+        "BASH en la práctica: navegación, archivos, permisos, procesos, grep, curl y personalización del shell.",
+        ["Bash"]),
+    new Proyecto("Control de Versiones con Git y GitHub", "https://github.com/santiagoencodigo/bitacora/tree/main/projects/09-git-y-github",
+        "git, github, control de versiones, commits, ramas, colaboracion, github actions, automatizacion, readme, jekyll, repositorio, versionado",
+        "Bitácora", "bi-github", `${BIT_IMG}/proyectos/docs-06-git-y-github.png`,
+        "Git y GitHub para versionar y colaborar, con automatización del README mediante GitHub Actions.",
+        ["Git", "GitHub"]),
+    new Proyecto("Mobile First", `${BIT_URL}/projects/10-mobile-first/index.html`,
+        "mobile first, responsive, diseño responsivo, css moderno, moviles, media queries, buenas practicas, experiencia movil, layouts, frontend",
+        "Bitácora", "bi-phone", `${BIT_IMG}/proyectos/05-portafolio.png`,
+        "Diseño que prioriza el móvil y escala a pantallas grandes con CSS moderno."),
+    new Proyecto("AnimeShop", `${BIT_URL}/projects/11-animeshop/index.html`,
+        "anime, shop, tienda, manga, otaku, ecommerce, carrito, compras, catalogo, one piece, naruto, bootstrap, carruseles, filtros, landing page, javascript",
+        "Bitácora", "bi-shop", `${BIT_IMG}/animeshop/01-hero.png`,
+        "Landing de anime con One Piece y Naruto: catálogo dinámico, filtros y carrito funcional."),
+    new Proyecto("Okini", `${BIT_URL}/projects/12-okini/index.html`,
+        "okini, cafeteria, cafe de especialidad, japones, reservas, contador de tazas, cop, usd, modales, aos, particulas, google maps, landing page",
+        "Bitácora", "bi-cup-hot", `${BIT_IMG}/proyectos/08-okini.png`,
+        "Landing de una cafetería japonesa con reservas, precios en COP/USD, modales y animaciones."),
+
+    // --- 13 y 14: Programación básica y JavaScript ---
+    new Proyecto("Mokepon", `${BIT_URL}/projects/13-programacion-basica/mokepon/mokepon.html`,
+        "mokepon, juego, javascript, programacion, logica, combate, dom, eventos, videojuego, interactivo, js, mascotas, piedra papel tijera, turnos",
+        "Bitácora", "bi-controller", `${BIT_IMG}/proyectos/07-mokepon.png`,
+        "Videojuego de mascotas al estilo piedra-papel-tijera que consolida lógica, DOM y eventos en JavaScript."),
+    new Proyecto("Piedra Papel o Tijera", `${BIT_URL}/projects/13-programacion-basica/piedra-papel-o-tijera/piedra-papel-o-tijera.html`,
+        "piedra, papel, tijera, ppt, juego, javascript, logica, condicionales, aleatorio, dom, js, programacion basica",
+        "Bitácora", "bi-scissors", `${BIT_IMG}/proyectos/06-piedra-papel-tijera.png`,
+        "El clásico duelo de azar y estrategia, reinterpretado con condicionales y números aleatorios.",
+        ["PPT"]),
+    new Proyecto("Fundamentos de JavaScript", `${BIT_URL}/projects/14-fundamentos-js/index.html`,
+        "javascript, fundamentos, js, conceptos, aplicacion practica, desarrollo web, variables, funciones, dom, ejercicios, documentacion, apuntes",
+        "Bitácora", "bi-filetype-js", `${BIT_IMG}/proyectos/docs-05-fundamentos-js.png`,
+        "Conceptos fundamentales de JavaScript y su aplicación práctica en el desarrollo web.",
+        ["JS"]),
 
 
 
