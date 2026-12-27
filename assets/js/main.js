@@ -1,252 +1,410 @@
 // ================================================================
-// 1. DATOS DE LOS PROYECTOS (Actualizado a la nueva estructura)
+// CONFIGURACIÓN AJUSTABLE
 // ================================================================
+const CONFIG = {
+    maxLinksPorNodo: 5,        // Máximo de conexiones por nodo (anti-ruido)
+    genericaMin: 5,            // Una keyword es genérica si aparece en >= este número de nodos...
+    genericaRatio: 0.10,       // ...o en >= este % del total de nodos
+    jaccardGenericas: 0.35,    // Si solo comparten genéricas, exigir este Jaccard mínimo
+    dragThreshold: 4           // Píxeles de movimiento para considerar drag y no click
+};
 
-const projectData = [
-    {
-        id: 1,
-        nombre: "1. Introducción a la Web",
-        descripcion: "Documentación técnica orientada a la comprensión de los fundamentos de la computación y el funcionamiento de Internet, abordando desde conceptos básicos como bits y bytes hasta protocolos, navegadores y la evolución de la World Wide Web.",
-        imagen: "./assets/img/proyectos/docs-01-fundamentos-web.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/01-la-web-e-internet/README.md",
-        urlProyecto: null
-    },
-    {
-        id: 2,
-        nombre: "2. HTML Semántico",
-        descripcion: "Apuntes y prácticas orientadas a la escritura de código HTML semántico y estructurado, analizando su impacto en accesibilidad, SEO y mantenibilidad dentro del desarrollo web moderno.",
-        imagen: "./assets/img/proyectos/03-fundamentos-html.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/02-fundamentos-html/README.md",
-        urlProyecto: "./projects/02-fundamentos-html/index.html"
-    },
-    {
-        id: 3,
-        nombre: "3. Clon de Google",
-        descripcion: "Proyecto práctico enfocado en la aplicación de HTML5 y CSS3 para la construcción de interfaces web, mediante el desarrollo de un clon de la página principal de Google, utilizando maquetación moderna con Flexbox y Grid.",
-        imagen: "./assets/img/proyectos/04-google-clone.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/03-google-clone/README.md",
-        urlProyecto: "./projects/03-google-clone/index.html"
-    },
-    {
-        id: 4,
-        nombre: "4. Fundamentos CSS: Portfolio",
-        descripcion: "Exploración de los principios fundamentales del diseño visual en la web, incluyendo tipografía, colores, layouts responsivos y animaciones, con el objetivo de construir interfaces atractivas, funcionales y adaptables a distintos dispositivos.",
-        imagen: "./assets/img/proyectos/05-portafolio.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/04-portfolio/README.md",
-        urlProyecto: "./projects/04-portfolio/index.html"
-    },
-    {
-        id: 5,
-        nombre: "5. Computación e Informática",
-        descripcion: "Documentación introductoria sobre el funcionamiento general de los computadores, el uso seguro del sistema operativo, la gestión de archivos, la instalación de software y conceptos esenciales de ciberseguridad básica.",
-        imagen: "./assets/img/proyectos/docs-02-computadores-e-informatica-basica.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/05-computadores-e-informatica/README.md",
-        urlProyecto: null
-    },
-    {
-        id: 6,
-        nombre: "6. Ingeniería de Software",
-        descripcion: "Recopilación de conceptos clave de la ingeniería de software, abarcando desde fundamentos de computación e Internet hasta nociones generales sobre sistemas, arquitectura y tecnologías actuales.",
-        imagen: "./assets/img/proyectos/docs-03-fundamentos-de-ingenieria-de-software.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/06-fundamentos-ingenieria-software/README.md",
-        urlProyecto: null
-    },
-    {
-        id: 7,
-        nombre: "7. Instant Talent Outsourcing",
-        descripcion: "Módulo de desarrollo en HTML, CSS y JavaScript Vanilla. Simulación de una empresa de outsourcing y gestión del talento humano (Instant Talent) con diseño responsive, menú móvil, animaciones y secciones informativas.",
-        imagen: "./assets/img/instant-talent/01-header.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/07-instant-talent-outsourcing/README.md",
-        urlProyecto: "./projects/07-instant-talent-outsourcing/index.html"
-    },
-    {
-        id: 8,
-        nombre: "8. Terminal y Línea de Comandos",
-        descripcion: "Documentación en construcción sobre el uso de la terminal y la línea de comandos para la gestión del sistema operativo, archivos, procesos y herramientas esenciales dentro del flujo de trabajo en desarrollo de software.",
-        imagen: "./assets/img/proyectos/docs-04-terminal-y-linea-de-comandos.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/08-terminal-y-linea-de-comandos/README.md",
-        urlProyecto: null
-    },
-    {
-        id: 9,
-        nombre: "9. Git y GitHub",
-        descripcion: "Módulo enfocado en la documentación del uso de Git y GitHub como herramientas esenciales para el control de versiones y la colaboración en proyectos de software.",
-        imagen: "./assets/img/proyectos/docs-06-git-y-github.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/tree/main/projects/09-git-y-github",
-        urlProyecto: null
-    },
-    {
-        id: 10,
-        nombre: "10. Mobile First",
-        descripcion: "Proyecto enfocado en el diseño y desarrollo web con enfoque 'Mobile First', priorizando la experiencia en dispositivos móviles antes de escalar a pantallas más grandes, utilizando CSS moderno y buenas prácticas de diseño responsivo.",
-        imagen: "./assets/img/proyectos/05-portafolio.png", // Reemplazar si tienes una imagen específica para Mobile First
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/10-mobile-first/README.md",
-        urlProyecto: "./projects/10-mobile-first/index.html"
-    },
-    {
-        id: 11,
-        nombre: "11. AnimeShop (Frontend)",
-        descripcion: "Módulo de desarrollo en HTML, CSS y Bootstrap. Simulación de una tienda temática de anime (AnimeShop) con diseño responsive y carrito de compras.",
-        imagen: "./assets/img/animeshop/01-hero.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/11-animeshop/README.md",
-        urlProyecto: "./projects/11-animeshop/index.html"
-    },
-    {
-        id: 12,
-        nombre: "12. Okini",
-        descripcion: "Módulo de desarrollo en HTML, CSS y JavaScript Vanilla. Landing page para una cafetería de especialidad con temática japonesa (Okini). Incluye sistema de reservas con contador de tazas, validación de reglas de negocio, precios en COP/USD y modales interactivos.",
-        imagen: "./assets/img/proyectos/08-okini.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/12-okini/README.md",
-        urlProyecto: "./projects/12-okini/index.html"
-    },
-    {
-        id: 13,
-        nombre: "13. Programación Básica (Mokepon)",
-        descripcion: "Proyecto orientado a la consolidación de los fundamentos de la programación mediante JavaScript, HTML y CSS. Incluye el desarrollo de Mokepon y una versión del clásico Piedra, Papel o Tijera.",
-        imagen: "./assets/img/proyectos/07-mokepon.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/tree/main/projects/13-programacion-basica",
-        urlProyecto: "./projects/13-programacion-basica/mokepon/mokepon.html"
-    },
-    {
-        id: 14,
-        nombre: "14. Fundamentos Javascript",
-        descripcion: "Sección destinada al estudio de los conceptos fundamentales de JavaScript y su aplicación práctica dentro del desarrollo web moderno.",
-        imagen: "./assets/img/proyectos/docs-05-fundamentos-js.png",
-        urlDoc: "https://github.com/santiagoencodigo/bitacora/blob/main/projects/14-fundamentos-js/README.md",
-        urlProyecto: "./projects/14-fundamentos-js/index.html"
+// ================================================================
+// 0. VALIDACIÓN DE DATOS (fuente única: data.js, sin fallback)
+// ================================================================
+if (
+    typeof baseDatosProyectos === 'undefined' ||
+    !Array.isArray(baseDatosProyectos) ||
+    baseDatosProyectos.length === 0
+) {
+    console.error(
+        '❌ No se encontró baseDatosProyectos. Asegúrate de cargar data.js antes de main.js en sitemap.html.'
+    );
+    const cont = document.getElementById('graph-container');
+    if (cont) {
+        cont.innerHTML =
+            '<div style="padding:40px;color:#ccc;font-family:Inter,sans-serif">No se pudo cargar <code>data.js</code>. Revisa la consola.</div>';
     }
-];
+    throw new Error('baseDatosProyectos no disponible');
+}
 
 // ================================================================
-// 2. CONFIGURACIÓN DEL GRAFO
+// 1. UTILIDADES DE NORMALIZACIÓN
+// ================================================================
+function parseKeywords(raw) {
+    const list = Array.isArray(raw) ? raw : [raw];
+    const set = new Set();
+
+    list.forEach(item => {
+        String(item || '')
+            .split(/[,\s#]+/)
+            .forEach(part => {
+                const k = part
+                    .trim()
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '');
+                if (k) set.add(k);
+            });
+    });
+
+    return [...set];
+}
+
+function normalizarUrl(url) {
+    if (!url) return null;
+    const base = 'https://santiagoencodigo.github.io/bitacora/';
+    if (typeof url === 'string' && url.startsWith(base)) {
+        return './' + url.slice(base.length);
+    }
+    return url;
+}
+
+function esUrlDoc(url) {
+    if (!url) return false;
+    return (
+        /\.md($|\?)/i.test(url) ||
+        /github\.com\/[^/]+\/[^/]+\/(blob|tree)\//i.test(url)
+    );
+}
+
+// ================================================================
+// 2. MAPEO DE DATOS (Proyecto -> nodo D3)
+// ================================================================
+const projectData = baseDatosProyectos.map((p, index) => {
+    const url = normalizarUrl(p.url || null);
+    const urlEsDoc = esUrlDoc(p.url);
+
+    const urlDoc = p.urlDoc
+        ? normalizarUrl(p.urlDoc)
+        : (urlEsDoc ? url : null);
+
+    const urlProyecto = p.urlProyecto
+        ? normalizarUrl(p.urlProyecto)
+        : (urlEsDoc ? null : url);
+
+    return {
+        id: index + 1,
+        nombre: p.title || p.nombre || `Proyecto ${index + 1}`,
+        descripcion: p.description || p.descripcion || '',
+        imagen: normalizarUrl(p.image || p.imagen) || './assets/img/icons/01-mi-yo-creado-por-paint.jpg',
+        urlDoc,
+        urlProyecto,
+        keywords: parseKeywords(p.keywords),
+        category: p.category || '',
+        aliases: Array.isArray(p.aliases) ? p.aliases : [],
+        tipo: urlProyecto ? 'proyecto' : (urlDoc ? 'doc' : 'nota')
+    };
+});
+
+// ================================================================
+// 3. GENERACIÓN INTELIGENTE DE ENLACES (anti-ruido)
+// ================================================================
+function generarEnlacesInteligentes(nodos) {
+    const total = nodos.length;
+
+    // Frecuencia de cada keyword
+    const freq = new Map();
+    nodos.forEach(n =>
+        n.keywords.forEach(k => freq.set(k, (freq.get(k) || 0) + 1))
+    );
+
+    const umbralGenerica = Math.max(
+        CONFIG.genericaMin,
+        total * CONFIG.genericaRatio
+    );
+    const esGenerica = k => (freq.get(k) || 0) > umbralGenerica;
+
+    const candidatos = [];
+
+    for (let i = 0; i < nodos.length; i++) {
+        for (let j = i + 1; j < nodos.length; j++) {
+            const a = nodos[i];
+            const b = nodos[j];
+
+            const setB = new Set(b.keywords);
+            const shared = a.keywords.filter(k => setB.has(k));
+            if (shared.length === 0) continue;
+
+            const especificas = shared.filter(k => !esGenerica(k));
+            const genericas = shared.filter(k => esGenerica(k));
+
+            const union = new Set([...a.keywords, ...b.keywords]).size;
+            const jaccard = union ? shared.length / union : 0;
+
+            const valido =
+                especificas.length >= 1 ||
+                (genericas.length >= 2 && jaccard >= CONFIG.jaccardGenericas);
+
+            if (!valido) continue;
+
+            // Peso tipo IDF: keywords raras pesan más
+            const weight = shared.reduce((acc, k) => {
+                const f = freq.get(k) || 1;
+                return acc + Math.log(total / f);
+            }, 0);
+
+            candidatos.push({
+                source: a.id,
+                target: b.id,
+                shared,
+                weight: Number(weight.toFixed(2))
+            });
+        }
+    }
+
+    // Ordenar de mayor a menor peso y limitar conexiones por nodo
+    candidatos.sort((x, y) => y.weight - x.weight);
+
+    const grado = new Map();
+    const resultado = [];
+
+    for (const link of candidatos) {
+        const gs = grado.get(link.source) || 0;
+        const gt = grado.get(link.target) || 0;
+
+        if (gs >= CONFIG.maxLinksPorNodo || gt >= CONFIG.maxLinksPorNodo) {
+            continue;
+        }
+
+        resultado.push(link);
+        grado.set(link.source, gs + 1);
+        grado.set(link.target, gt + 1);
+    }
+
+    return resultado;
+}
+
+const links = generarEnlacesInteligentes(projectData);
+const nodes = projectData.map(d => ({ ...d }));
+
+// ================================================================
+// 4. GRADO, RADIO Y PALETA DE COLORES
+// ================================================================
+const degreeMap = new Map();
+links.forEach(l => {
+    degreeMap.set(l.source, (degreeMap.get(l.source) || 0) + 1);
+    degreeMap.set(l.target, (degreeMap.get(l.target) || 0) + 1);
+});
+
+nodes.forEach(n => {
+    n.degree = degreeMap.get(n.id) || 0;
+});
+
+const maxDegree = Math.max(1, ...nodes.map(n => n.degree));
+
+function nodeRadius(d) {
+    const ratio = Math.sqrt((d.degree || 0) / maxDegree);
+    return 9 + ratio * 13; // 9px .. 22px
+}
+
+const PALETA = {
+    proyecto: { fill: '#102A43', stroke: '#38BDF8' },
+    doc:      { fill: '#0F2E24', stroke: '#34D399' },
+    nota:     { fill: '#231A36', stroke: '#A78BFA' }
+};
+
+function paletaNodo(d) {
+    return PALETA[d.tipo] || PALETA.nota;
+}
+
+// ================================================================
+// 5. CONFIGURACIÓN DEL GRAFO
 // ================================================================
 const container = document.getElementById('graph-container');
-const width = window.innerWidth;
-const height = window.innerHeight - 76 - 50; // resto navbar y footer
+let viewW = container.clientWidth || window.innerWidth;
+let viewH = container.clientHeight || (window.innerHeight - 126);
 
 const svg = d3.select('#graph-container')
     .append('svg')
-    .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('viewBox', `0 0 ${viewW} ${viewH}`)
     .style('background', 'transparent');
 
 const g = svg.append('g');
 
-// Zoom con límites (mínimo 0.5, máximo 2.0)
 const zoom = d3.zoom()
-    .scaleExtent([0.5, 2.0])
+    .scaleExtent([0.35, 2.5])
     .on('zoom', (event) => {
         g.attr('transform', event.transform);
     });
+
 svg.call(zoom);
 
 // ================================================================
-// 3. SIMULACIÓN DE FUERZAS
+// 6. ESTILOS MÍNIMOS INYECTADOS (chips, zoom, transiciones)
 // ================================================================
-const nodes = projectData.map(d => ({ ...d }));
-const links = [
-    // Secuencia lineal (ahora con 14 nodos)
-    { source: 1, target: 2 },
-    { source: 2, target: 3 },
-    { source: 3, target: 4 },
-    { source: 4, target: 5 },
-    { source: 5, target: 6 },
-    { source: 6, target: 7 },
-    { source: 7, target: 8 },
-    { source: 8, target: 9 },
-    { source: 9, target: 10 },
-    { source: 10, target: 11 },
-    { source: 11, target: 12 },
-    { source: 12, target: 13 },
-    { source: 13, target: 14 },
-    
-    // Conexiones temáticas cruzadas
-    { source: 1, target: 5 },  // Web -> Computación
-    { source: 1, target: 6 },  // Web -> Ingeniería
-    { source: 2, target: 3 },  // HTML -> Clon de Google
-    { source: 4, target: 10 }, // Portfolio CSS -> Mobile First
-    { source: 4, target: 11 }, // Portfolio CSS -> AnimeShop
-    { source: 5, target: 8 },  // Computación -> Terminal
-    { source: 6, target: 9 },  // Ingeniería -> Git y GitHub
-    { source: 7, target: 11 }, // Instant Talent -> AnimeShop
-    { source: 8, target: 9 },  // Terminal -> Git y GitHub
-    { source: 10, target: 11 },// Mobile First -> AnimeShop
-    { source: 11, target: 12 },// AnimeShop -> Okini
-    { source: 9, target: 13 }, // Git -> Programación Básica
-    { source: 13, target: 14 },// Programación Básica -> Fundamentos JS
-    { source: 12, target: 13 } // Okini -> Programación Básica
-];
+function injectBaseStyles() {
+    if (document.getElementById('sitemap-extra-styles')) return;
 
+    const style = document.createElement('style');
+    style.id = 'sitemap-extra-styles';
+    style.textContent = `
+        .tooltip-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 8px 0;
+        }
+        .tooltip-keywords .kw {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            color: #c0c0d0;
+            white-space: nowrap;
+        }
+        .tooltip-keywords .kw-more {
+            font-size: 10px;
+            color: #8a8a9a;
+            padding: 2px 4px;
+        }
+        .zoom-controls {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .zoom-controls button {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #3A3A4A;
+            background: rgba(16, 16, 24, 0.85);
+            color: #c0c0d0;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .zoom-controls button:hover {
+            background: #7A7A8A;
+            color: #0A0A0F;
+            border-color: #7A7A8A;
+        }
+        .node-group {
+            transition: opacity 0.25s ease, filter 0.2s ease;
+        }
+        @media (max-width: 600px) {
+            .zoom-controls {
+                right: 10px;
+                top: 10px;
+            }
+            .zoom-controls button {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+}
+injectBaseStyles();
+
+// ================================================================
+// 7. SIMULACIÓN DE FUERZAS
+// ================================================================
 const simulation = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(links).id(d => d.id).distance(180).strength(0.6))
-    .force('charge', d3.forceManyBody().strength(-400))
-    .force('center', d3.forceCenter(width / 2, height / 2))
-    .force('collision', d3.forceCollide().radius(50));
+    .force(
+        'link',
+        d3.forceLink(links)
+            .id(d => d.id)
+            .distance(l => 70 + Math.min(l.weight || 1, 3) * 20)
+            .strength(l => 0.08 + Math.min((l.weight || 1) * 0.02, 0.2))
+    )
+    .force('charge', d3.forceManyBody().strength(-180).distanceMax(500))
+    .force('center', d3.forceCenter(viewW / 2, viewH / 2))
+    .force('x', d3.forceX(viewW / 2).strength(0.05))
+    .force('y', d3.forceY(viewH / 2).strength(0.05))
+    .force('collision', d3.forceCollide().radius(d => nodeRadius(d) + 14))
+    .alphaDecay(0.02)
+    .velocityDecay(0.4);
 
 // ================================================================
-// 4. DIBUJAR ENLACES
+// 8. DIBUJAR ENLACES
 // ================================================================
 const linkElements = g.append('g')
+    .attr('class', 'links-layer')
     .selectAll('line')
     .data(links)
     .enter()
     .append('line')
     .attr('class', 'link');
 
+function baseLinkOpacity(d) {
+    const w = Math.min(d.weight || 1, 6);
+    return 0.06 + w * 0.018;
+}
+
+function baseLinkWidth(d) {
+    const w = Math.min(d.weight || 1, 6);
+    return 0.8 + w * 0.15;
+}
+
+function applyBaseLinkStyles() {
+    linkElements
+        .style('stroke', '#4A4A5A')
+        .style('stroke-opacity', d => baseLinkOpacity(d))
+        .style('stroke-width', d => baseLinkWidth(d));
+}
+applyBaseLinkStyles();
+
 // ================================================================
-// 5. DIBUJAR NODOS
+// 9. DIBUJAR NODOS
 // ================================================================
 const nodeGroups = g.append('g')
+    .attr('class', 'nodes-layer')
     .selectAll('g')
     .data(nodes)
     .enter()
     .append('g')
     .attr('class', 'node-group')
-    .call(d3.drag()
-        .on('start', dragstarted)
-        .on('drag', dragged)
-        .on('end', dragended)
+    .call(
+        d3.drag()
+            .on('start', dragstarted)
+            .on('drag', dragged)
+            .on('end', dragended)
     );
 
 nodeGroups.append('circle')
     .attr('class', 'node-circle')
-    .attr('r', 22)
-    .attr('fill', '#1A1A24')
-    .attr('stroke', '#7A7A8A')
-    .attr('stroke-width', 1.5);
+    .attr('r', d => nodeRadius(d))
+    .style('fill', d => paletaNodo(d).fill)
+    .style('stroke', d => paletaNodo(d).stroke)
+    .style('stroke-width', '1.5');
 
 nodeGroups.append('text')
     .attr('class', 'node-label')
-    .attr('dy', 32)
-    .text(d => d.nombre.length > 28 ? d.nombre.slice(0, 26) + '…' : d.nombre);
+    .attr('dy', d => nodeRadius(d) + 10)
+    .text(d => (d.nombre.length > 26 ? d.nombre.slice(0, 24) + '…' : d.nombre));
+
+function applyBaseNodeStyles() {
+    nodeGroups.style('opacity', 1);
+    nodeGroups.select('circle')
+        .style('fill', d => paletaNodo(d).fill)
+        .style('stroke', d => paletaNodo(d).stroke)
+        .style('stroke-width', '1.5');
+}
+applyBaseNodeStyles();
 
 // ================================================================
-// 6. TOOLTIP / CARD DE INFORMACIÓN
+// 10. TOOLTIP
 // ================================================================
 const tooltip = document.getElementById('tooltip');
 
-function showTooltip(event, d) {
-    const hasProject = d.urlProyecto && d.urlProyecto !== '';
-    const hasDoc = d.urlDoc && d.urlDoc !== '';
-
-    tooltip.innerHTML = `
-        <img class="tooltip-img" src="${d.imagen}" alt="${d.nombre}" loading="lazy" onerror="this.classList.add('error')" />
-        <div class="tooltip-title">${d.nombre}</div>
-        <div class="tooltip-desc">${d.descripcion}</div>
-        <div class="tooltip-buttons">
-            ${hasDoc ? `<a href="${d.urlDoc}" target="_blank">📄 Documentación</a>` : ''}
-            ${hasProject ? `<a href="${d.urlProyecto}" target="_blank">🚀 Proyecto</a>` : ''}
-            ${!hasProject && !hasDoc ? '<span class="disabled">Sin enlaces</span>' : ''}
-        </div>
-    `;
-    tooltip.classList.add('visible');
-
-    // Posicionar el tooltip cerca del cursor, con ajustes para móvil
+function positionTooltip(event) {
     const [x, y] = d3.pointer(event, container);
+
     let left = x + 16;
     let top = y - 10;
-    const tw = tooltip.offsetWidth || 280;
-    const th = tooltip.offsetHeight || 200;
-    // Si es móvil, centrar horizontalmente
+
+    const tw = tooltip.offsetWidth || 260;
+    const th = tooltip.offsetHeight || 180;
+
     if (window.innerWidth < 600) {
         left = (window.innerWidth - tw) / 2;
         top = Math.min(Math.max(y - th / 2, 80), window.innerHeight - th - 60);
@@ -255,8 +413,39 @@ function showTooltip(event, d) {
         if (top + th > window.innerHeight - 50) top = window.innerHeight - th - 60;
         if (top < 76) top = 76 + 10;
     }
+
     tooltip.style.left = left + 'px';
     tooltip.style.top = top + 'px';
+}
+
+function showTooltip(event, d) {
+    const hasProject = !!(d.urlProyecto && d.urlProyecto !== '');
+    const hasDoc = !!(d.urlDoc && d.urlDoc !== '');
+
+    const visibles = (d.keywords || []).slice(0, 6);
+    const extra = (d.keywords || []).length - visibles.length;
+
+    const kwsHtml = visibles.length
+        ? `<div class="tooltip-keywords">
+             ${visibles.map(k => `<span class="kw">#${k}</span>`).join('')}
+             ${extra > 0 ? `<span class="kw-more">+${extra}</span>` : ''}
+           </div>`
+        : '';
+
+    tooltip.innerHTML = `
+        <img class="tooltip-img" src="${d.imagen}" alt="${d.nombre}" loading="lazy" onerror="this.classList.add('error')" />
+        <div class="tooltip-title">${d.nombre}</div>
+        <div class="tooltip-desc">${d.descripcion}</div>
+        ${kwsHtml}
+        <div class="tooltip-buttons">
+            ${hasDoc ? `<a href="${d.urlDoc}" target="_blank" rel="noopener">📄 Documentación</a>` : ''}
+            ${hasProject ? `<a href="${d.urlProyecto}" target="_blank" rel="noopener">🚀 Proyecto</a>` : ''}
+            ${!hasProject && !hasDoc ? '<span class="disabled">Sin enlaces</span>' : ''}
+        </div>
+    `;
+
+    tooltip.classList.add('visible');
+    positionTooltip(event);
 }
 
 function hideTooltip() {
@@ -264,84 +453,109 @@ function hideTooltip() {
 }
 
 // ================================================================
-// 7. INTERACCIÓN: HOVER con resaltado de vecinos y enlaces
+// 11. HELPERS DE VECINOS / ENDPOINTS
 // ================================================================
+function endpointId(v) {
+    return (v && typeof v === 'object') ? v.id : v;
+}
+
+function getNeighbors(id) {
+    const set = new Set();
+    links.forEach(l => {
+        const s = endpointId(l.source);
+        const t = endpointId(l.target);
+        if (s === id) set.add(t);
+        if (t === id) set.add(s);
+    });
+    return set;
+}
+
+// ================================================================
+// 12. INTERACCIÓN: HOVER TIPO OBSIDIAN
+// ================================================================
+let hideTimer = null;
+
+function restoreBaseState() {
+    applyBaseNodeStyles();
+    applyBaseLinkStyles();
+    hideTooltip();
+}
+
+function scheduleRestore() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => restoreBaseState(), 160);
+}
+
+function cancelRestore() {
+    clearTimeout(hideTimer);
+}
+
+tooltip.addEventListener('mouseenter', cancelRestore);
+tooltip.addEventListener('mouseleave', scheduleRestore);
+
 nodeGroups
-    .on('mouseenter', function(event, d) {
-        // Obtener vecinos
-        const neighbors = new Set();
-        links.forEach(l => {
-            if (l.source.id === d.id) neighbors.add(l.target.id);
-            if (l.target.id === d.id) neighbors.add(l.source.id);
+    .on('mouseenter', function (event, d) {
+        cancelRestore();
+
+        const neighbors = getNeighbors(d.id);
+
+        // Atenuar nodos no vecinos
+        nodeGroups.style('opacity', nd => {
+            if (nd.id === d.id || neighbors.has(nd.id)) return 1;
+            return 0.12;
         });
 
-        // Resaltar nodos
-        nodeGroups.selectAll('.node-circle')
-            .attr('stroke', nd => {
+        // Colores de foco
+        nodeGroups.select('circle')
+            .style('fill', nd => {
+                if (nd.id === d.id) return '#2A2A35';
+                return paletaNodo(nd).fill;
+            })
+            .style('stroke', nd => {
                 if (nd.id === d.id) return '#ffffff';
                 if (neighbors.has(nd.id)) return '#c0c0d0';
-                return '#3A3A4A';
-            })
-            .attr('fill', nd => {
-                if (nd.id === d.id) return '#2A2A35';
-                if (neighbors.has(nd.id)) return '#2A2A35';
-                return '#1A1A24';
-            })
-            .attr('opacity', nd => {
-                if (nd.id === d.id || neighbors.has(nd.id)) return 1;
-                return 0.4;
+                return paletaNodo(nd).stroke;
             });
 
-        // Resaltar enlaces
+        // Enlaces: resaltar conectados, atenuar el resto
         linkElements
-            .attr('class', l => {
-                const isConnected = (l.source.id === d.id || l.target.id === d.id);
-                const isBetweenNeighbors = (neighbors.has(l.source.id) && neighbors.has(l.target.id));
-                if (isConnected || isBetweenNeighbors) return 'link highlight';
-                return 'link dim';
+            .style('stroke', l => {
+                const s = endpointId(l.source);
+                const t = endpointId(l.target);
+                return (s === d.id || t === d.id) ? '#c0c0d0' : '#4A4A5A';
+            })
+            .style('stroke-opacity', l => {
+                const s = endpointId(l.source);
+                const t = endpointId(l.target);
+                const connected = s === d.id || t === d.id;
+                const between = neighbors.has(s) && neighbors.has(t);
+                if (connected) return 0.9;
+                if (between) return 0.3;
+                return 0.025;
             });
 
         showTooltip(event, d);
     })
-    .on('mousemove', function(event, d) {
-        // Actualizar posición del tooltip
-        const [x, y] = d3.pointer(event, container);
-        let left = x + 16;
-        let top = y - 10;
-        const tw = tooltip.offsetWidth || 280;
-        const th = tooltip.offsetHeight || 200;
-        if (window.innerWidth < 600) {
-            left = (window.innerWidth - tw) / 2;
-            top = Math.min(Math.max(y - th / 2, 80), window.innerHeight - th - 60);
-        } else {
-            if (left + tw > window.innerWidth - 20) left = x - tw - 16;
-            if (top + th > window.innerHeight - 50) top = window.innerHeight - th - 60;
-            if (top < 76) top = 76 + 10;
+    .on('mousemove', function (event) {
+        positionTooltip(event);
+    })
+    .on('mouseleave', function () {
+        scheduleRestore();
+    })
+    .on('click', function (event, d) {
+        if (dragMoved) {
+            dragMoved = false;
+            return;
         }
-        tooltip.style.left = left + 'px';
-        tooltip.style.top = top + 'px';
-    })
-    .on('mouseleave', function() {
-        // Restaurar estilos
-        nodeGroups.selectAll('.node-circle')
-            .attr('stroke', '#7A7A8A')
-            .attr('fill', '#1A1A24')
-            .attr('opacity', 1);
-        linkElements
-            .attr('class', 'link');
-        hideTooltip();
-    })
-    .on('click', function(event, d) {
-        // Abrir proyecto si existe, sino documentación
         if (d.urlProyecto) {
-            window.open(d.urlProyecto, '_blank');
+            window.open(d.urlProyecto, '_blank', 'noopener');
         } else if (d.urlDoc) {
-            window.open(d.urlDoc, '_blank');
+            window.open(d.urlDoc, '_blank', 'noopener');
         }
     });
 
 // ================================================================
-// 8. ACTUALIZAR POSICIONES EN CADA TICK
+// 13. TICK DE LA SIMULACIÓN
 // ================================================================
 simulation.on('tick', () => {
     linkElements
@@ -355,15 +569,28 @@ simulation.on('tick', () => {
 });
 
 // ================================================================
-// 9. FUNCIONES DE ARRASTRE
+// 14. DRAG vs CLICK
 // ================================================================
+let dragMoved = false;
+let dragStartPoint = null;
+
 function dragstarted(event, d) {
-    if (!event.active) simulation.alphaTarget(0.3).restart();
+    dragMoved = false;
+    dragStartPoint = { x: event.x, y: event.y };
+
+    if (!event.active) simulation.alphaTarget(0.25).restart();
     d.fx = d.x;
     d.fy = d.y;
 }
 
 function dragged(event, d) {
+    if (dragStartPoint) {
+        const dist = Math.hypot(
+            event.x - dragStartPoint.x,
+            event.y - dragStartPoint.y
+        );
+        if (dist > CONFIG.dragThreshold) dragMoved = true;
+    }
     d.fx = event.x;
     d.fy = event.y;
 }
@@ -372,36 +599,105 @@ function dragended(event, d) {
     if (!event.active) simulation.alphaTarget(0);
     d.fx = null;
     d.fy = null;
+    dragStartPoint = null;
+
+    // Deja pasar el click inmediato si lo hay; luego resetea
+    setTimeout(() => {
+        dragMoved = false;
+    }, 0);
 }
 
 // ================================================================
-// 10. BOTÓN CENTRAR (mejorado)
+// 15. CONTROLES DE ZOOM + FIT TO CONTENT
 // ================================================================
+function fitView(duration = 700) {
+    if (!nodes.length) return;
+
+    const padding = 80;
+
+    const xs = nodes.map(d => d.x).filter(Number.isFinite);
+    const ys = nodes.map(d => d.y).filter(Number.isFinite);
+    if (!xs.length || !ys.length) return;
+
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+
+    const graphW = Math.max(1, maxX - minX);
+    const graphH = Math.max(1, maxY - minY);
+
+    const scale = Math.min(
+        1.6,
+        Math.max(
+            0.35,
+            Math.min(
+                (viewW - padding * 2) / graphW,
+                (viewH - padding * 2) / graphH
+            )
+        )
+    );
+
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+
+    const transform = d3.zoomIdentity
+        .translate(viewW / 2, viewH / 2)
+        .scale(scale)
+        .translate(-cx, -cy);
+
+    svg.transition().duration(duration).call(zoom.transform, transform);
+}
+
+function createZoomControls() {
+    if (container.querySelector('.zoom-controls')) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'zoom-controls';
+    wrap.innerHTML = `
+        <button type="button" data-zoom="in" title="Acercar" aria-label="Acercar">+</button>
+        <button type="button" data-zoom="out" title="Alejar" aria-label="Alejar">−</button>
+        <button type="button" data-zoom="fit" title="Ajustar a contenido" aria-label="Ajustar a contenido">⤢</button>
+    `;
+    container.appendChild(wrap);
+
+    wrap.addEventListener('click', event => {
+        const btn = event.target.closest('button');
+        if (!btn) return;
+
+        const action = btn.dataset.zoom;
+        if (action === 'in') {
+            svg.transition().duration(220).call(zoom.scaleBy, 1.3);
+        } else if (action === 'out') {
+            svg.transition().duration(220).call(zoom.scaleBy, 1 / 1.3);
+        } else if (action === 'fit') {
+            fitView();
+        }
+    });
+}
+createZoomControls();
+
 document.getElementById('resetViewBtn').addEventListener('click', () => {
-    // Primero, restaurar el zoom
-    svg.transition()
-        .duration(750)
-        .call(zoom.transform, d3.zoomIdentity.translate(0, 0).scale(1))
-        .on('end', () => {
-            // Después de la animación, re-centrar los nodos
-            simulation.force('center', d3.forceCenter(width / 2, height / 2));
-            simulation.alpha(0.8).restart();
-        });
+    fitView(750);
 });
 
 // ================================================================
-// 11. REAJUSTE AL REDIMENSIONAR
+// 16. RESIZE
 // ================================================================
 window.addEventListener('resize', () => {
-    const newWidth = window.innerWidth;
-    const newHeight = window.innerHeight - 76 - 50;
-    svg.attr('viewBox', `0 0 ${newWidth} ${newHeight}`);
-    simulation.force('center', d3.forceCenter(newWidth / 2, newHeight / 2));
+    viewW = container.clientWidth || window.innerWidth;
+    viewH = container.clientHeight || (window.innerHeight - 126);
+
+    svg.attr('viewBox', `0 0 ${viewW} ${viewH}`);
+
+    simulation.force('center', d3.forceCenter(viewW / 2, viewH / 2));
+    simulation.force('x', d3.forceX(viewW / 2).strength(0.05));
+    simulation.force('y', d3.forceY(viewH / 2).strength(0.05));
     simulation.alpha(0.3).restart();
 });
 
 // ================================================================
-// 12. PARTICLES.JS (fondo)
+// 17. PARTICLES.JS (fondo)
 // ================================================================
 particlesJS("particles-js", {
     "particles": {
@@ -443,4 +739,102 @@ particlesJS("particles-js", {
     "retina_detect": true
 });
 
-// Si estas aqui, quiere decir que estas leyendo el código. ¿Interesante no? Lastima que es muy probable que yo no me de cuenta...
+
+// ================================================================
+// 18. BÚSQUEDA Y FILTROS (panel superior izquierdo)
+// ================================================================
+function normalizeText(str) {
+    return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+}
+
+const searchInput = document.getElementById('graphSearch');
+const filterChips = document.querySelectorAll('.filter-chip');
+const graphStats = document.getElementById('graphStats');
+
+let currentFilter = 'all';
+let currentQuery = '';
+
+function updateGraphStats(visibleCount) {
+    if (!graphStats) return;
+    graphStats.textContent = `${visibleCount} / ${nodes.length} nodos · ${links.length} conexiones`;
+}
+
+function aplicarFiltro() {
+    const q = normalizeText(currentQuery);
+
+    const visibles = nodes.filter(n => {
+        const matchTipo = currentFilter === 'all' || n.tipo === currentFilter;
+        if (!matchTipo) return false;
+        if (!q) return true;
+
+        const texto = normalizeText([
+            n.nombre,
+            n.descripcion,
+            n.category,
+            (n.keywords || []).join(' '),
+            (n.aliases || []).join(' ')
+        ].join(' '));
+
+        return texto.includes(q);
+    });
+
+    const visiblesIds = new Set(visibles.map(n => n.id));
+    const filtrando = q.length > 0 || currentFilter !== 'all';
+
+    nodeGroups.style('opacity', d => {
+        if (!filtrando) return 1;
+        return visiblesIds.has(d.id) ? 1 : 0.08;
+    });
+
+    nodeGroups.select('circle')
+        .style('stroke', d => {
+            if (!filtrando) return paletaNodo(d).stroke;
+            if (visiblesIds.has(d.id)) return '#ffffff';
+            return paletaNodo(d).stroke;
+        });
+
+    linkElements
+        .style('stroke-opacity', l => {
+            const s = endpointId(l.source);
+            const t = endpointId(l.target);
+            if (!filtrando) return baseLinkOpacity(l);
+            if (visiblesIds.has(s) && visiblesIds.has(t)) return 0.65;
+            return 0.02;
+        })
+        .style('stroke', l => {
+            if (!filtrando) return '#4A4A5A';
+            const s = endpointId(l.source);
+            const t = endpointId(l.target);
+            return (visiblesIds.has(s) && visiblesIds.has(t)) ? '#c0c0d0' : '#4A4A5A';
+        });
+
+    updateGraphStats(visibles.length);
+}
+
+if (searchInput) {
+    let debounceId = null;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(debounceId);
+        debounceId = setTimeout(() => {
+            currentQuery = searchInput.value.trim();
+            aplicarFiltro();
+        }, 120);
+    });
+}
+
+filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.dataset.filter || 'all';
+        aplicarFiltro();
+    });
+});
+
+// Estado inicial
+updateGraphStats(nodes.length);
+
+// Si estás aquí, quiere decir que estás leyendo el código. ¿Interesante no?

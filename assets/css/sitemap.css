@@ -1,12 +1,12 @@
-
 /* ============================================================
-    1. RESET Y BASE
-    ============================================================ */
+   1. RESET Y BASE
+   ============================================================ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     background: #0A0A0F;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -20,8 +20,8 @@ body {
 }
 
 /* ============================================================
-    2. FONDO DE PARTÍCULAS
-    ============================================================ */
+   2. FONDO DE PARTÍCULAS
+   ============================================================ */
 #particles-js {
     position: fixed;
     top: 0;
@@ -29,11 +29,12 @@ body {
     width: 100%;
     height: 100%;
     z-index: 0;
+    pointer-events: none; /* no interfiere con el grafo */
 }
 
 /* ============================================================
-    3. NAVBAR (con enlaces a Inicio y Proyectos)
-    ============================================================ */
+   3. NAVBAR
+   ============================================================ */
 .navbar-custom {
     background-color: #0A0A0F;
     border-bottom: 1px solid #2A2A35;
@@ -44,15 +45,18 @@ body {
     right: 0;
     z-index: 1030;
 }
+
 .navbar-logo {
     height: 40px;
     width: auto;
     border-radius: 4px;
     transition: opacity 0.2s;
 }
+
 .navbar-logo:hover {
     opacity: 0.8;
 }
+
 .navbar-custom .navbar-nav .nav-link {
     color: #A0A0A0;
     font-weight: 500;
@@ -62,275 +66,411 @@ body {
     padding: 0.5rem 0.75rem;
     transition: color 0.25s ease;
 }
+
 .navbar-custom .navbar-nav .nav-link:hover,
 .navbar-custom .navbar-nav .nav-link.active {
     color: #FFFFFF;
 }
+
 .navbar-custom .navbar-toggler {
     border-color: #2A2A35;
     color: #A0A0A0;
 }
+
 .navbar-custom .navbar-toggler:focus {
     box-shadow: none;
 }
 
 /* ============================================================
-    4. CONTENEDOR DEL GRAFO
-    ============================================================ */
+   4. CONTENEDOR DEL GRAFO
+   ============================================================ */
 #graph-container {
     position: relative;
     z-index: 1;
     width: 100vw;
-    height: calc(100vh - 76px - 50px); /* resto navbar y footer */
+    height: calc(100vh - 76px - 50px);
 }
+
 svg {
     display: block;
     width: 100%;
     height: 100%;
     cursor: grab;
 }
+
 svg:active {
     cursor: grabbing;
 }
 
 /* ============================================================
-    5. NODOS Y ENLACES
-    ============================================================ */
+   5. NODOS Y ENLACES
+   (colores, radios y grosores se controlan desde main.js)
+   ============================================================ */
 .node-group {
     cursor: pointer;
-    transition: filter 0.2s;
+    transition: opacity 0.25s ease, filter 0.2s ease;
 }
+
 .node-group:hover {
-    filter: drop-shadow(0 0 12px rgba(160, 160, 160, 0.6));
+    filter: drop-shadow(0 0 10px rgba(160, 160, 160, 0.45));
 }
+
 .node-circle {
-    fill: #1A1A24;
-    stroke: #7A7A8A;
-    stroke-width: 1.5;
-    transition: stroke 0.3s, fill 0.3s;
+    transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease;
 }
-.node-group:hover .node-circle {
-    stroke: #ffffff;
-    fill: #2A2A35;
-}
+
 .node-label {
     fill: #e0e0e0;
     font-size: 10px;
     font-weight: 500;
     text-anchor: middle;
-    dominant-baseline: central;
+    dominant-baseline: hanging;
     pointer-events: none;
     user-select: none;
     letter-spacing: 0.02em;
-    text-shadow: 0 0 8px rgba(0,0,0,0.9);
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.95);
+    transition: opacity 0.25s ease, fill 0.25s ease;
 }
+
 .link {
-    stroke: #4A4A5A;
-    stroke-width: 1.2;
-    stroke-opacity: 0.25;
-    transition: stroke-opacity 0.4s, stroke 0.4s;
-}
-.link.highlight {
-    stroke-opacity: 0.9;
-    stroke: #c0c0d0;
-}
-.link.dim {
-    stroke-opacity: 0.08;
+    stroke-linecap: round;
+    transition: stroke 0.25s ease, stroke-opacity 0.25s ease;
 }
 
 /* ============================================================
-    6. TOOLTIP / CARD DE INFORMACIÓN
-    ============================================================ */
+   6. TOOLTIP / CARD DE INFORMACIÓN
+   ============================================================ */
 .node-tooltip {
     position: absolute;
-    background: rgba(16, 16, 24, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    background: rgba(16, 16, 24, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid #3A3A4A;
     border-radius: 12px;
-    padding: 16px;
+    padding: 14px;
     color: #ddd;
     font-size: 13px;
-    max-width: 280px;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.25s ease, transform 0.2s ease;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
     transform: scale(0.96);
-    z-index: 20;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.7);
-    line-height: 1.5;
+    z-index: 25;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+    line-height: 1.45;
 }
+
 .node-tooltip.visible {
     opacity: 1;
+    visibility: visible;
     transform: scale(1);
     pointer-events: auto;
 }
+
 .node-tooltip .tooltip-img {
     width: 100%;
-    height: 120px;
+    height: 110px;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 8px;
     margin-bottom: 10px;
     background: #1A1A24;
+    border: 1px solid #2A2A35;
 }
+
 .node-tooltip .tooltip-img.error {
     display: none;
 }
+
 .node-tooltip .tooltip-title {
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: #fff;
     margin-bottom: 4px;
+    line-height: 1.25;
 }
+
 .node-tooltip .tooltip-desc {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: #b0b0b0;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+/* Chips de keywords */
+.tooltip-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 8px 0 10px;
+}
+
+.tooltip-keywords .kw {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c0c0d0;
+    white-space: nowrap;
+}
+
+.tooltip-keywords .kw-more {
+    font-size: 10px;
+    font-weight: 600;
+    color: #8a8a9a;
+    padding: 2px 4px;
+    align-self: center;
+}
+
+/* Botones del tooltip */
 .node-tooltip .tooltip-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: 6px;
 }
-.node-tooltip .tooltip-buttons a {
+
+.node-tooltip .tooltip-buttons a,
+.node-tooltip .tooltip-buttons .disabled {
     background: transparent;
-    color: #7A7A8A;
-    border: 1px solid #7A7A8A;
-    font-weight: 500;
+    color: #9a9aac;
+    border: 1px solid #55556a;
+    font-weight: 600;
     font-size: 0.65rem;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    padding: 0.25rem 1rem;
+    padding: 0.3rem 0.85rem;
     border-radius: 50px;
-    transition: background 0.25s, color 0.25s, border-color 0.25s;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
     text-decoration: none;
     display: inline-block;
     cursor: pointer;
 }
+
 .node-tooltip .tooltip-buttons a:hover {
-    background: #7A7A8A;
+    background: #e0e0f0;
     color: #0A0A0F;
-    border-color: #7A7A8A;
+    border-color: #e0e0f0;
+    transform: translateY(-1px);
 }
-.node-tooltip .tooltip-buttons a.disabled {
-    opacity: 0.3;
+
+.node-tooltip .tooltip-buttons .disabled {
+    opacity: 0.35;
     pointer-events: none;
+    border-style: dashed;
 }
 
 /* ============================================================
-    7. BOTÓN CENTRAR (flotante, destacado)
-    ============================================================ */
+   7. CONTROLES DE ZOOM (arriba derecha)
+   ============================================================ */
+.zoom-controls {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.zoom-controls button {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #3A3A4A;
+    background: rgba(16, 16, 24, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #c0c0d0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.zoom-controls button:hover {
+    background: #7A7A8A;
+    color: #0A0A0F;
+    border-color: #7A7A8A;
+    transform: scale(1.05);
+}
+
+.zoom-controls button:active {
+    transform: scale(0.95);
+}
+
+/* ============================================================
+   8. BOTÓN CENTRAR VISTA (abajo centro)
+   ============================================================ */
 .btn-center-container {
     position: fixed;
-    bottom: 80px;
+    bottom: 72px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 15;
     text-align: center;
     pointer-events: none;
 }
+
 .btn-center {
-    background: rgba(20, 20, 30, 0.8);
+    background: rgba(20, 20, 30, 0.82);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid #7A7A8A;
     color: #e0e0e0;
     font-weight: 600;
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    padding: 0.6rem 1.8rem;
+    padding: 0.55rem 1.6rem;
     border-radius: 50px;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
     cursor: pointer;
     pointer-events: auto;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
 }
+
 .btn-center:hover {
     background: #7A7A8A;
     color: #0A0A0F;
     border-color: #7A7A8A;
-    transform: scale(1.05);
-    box-shadow: 0 8px 30px rgba(122, 122, 138, 0.3);
+    transform: scale(1.04);
+    box-shadow: 0 8px 28px rgba(122, 122, 138, 0.3);
 }
+
 .btn-center:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
 }
 
 /* ============================================================
-    8. INSTRUCCIONES DE INTERACCIÓN (esquina inferior izquierda)
-    ============================================================ */
+   9. PANEL DE INTERACCIÓN + LEYENDA (abajo izquierda)
+   ============================================================ */
 .interaction-tips {
     position: fixed;
-    bottom: 60px;
-    left: 20px;
+    bottom: 58px;
+    left: 18px;
     z-index: 15;
-    background: rgba(10, 10, 15, 0.75);
-    backdrop-filter: blur(6px);
+    background: rgba(10, 10, 15, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid #2A2A35;
     border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 0.7rem;
+    padding: 10px 13px;
+    font-size: 0.68rem;
     color: #aaa;
-    line-height: 1.6;
-    max-width: 180px;
+    line-height: 1.55;
+    max-width: 185px;
     pointer-events: none;
     user-select: none;
     letter-spacing: 0.02em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
+
 .interaction-tips strong {
     color: #ddd;
     display: block;
     margin-bottom: 4px;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
+
 .interaction-tips span {
     display: block;
 }
+
 .interaction-tips .key {
     display: inline-block;
     background: #1A1A24;
     border: 1px solid #3A3A4A;
     border-radius: 3px;
-    padding: 0 6px;
-    font-size: 0.65rem;
+    padding: 0 5px;
+    font-size: 0.62rem;
     color: #ccc;
     margin: 0 2px;
 }
 
+/* Leyenda opcional de colores por tipo */
+.graph-legend {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #2A2A35;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.64rem;
+    color: #9a9aac;
+}
+
+.graph-legend .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.graph-legend .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.graph-legend .legend-dot.proyecto {
+    background: #102A43;
+    border: 1.5px solid #38BDF8;
+}
+
+.graph-legend .legend-dot.doc {
+    background: #0F2E24;
+    border: 1.5px solid #34D399;
+}
+
+.graph-legend .legend-dot.nota {
+    background: #231A36;
+    border: 1.5px solid #A78BFA;
+}
+
 /* ============================================================
-    9. FOOTER (fijo abajo)
-    ============================================================ */
+   10. FOOTER
+   ============================================================ */
 .footer-custom {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
     z-index: 10;
-    background: rgba(10, 10, 15, 0.85);
+    background: rgba(10, 10, 15, 0.88);
     backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border-top: 1px solid #2A2A35;
     padding: 0.6rem 0;
     text-align: center;
     color: #6C6C7A;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     letter-spacing: 0.04em;
 }
+
 .footer-custom a {
     color: #7A7A8A;
     text-decoration: none;
     transition: color 0.2s;
 }
+
 .footer-custom a:hover {
     color: #ffffff;
 }
 
 /* ============================================================
-    10. RESPONSIVE: ajustes para tablets y móviles
-    ============================================================ */
+   11. RESPONSIVE
+   ============================================================ */
 
 /* Tablets y pantallas medianas */
 @media (max-width: 992px) {
@@ -338,34 +478,42 @@ svg:active {
         font-size: 0.7rem;
         padding: 0.4rem 0.5rem;
     }
+
     .btn-center {
-        font-size: 0.75rem;
-        padding: 0.5rem 1.4rem;
+        font-size: 0.72rem;
+        padding: 0.48rem 1.3rem;
     }
+
     .interaction-tips {
-        font-size: 0.65rem;
-        padding: 8px 12px;
-        max-width: 150px;
+        font-size: 0.62rem;
+        padding: 8px 11px;
+        max-width: 155px;
     }
+
     .interaction-tips strong {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
     }
+
     .node-label {
         font-size: 9px;
     }
+
     .node-tooltip {
-        max-width: 240px;
-        padding: 14px;
+        width: 240px;
+        padding: 12px;
         font-size: 12px;
     }
+
     .node-tooltip .tooltip-img {
-        height: 100px;
+        height: 95px;
     }
+
     .node-tooltip .tooltip-title {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
+
     .node-tooltip .tooltip-desc {
-        font-size: 0.8rem;
+        font-size: 0.76rem;
         -webkit-line-clamp: 3;
     }
 }
@@ -373,124 +521,251 @@ svg:active {
 /* Móviles grandes y pequeños */
 @media (max-width: 600px) {
     body {
-        padding-top: 64px; /* navbar más compacto */
+        padding-top: 64px;
         padding-bottom: 40px;
     }
+
     .navbar-custom {
         padding: 0.3rem 0;
     }
+
     .navbar-logo {
         height: 32px;
     }
+
     .navbar-custom .navbar-nav .nav-link {
         font-size: 0.65rem;
         padding: 0.3rem 0.5rem;
     }
+
     #graph-container {
         height: calc(100vh - 64px - 40px);
     }
-    .node-circle {
-        r: 16px; /* reducimos tamaño de nodos */
-    }
+
     .node-label {
         font-size: 7px;
-        dy: 24px;
     }
-    .link {
-        stroke-width: 1;
-    }
+
     .node-tooltip {
-        max-width: 200px;
+        width: 210px;
         padding: 10px;
         font-size: 11px;
-        border-radius: 8px;
+        border-radius: 10px;
     }
+
     .node-tooltip .tooltip-img {
         height: 70px;
     }
+
     .node-tooltip .tooltip-title {
         font-size: 0.85rem;
     }
+
     .node-tooltip .tooltip-desc {
-        font-size: 0.75rem;
-        -webkit-line-clamp: 3;
+        font-size: 0.72rem;
+        -webkit-line-clamp: 2;
     }
+
+    .tooltip-keywords .kw {
+        font-size: 9px;
+        padding: 2px 6px;
+    }
+
     .node-tooltip .tooltip-buttons a {
-        font-size: 0.55rem;
-        padding: 0.2rem 0.7rem;
+        font-size: 0.58rem;
+        padding: 0.25rem 0.7rem;
     }
+
+    .zoom-controls {
+        right: 10px;
+        top: 10px;
+    }
+
+    .zoom-controls button {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
     .btn-center-container {
-        bottom: 60px;
+        bottom: 52px;
     }
+
     .btn-center {
         font-size: 0.65rem;
-        padding: 0.4rem 1rem;
+        padding: 0.42rem 1.1rem;
     }
+
     .interaction-tips {
         display: none; /* ocultamos en móviles para no saturar */
     }
+
     .footer-custom {
         font-size: 0.6rem;
         padding: 0.4rem 0;
     }
 }
 
-/* Móviles muy pequeños (menos de 400px) */
+/* Móviles muy pequeños */
 @media (max-width: 400px) {
-    .node-circle {
-        r: 12px;
-    }
     .node-label {
         font-size: 6px;
-        dy: 18px;
     }
+
     .node-tooltip {
-        max-width: 160px;
+        width: 180px;
         padding: 8px;
         font-size: 10px;
     }
+
     .node-tooltip .tooltip-img {
-        height: 50px;
+        height: 55px;
     }
+
     .node-tooltip .tooltip-title {
-        font-size: 0.75rem;
+        font-size: 0.78rem;
     }
+
     .node-tooltip .tooltip-desc {
         font-size: 0.65rem;
         -webkit-line-clamp: 2;
     }
+
     .node-tooltip .tooltip-buttons a {
-        font-size: 0.5rem;
-        padding: 0.15rem 0.5rem;
+        font-size: 0.52rem;
+        padding: 0.2rem 0.55rem;
     }
+
     .btn-center {
         font-size: 0.6rem;
-        padding: 0.3rem 0.8rem;
+        padding: 0.35rem 0.9rem;
     }
 }
 
-/* Ajuste para pantallas táctiles (mayor área de clic) */
+/* Ajustes táctiles */
 @media (hover: none) and (pointer: coarse) {
-    .node-circle {
-        r: 26px; /* más grande para dedos */
+    .node-group {
+        cursor: default;
     }
-    .node-label {
-        font-size: 10px;
-        dy: 36px;
+
+    .node-tooltip.visible {
+        pointer-events: none; /* evita bloquear el scroll/toque en móvil */
     }
-    .node-tooltip {
-        pointer-events: none; /* en táctil no se puede hacer hover, pero el tooltip se muestra al tocar? Mejor dejamos solo clic */
+
+    .node-tooltip.visible .tooltip-buttons {
+        pointer-events: auto;
     }
 }
 
 /* ============================================================
-    11. MEJORA DE ACCESIBILIDAD EN TÁCTIL
-    ============================================================ */
-@media (hover: none) {
-    .node-group {
-        cursor: default;
+   12. PANEL DE BÚSQUEDA Y FILTROS (Obsidian-like)
+   ============================================================ */
+.graph-controls {
+    position: fixed;
+    top: 92px;
+    left: 18px;
+    z-index: 15;
+    width: 240px;
+    max-width: calc(100vw - 36px);
+    background: rgba(10, 10, 15, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid #2A2A35;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.graph-controls .search-box input {
+    width: 100%;
+    background: #12121A;
+    border: 1px solid #3A3A4A;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    color: #e0e0e0;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.graph-controls .search-box input::placeholder {
+    color: #6c6c7a;
+}
+
+.graph-controls .search-box input:focus {
+    border-color: #7A7A8A;
+    box-shadow: 0 0 0 2px rgba(122, 122, 138, 0.25);
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.filter-chip {
+    background: transparent;
+    border: 1px solid #3A3A4A;
+    color: #9a9aac;
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-chip:hover {
+    border-color: #7A7A8A;
+    color: #e0e0e0;
+}
+
+.filter-chip.active {
+    background: #e0e0f0;
+    color: #0A0A0F;
+    border-color: #e0e0f0;
+}
+
+.graph-stats {
+    font-size: 0.62rem;
+    color: #7A7A8A;
+    letter-spacing: 0.02em;
+    border-top: 1px solid #2A2A35;
+    padding-top: 6px;
+}
+
+/* Responsive del panel */
+@media (max-width: 992px) {
+    .graph-controls {
+        width: 200px;
+        padding: 8px 10px;
+        top: 82px;
+        left: 12px;
     }
-    .node-tooltip.visible {
-        pointer-events: none; /* evitamos que interfiera con clics */
+}
+
+@media (max-width: 600px) {
+    .graph-controls {
+        top: 72px;
+        left: 10px;
+        width: 170px;
+        padding: 7px 8px;
+        gap: 6px;
+    }
+    .graph-controls .search-box input {
+        font-size: 0.66rem;
+        padding: 5px 8px;
+    }
+    .filter-chip {
+        font-size: 0.55rem;
+        padding: 2px 6px;
+    }
+    .graph-stats {
+        font-size: 0.56rem;
     }
 }

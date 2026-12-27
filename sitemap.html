@@ -43,6 +43,12 @@
     <link rel="icon" type="image/jpeg" href="./assets/img/icons/01-mi-yo-creado-por-paint.jpg" />
     <link rel="apple-touch-icon" href="./assets/img/icons/01-mi-yo-creado-por-paint.jpg">
 
+    <!-- ====== PRECONNECT / DNS-PREFETCH ====== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://d3js.org">
+
     <!-- ====== HOJAS DE ESTILO Y FUENTES ====== -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -68,16 +74,16 @@
 <body>
 
     <!-- ==================== FONDO DE PARTÍCULAS ==================== -->
-    <div id="particles-js"></div>
+    <div id="particles-js" aria-hidden="true"></div>
 
     <!-- ==================== NAVBAR ==================== -->
-    <nav class="navbar navbar-expand-lg navbar-custom">
+    <nav class="navbar navbar-expand-lg navbar-custom" aria-label="Navegación principal">
         <div class="container">
-            <a class="navbar-brand" href="./index.html">
-                <img src="./assets/img/icons/01-mi-yo-creado-por-paint.jpg" alt="Logo Santiago Muñeton" class="navbar-logo" />
+            <a class="navbar-brand" href="./index.html" aria-label="Inicio - Santiago Muñeton">
+                <img src="./assets/img/icons/01-mi-yo-creado-por-paint.jpg" alt="Logo Santiago Muñeton" class="navbar-logo" width="40" height="40" />
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -86,57 +92,104 @@
                         <a class="nav-link" href="./index.html">Inicio</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="https://github.com/santiagoencodigo" target="_blank">GitHub</a>
+                        <a class="nav-link" href="https://github.com/santiagoencodigo" target="_blank" rel="noopener">GitHub</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="https://www.linkedin.com/in/santiago-mu%C3%B1eton-hernandez/" target="_blank">LinkedIn</a>
+                        <a class="nav-link" href="https://www.linkedin.com/in/santiago-mu%C3%B1eton-hernandez/" target="_blank" rel="noopener">LinkedIn</a>
                     </li>
-                    <!-- <li class="nav-item">
-                        <a class="nav-link" href="./assets/pdf/cv-santiago-muñeton.pdf" target="_blank">CV</a>
-                    </li> -->
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- ==================== CONTENEDOR DEL GRAFO ==================== -->
-    <div id="graph-container">
-        <div class="node-tooltip" id="tooltip"></div>
-    </div>
+    <!-- ==================== PANEL DE BÚSQUEDA Y FILTROS ==================== -->
+    <aside class="graph-controls" aria-label="Búsqueda y filtros del grafo">
+        <div class="search-box">
+            <input
+                type="search"
+                id="graphSearch"
+                placeholder="Buscar proyecto o keyword…"
+                aria-label="Buscar proyecto o keyword"
+                autocomplete="off"
+                spellcheck="false"
+            />
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filtrar por tipo de nodo">
+            <button type="button" class="filter-chip active" data-filter="all">Todos</button>
+            <button type="button" class="filter-chip" data-filter="proyecto">Proyectos</button>
+            <button type="button" class="filter-chip" data-filter="doc">Docs</button>
+            <button type="button" class="filter-chip" data-filter="nota">Notas</button>
+        </div>
+        <div class="graph-stats" id="graphStats" aria-live="polite">Cargando grafo…</div>
+    </aside>
 
-    <!-- ==================== BOTÓN CENTRAR (destacado) ==================== -->
-    <div class="btn-center-container">
-        <button class="btn-center" id="resetViewBtn">⟲ Centrar vista</button>
-    </div>
+    <!-- ==================== CONTENEDOR PRINCIPAL DEL GRAFO ==================== -->
+    <main class="graph-main" role="application" aria-label="Red interactiva de conocimiento">
+        <div id="graph-container">
+            <div class="node-tooltip" id="tooltip" role="tooltip"></div>
+        </div>
 
-    <!-- ==================== INSTRUCCIONES DE INTERACCIÓN ==================== -->
-    <div class="interaction-tips">
+        <!-- Botón Centrar -->
+        <div class="btn-center-container">
+            <button type="button" class="btn-center" id="resetViewBtn" aria-label="Centrar y ajustar vista del grafo">
+                ⟲ Centrar vista
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== INSTRUCCIONES Y LEYENDA ==================== -->
+    <aside class="interaction-tips" aria-label="Instrucciones de interacción y leyenda">
         <strong>Interacción</strong>
-        <span>🖱 Hover → info</span>
-        <span>🔗 Clic → abrir proyecto</span>
+        <span>🖱 Hover → foco y detalles</span>
+        <span>🔗 Clic → abrir proyecto/doc</span>
         <span>✋ Arrastrar nodos</span>
-        <span>🔍 Zoom con rueda</span>
+        <span>🔍 Rueda / botones zoom</span>
         <span>⏺ Botón <span class="key">Centrar</span></span>
-    </div>
+
+        <div class="graph-legend" aria-label="Leyenda de colores">
+            <div class="legend-item">
+                <span class="legend-dot proyecto" aria-hidden="true"></span>
+                Proyecto
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot doc" aria-hidden="true"></span>
+                Documentación
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot nota" aria-hidden="true"></span>
+                Nota
+            </div>
+        </div>
+    </aside>
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="footer-custom">
         <div class="container">
-            &copy; 2026 <a href="https://github.com/santiagoencodigo" target="_blank">santiagoencodigo</a> · Todos los derechos reservados.
+            &copy; 2026 <a href="https://github.com/santiagoencodigo" target="_blank" rel="noopener">santiagoencodigo</a> · Todos los derechos reservados.
         </div>
     </footer>
 
+    <!-- ==================== NOSCRIPT ==================== -->
+    <noscript>
+        <div style="position:fixed;inset:0;background:#0A0A0F;color:#ddd;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:9999;font-family:Inter,system-ui,sans-serif;">
+            Esta red de conocimiento requiere JavaScript habilitado para renderizar el grafo interactivo.
+        </div>
+    </noscript>
+
     <!-- ==================== SCRIPTS ==================== -->
     <!-- 1. D3.js (librería principal del grafo) -->
-    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js" defer></script>
 
     <!-- 2. Particles.js (fondo animado) -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
 
     <!-- 3. Bootstrap (colapso del navbar) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
 
-    <!-- 4. Lógica principal (main.js) -->
-    <script src="./assets/js/main.js"></script>
+    <!-- 4. Datos unificados de proyectos (debe ir antes de main.js) -->
+    <script src="./projects/03-google-clone/components/data.js" defer></script>
+
+    <!-- 5. Lógica principal -->
+    <script src="./assets/js/main.js" defer></script>
 </body>
 </html>
