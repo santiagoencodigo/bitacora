@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Galería - Bitácora Santiago</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="./main.css">
@@ -13,59 +16,156 @@
     <!-- ====== FAVICON Y APPLE TOUCH ====== -->
     <link rel="icon" type="image/jpeg" href="../../../assets/img/icons/01-mi-yo-creado-por-paint.jpg" />
     <link rel="apple-touch-icon" href="../../../assets/img/icons/01-mi-yo-creado-por-paint.jpg">
-    
+
     <style>
         /* Feed Masonry Estilo Pinterest */
         .masonry-grid {
-            column-count: 2; column-gap: 12px; padding: 20px 0;
-            max-width: 1400px; margin: 0 auto;
+            column-count: 2;
+            column-gap: 12px;
+            padding: 20px 0;
+            max-width: 1400px;
+            margin: 0 auto;
         }
-        @media (min-width: 576px) { .masonry-grid { column-count: 3; column-gap: 15px; } }
-        @media (min-width: 992px) { .masonry-grid { column-count: 4; column-gap: 20px; } }
-        @media (min-width: 1400px) { .masonry-grid { column-count: 5; column-gap: 20px; } }
+
+        @media (min-width: 576px) {
+            .masonry-grid {
+                column-count: 3;
+                column-gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .masonry-grid {
+                column-count: 4;
+                column-gap: 20px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .masonry-grid {
+                column-count: 5;
+                column-gap: 20px;
+            }
+        }
 
         .masonry-item {
-            break-inside: avoid; margin-bottom: 12px; position: relative;
-            border-radius: 15px; overflow: hidden; display: block;
-            background-color: var(--hover-bg); box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            animation: fadeInScale 0.5s ease forwards; opacity: 0; transform: scale(0.95);
+            break-inside: avoid;
+            margin-bottom: 12px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            display: block;
+            background-color: var(--hover-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            animation: fadeInScale 0.5s ease forwards;
+            opacity: 0;
+            transform: scale(0.95);
             border: 1px solid var(--border-color);
         }
-        @media (min-width: 992px) { .masonry-item { margin-bottom: 20px; } }
-        @keyframes fadeInScale { to { opacity: 1; transform: scale(1); } }
 
-        .masonry-item img { width: 100%; display: block; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
-        .ratio-tall img { aspect-ratio: 3/4; }
-        .ratio-wide img { aspect-ratio: 16/9; }
-        .ratio-square img { aspect-ratio: 1/1; }
-        .masonry-item:hover img { transform: scale(1.08); }
+        @media (min-width: 992px) {
+            .masonry-item {
+                margin-bottom: 20px;
+            }
+        }
+
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .masonry-item img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .ratio-tall img {
+            aspect-ratio: 3/4;
+        }
+
+        .ratio-wide img {
+            aspect-ratio: 16/9;
+        }
+
+        .ratio-square img {
+            aspect-ratio: 1/1;
+        }
+
+        .masonry-item:hover img {
+            transform: scale(1.08);
+        }
 
         .masonry-info {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            padding: 25px 15px 15px 15px; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
-            color: #ffffff; opacity: 0; transition: opacity 0.3s ease;
-            font-family: 'Playfair Display', serif; pointer-events: none;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 25px 15px 15px 15px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+            color: #ffffff;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            pointer-events: none;
         }
-        .masonry-item:hover .masonry-info { opacity: 1; }
-        .masonry-title { margin: 0; font-weight: 700; font-size: 16px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); line-height: 1.2; }
-        .masonry-category { font-size: 11px; opacity: 0.9; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; display: block; margin-top: 4px; }
+
+        .masonry-item:hover .masonry-info {
+            opacity: 1;
+        }
+
+        .masonry-title {
+            margin: 0;
+            font-weight: 700;
+            font-size: 16px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+            line-height: 1.2;
+        }
+
+        .masonry-category {
+            font-size: 11px;
+            opacity: 0.9;
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-top: 4px;
+        }
     </style>
 </head>
+
 <body>
     <div id="particles-js"></div>
 
     <nav class="py-3" style="z-index: 10; position: relative;">
         <div class="container d-flex flex-wrap align-items-center justify-content-between">
             <div>
-                <a href="../index.html" style="color: var(--text-main); text-decoration: none; margin-right: 20px; font-weight: 600;"><i class="bi bi-arrow-left"></i> Volver</a>
-                <a href="https://santiagoencodigo.github.io/bitacora/" style="color: var(--text-main); text-decoration: none; font-weight: 600;"><i class="bi bi-journal-bookmark"></i> Bitácora</a>
+                <a href="../index.html"
+                    style="color: var(--text-main); text-decoration: none; margin-right: 20px; font-weight: 600;"><i
+                        class="bi bi-arrow-left"></i> Volver</a>
+                <a href="https://santiagoencodigo.github.io/bitacora/"
+                    style="color: var(--text-main); text-decoration: none; font-weight: 600;"><i
+                        class="bi bi-journal-bookmark"></i> Bitácora</a>
             </div>
-            <div class="d-flex align-items-center">
-                <i class="bi bi-sun-fill me-2 theme-icon"></i>
-                <div class="form-check form-switch mb-0 me-3">
-                    <input class="form-check-input" type="checkbox" id="themeSwitch" style="cursor: pointer;">
-                </div>
-                <i class="bi bi-moon-fill theme-icon"></i>
+            <div class="d-flex align-items-center me-3">
+                <label class="sw sw-track-icons">
+                    <input type="checkbox" class="sw-input" id="themeSwitch" role="switch" aria-label="Cambiar tema">
+                    <span class="sw-track">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"
+                                stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                        <span class="sw-knob"></span>
+                    </span>
+                </label>
             </div>
         </div>
     </nav>
@@ -74,17 +174,21 @@
         <div class="search-header-wrapper">
             <div class="search-header-top">
                 <a href="../index.html">
-                    <img id="theme-doodle" src="https://www.google.com/logos/doodles/2026/the-art-of-hip-hop-beat-making-6753651837111032.2-2xa.gif" alt="Logo" style="height: 60px; width: auto;">
+                    <img id="theme-doodle"
+                        src="https://www.google.com/logos/doodles/2026/the-art-of-hip-hop-beat-making-6753651837111032.2-2xa.gif"
+                        alt="Logo" style="height: 60px; width: auto;">
                 </a>
                 <form action="./imagenes.html" method="GET" class="flex-grow-1 position-relative main-input">
                     <div class="main-input-container animated-border">
                         <i class="bi bi-search text-muted ms-3 me-2 fs-5"></i>
-                        <input type="text" name="q" id="search-query-display" value="" autocomplete="off" placeholder="Buscar imágenes...">
-                        <button type="submit" class="btn btn-link p-0 me-3" style="color: var(--text-main);"><i class="bi bi-arrow-right-circle-fill fs-4"></i></button>
+                        <input type="text" name="q" id="search-query-display" value="" autocomplete="off"
+                            placeholder="Buscar imágenes...">
+                        <button type="submit" class="btn btn-link p-0 me-3" style="color: var(--text-main);"><i
+                                class="bi bi-arrow-right-circle-fill fs-4"></i></button>
                     </div>
                 </form>
             </div>
-            
+
             <div class="search-tabs">
                 <a href="./results.html?q=" id="link-todos"><i class="bi bi-list-ul"></i> Todos</a>
                 <a href="./imagenes.html?q=" id="link-imagenes" class="active"><i class="bi bi-images"></i> Imágenes</a>
@@ -99,15 +203,15 @@
     <div class="container-fluid px-4">
         <div class="masonry-grid" id="images-container"></div>
         <div id="suggestions-container" style="display: none; max-width: 900px; margin: 0 auto;"></div>
-        
+
         <!-- NUEVO: Contenedor para la paginación -->
         <nav id="pagination-container" class="d-flex justify-content-center mt-4 mb-5 px-3"></nav>
     </div>
 
-    
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.9.1/tsparticles.bundle.min.js"></script>
-    <script src="./data.js"></script>    
+    <script src="./data.js"></script>
 
     <script>
         // --- TEMA Y PARTÍCULAS ---
@@ -143,10 +247,10 @@
         const htmlElement = document.documentElement;
         if (localStorage.getItem('theme') === 'dark') {
             htmlElement.setAttribute('data-bs-theme', 'dark');
-            if(themeSwitch) themeSwitch.checked = true;
+            if (themeSwitch) themeSwitch.checked = true;
         }
         if (themeSwitch) {
-            themeSwitch.addEventListener('change', function() {
+            themeSwitch.addEventListener('change', function () {
                 if (this.checked) {
                     htmlElement.setAttribute('data-bs-theme', 'dark');
                     localStorage.setItem('theme', 'dark');
@@ -161,7 +265,7 @@
 
         // --- LÓGICA DE BÚSQUEDA Y PAGINACIÓN ---
         const normalize = (text) => text ? text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() : "";
-        
+
         // 1. Búsqueda sin límite para luego paginar
         function buscarProyectos(queryText, limite = 1000) {
             if (!queryText || queryText.trim() === "") return baseDatosProyectos;
@@ -185,19 +289,19 @@
                 });
                 return { proyecto, puntaje };
             })
-            .filter(item => item.puntaje > 0)
-            .sort((a, b) => b.puntaje - a.puntaje)
-            .map(item => item.proyecto)
-            .slice(0, limite);
+                .filter(item => item.puntaje > 0)
+                .sort((a, b) => b.puntaje - a.puntaje)
+                .map(item => item.proyecto)
+                .slice(0, limite);
         }
 
         // 2. Variables y estado
         const urlParams = new URLSearchParams(window.location.search);
         const rawQuery = urlParams.get('q') || '';
         let currentPage = parseInt(urlParams.get('page')) || 1;
-        
+
         const ITEMS_PER_PAGE = 20; // Límite de 20 imágenes
-        
+
         const searchInputDisplay = document.getElementById('search-query-display');
         const imagesContainer = document.getElementById('images-container');
         const suggestionsContainer = document.getElementById('suggestions-container');
@@ -223,10 +327,10 @@
 
         // 4. Renderizar Resultados
         if (totalResults > 0) {
-            resultsCount.innerHTML = rawQuery 
-                ? `Mostrando imágenes ${startIndex + 1}-${Math.min(endIndex, totalResults)} de ${totalResults} para "<strong>${rawQuery}</strong>"` 
+            resultsCount.innerHTML = rawQuery
+                ? `Mostrando imágenes ${startIndex + 1}-${Math.min(endIndex, totalResults)} de ${totalResults} para "<strong>${rawQuery}</strong>"`
                 : `Mostrando imágenes ${startIndex + 1}-${Math.min(endIndex, totalResults)} de ${totalResults}`;
-            
+
             const ratios = ['ratio-tall', 'ratio-wide', 'ratio-square', 'ratio-tall', 'ratio-square'];
 
             resultadosPaginados.forEach((res, index) => {
@@ -236,8 +340,8 @@
                 const randomRatio = ratios[Math.floor(Math.random() * ratios.length)];
                 a.className = `masonry-item ${randomRatio}`;
                 // Retraso de animación basado en el índice de la página actual (0 a 19)
-                a.style.animationDelay = `${(index % 10) * 0.05}s`; 
-                
+                a.style.animationDelay = `${(index % 10) * 0.05}s`;
+
                 a.innerHTML = `
                     <img src="${res.image}" alt="${res.title}" loading="lazy">
                     <div class="masonry-info">
@@ -251,7 +355,7 @@
             // 5. Renderizar Paginación
             if (totalPages > 1) {
                 let paginationHTML = '<ul class="pagination flex-wrap justify-content-center">';
-                
+
                 const prevDisabled = currentPage === 1 ? 'disabled' : '';
                 paginationHTML += `<li class="page-item ${prevDisabled}"><a class="page-link" href="?q=${encodeURIComponent(rawQuery)}&page=${currentPage - 1}">Anterior</a></li>`;
 
@@ -324,7 +428,7 @@
             if (!doodleImg) return; // Si la imagen no existe en esta página, no hace nada
 
             const currentTheme = document.documentElement.getAttribute('data-bs-theme');
-            
+
             // Se asigna la URL correspondiente según el tema actual
             if (currentTheme === 'dark') {
                 doodleImg.src = DOODLE_DARK;
@@ -341,6 +445,7 @@
             updateDoodleImage();
             initParticles(); // Re-inicializa las partículas del fondo con los nuevos colores
         }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
-    </script>    
+    </script>
 </body>
+
 </html>

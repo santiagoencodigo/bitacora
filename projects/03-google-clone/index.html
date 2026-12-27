@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Santiago Muñeton · Google Clone - Bitácora</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <!-- Ruta actualizada al CSS -->
@@ -18,6 +21,7 @@
     <link rel="icon" type="image/jpeg" href="../../assets/img/icons/01-mi-yo-creado-por-paint.jpg" />
     <link rel="apple-touch-icon" href="../../assets/img/icons/01-mi-yo-creado-por-paint.jpg">
 </head>
+
 <body>
     <div id="particles-js"></div>
 
@@ -25,11 +29,22 @@
         <nav>
             <ul class="nav-right-section">
                 <li class="d-flex align-items-center me-3">
-                    <i class="bi bi-sun-fill me-2 theme-icon"></i>
-                    <div class="form-check form-switch mb-0">
-                        <input class="form-check-input" type="checkbox" id="themeSwitch" style="cursor: pointer;">
-                    </div>
-                    <i class="bi bi-moon-fill ms-2 theme-icon"></i>
+                    <label class="sw sw-track-icons">
+                        <input type="checkbox" class="sw-input" id="themeSwitch" role="switch"
+                            aria-label="Cambiar tema">
+                        <span class="sw-track">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="5" />
+                                <path
+                                    d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"
+                                    stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                            <span class="sw-knob"></span>
+                        </span>
+                    </label>
                 </li>
                 <li><a href="./components/imagenes.html">Imágenes</a></li>
                 <li class="menu-icon"><a href="https://github.com/santiagoencodigo" target="_blank"></a></li>
@@ -44,35 +59,39 @@
 
     <main>
         <section class="main-logo">
-            <img id="theme-doodle" src="https://www.google.com/logos/doodles/2026/the-art-of-hip-hop-beat-making-6753651837111032.2-2xa.gif" alt="Doodle">
+            <img id="theme-doodle"
+                src="https://www.google.com/logos/doodles/2026/the-art-of-hip-hop-beat-making-6753651837111032.2-2xa.gif"
+                alt="Doodle">
         </section>
-        
+
         <div class="main-input">
             <!-- Ruta actualizada a results.html -->
             <form id="search-form" action="./components/results.html" method="GET">
                 <div class="main-input-container animated-border">
                     <i class="bi bi-search text-muted ms-3 me-2 fs-5"></i>
-                    <input type="text" id="search-input" name="q" placeholder="Buscar proyectos, tecnologías..." autocomplete="off" required>
+                    <input type="text" id="search-input" name="q" placeholder="Buscar proyectos, tecnologías..."
+                        autocomplete="off" required>
                     <i class="bi bi-mic-fill text-muted me-3 fs-5" style="cursor:pointer;"></i>
                 </div>
                 <ul id="autocomplete-list" class="autocomplete-items"></ul>
             </form>
         </div>
-        
+
         <section class="main-buttons">
             <div><button type="submit" form="search-form">Buscar en Bitácora</button></div>
             <div><button id="lucky-btn" type="button">Me siento con Suerte</button></div>
         </section>
     </main>
 
-    <footer>    
+    <footer>
         <ul class="footer-left">
             <li><a href="https://github.com/santiagoencodigo" target="_blank">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/santiago-mu%C3%B1eton-hernandez" target="_blank">LinkedIn</a></li>
         </ul>
         <ul class="footer-center">
             <li><a target="_blank" href="https://santiagoencodigo.github.io/bitacora/index.html">Bitácora</a></li>
-            <li><a target="_blank" href="https://santiagoencodigo.github.io/analisis-y-desarrollo-de-software/">ADSO</a></li>
+            <li><a target="_blank" href="https://santiagoencodigo.github.io/analisis-y-desarrollo-de-software/">ADSO</a>
+            </li>
         </ul>
         <ul class="footer-right">
             <li><a href="../../index.html">Home Principal</a></li>
@@ -80,7 +99,8 @@
     </footer>
 
     <!-- Modal -->
-    <div class="modal fade" id="welcomeModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal fade" id="welcomeModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+        data-bs-keyboard="false">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header border-0">
@@ -88,8 +108,10 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    Este proyecto es un buscador personalizado de mi bitácora. Aquí encontrarás todos mis proyectos, prácticas y documentación. <br><br>
-                    <strong>Escribe una palabra clave</strong> (ej. "trimestre", "javascript", "anime", "html", "css") y presiona Enter. ¡Prueba el botón "Me siento con suerte"!
+                    Este proyecto es un buscador personalizado de mi bitácora. Aquí encontrarás todos mis proyectos,
+                    prácticas y documentación. <br><br>
+                    <strong>Escribe una palabra clave</strong> (ej. "trimestre", "javascript", "anime", "html", "css") y
+                    presiona Enter. ¡Prueba el botón "Me siento con suerte"!
                 </div>
                 <div class="modal-timer-bar"></div>
             </div>
@@ -102,4 +124,5 @@
     <script src="./components/data.js"></script>
     <script src="./components/main.js"></script>
 </body>
+
 </html>

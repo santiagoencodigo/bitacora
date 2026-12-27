@@ -79,3 +79,14 @@ Se actualizó `data.js`, la base de datos del buscador del proyecto **Google Clo
 **Commit:** `3.1.3-9 - docs: ./projects/03-google-clone/components/ add switches.html & 02-changelog.md (theme switch lab)`
 
 Se creó `switches.html`, en /docs un laboratorio autónomo con 9 variantes de interruptor para el cambio de tema del proyecto **Google Clone**, todas sincronizadas entre sí y con soporte de accesibilidad (`role="switch"`, `aria-label`). Se documentó en `02-changelog.md` el análisis de la implementación actual (`.form-check.form-switch` de Bootstrap) y las oportunidades de mejora, además de la guía para integrar la variante elegida en `index.html`, `imagenes.html` y `results.html` sin romper la lógica existente de `data-bs-theme` y `localStorage`.
+
+
+
+---
+
+
+**Fecha:** 26 de diciembre de 2026
+
+**Commit:** `3.1.3-10 - feat: ./projects/03-google-clone/components/ integrate switch option 3 (track icons) in main.css, index.html, imagenes.html & results.html`
+
+Se integró la variante 3 del laboratorio `switches.html` (iconos de sol y luna dentro de la pista con perilla deslizante) en el proyecto **Google Clone**. Se añadió el bloque CSS correspondiente en `main.css` y se reemplazó el `.form-check.form-switch` de Bootstrap en `index.html`, `imagenes.html` y `results.html` por la estructura `<label class="sw sw-track-icons">`, conservando `id="themeSwitch"` y sumando atributos de accesibilidad (`role="switch"`, `aria-label="Cambiar tema"`). La lógica de JavaScript (`data-bs-theme`, evento `change`, `localStorage` y `MutationObserver`) quedó intacta y funcional en los tres archivos.
