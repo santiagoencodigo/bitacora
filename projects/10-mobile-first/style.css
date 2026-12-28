@@ -1,0 +1,1218 @@
+/* ==========================================================================
+   BATATABIT - HOJA DE ESTILOS UNIFICADA
+   Orden: tokens, reset, base, navbar, theme toggle, menú móvil, hero,
+   tasas, beneficios, banner, planes, footer, atribución, accesibilidad.
+   Mobile-first. Breakpoints: 480, 768, 1024, 1280.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TOKENS DE DISEÑO
+   ========================================================================== */
+:root {
+  /* --- Colores de marca (no cambian con el tema) --- */
+  --bitcoin-orange: #f7931a;
+  --soft-orange: #ffe9d5;
+  --secondary-blue: #1a9af7;
+  --soft-blue: #e7f5ff;
+  --warm-black: #282623;
+  --black: #201e1c;
+  --off-white: #faf8f7;
+  --just-white: #fff;
+  --grey: #bababa;
+
+  /* --- Secciones oscuras fijas (beneficios) --- */
+  --section-dark: #201e1c;
+  --section-dark-card: #282623;
+  --section-dark-text: #ffffff;
+  --section-dark-muted: #808080;
+
+  /* --- Colores semánticos: tema claro (por defecto) --- */
+  --bg-primary: #faf8f7;
+  --bg-secondary: #ffffff;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+
+  --text-primary: #201e1c;
+  --text-secondary: #757575;
+  --text-muted: #808080;
+
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-medium: rgba(0, 0, 0, 0.1);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(89, 73, 30, 0.12);
+  --shadow-lg: 0 8px 24px rgba(89, 73, 30, 0.16);
+
+  /* --- Navbar --- */
+  --navbar-bg: rgba(250, 248, 247, 0.92);
+  --navbar-border: rgba(0, 0, 0, 0.06);
+  --navbar-text: #201e1c;
+  --navbar-hover-bg: rgba(0, 0, 0, 0.05);
+
+  /* --- Theme toggle --- */
+  --toggle-bg: #e8e5e1;
+  --toggle-border: rgba(0, 0, 0, 0.08);
+  --toggle-thumb: #ffffff;
+  --toggle-icon-inactive: #8a8783;
+
+  /* --- Dimensiones --- */
+  --navbar-height: 64px;
+  --container-max: 1200px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 15px;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #121110;
+  --bg-secondary: #1a1816;
+  --surface: #242220;
+  --surface-elevated: #2a2825;
+
+  --text-primary: #f5f3f0;
+  --text-secondary: #a8a5a0;
+  --text-muted: #8a8783;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.1);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.55);
+
+  --navbar-bg: rgba(18, 17, 16, 0.92);
+  --navbar-border: rgba(255, 255, 255, 0.08);
+  --navbar-text: #f5f3f0;
+  --navbar-hover-bg: rgba(255, 255, 255, 0.06);
+
+  --toggle-bg: #2a2825;
+  --toggle-border: rgba(255, 255, 255, 0.08);
+  --toggle-thumb: #f5f3f0;
+  --toggle-icon-inactive: #8a8783;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --navbar-height: 72px;
+  }
+}
+
+/* ==========================================================================
+   2. RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ==========================================================================
+   3. BASE
+   ========================================================================== */
+html {
+  font-size: 62.5%;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  padding-top: var(--navbar-height);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Anclas: deja espacio para el navbar fijo */
+#inicio,
+#tasas,
+#beneficios,
+#plans {
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
+}
+
+/* ==========================================================================
+   4. NAVBAR FIJO
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--navbar-height);
+  background: var(--navbar-bg);
+  border-bottom: 1px solid var(--navbar-border);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.navbar__brand {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.navbar__logo {
+  width: 120px;
+  height: auto;
+}
+
+.navbar__actions {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  color: var(--navbar-text);
+  font-size: 2rem;
+  transition: background-color 0.2s ease;
+}
+
+.navbar__toggle:hover {
+  background: var(--navbar-hover-bg);
+}
+
+.navbar__menu {
+  order: 3;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navbar__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--navbar-text);
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar__links a:hover {
+  background: var(--navbar-hover-bg);
+  color: var(--bitcoin-orange);
+}
+
+.navbar__links a.is-active {
+  color: var(--bitcoin-orange);
+}
+
+.navbar__links a .bi-box-arrow-up-right {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+/* --- Menú móvil: panel desplegable bajo el navbar --- */
+@media (max-width: 767px) {
+  .navbar__menu {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--navbar-height));
+    overflow-y: auto;
+    padding: 12px 20px 24px;
+    background: var(--navbar-bg);
+    border-bottom: 1px solid var(--navbar-border);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.25s ease, opacity 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .navbar__menu.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navbar__links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .navbar__links a {
+    padding: 12px 12px;
+    font-size: 1.5rem;
+    justify-content: space-between;
+  }
+}
+
+/* --- Desktop: enlaces visibles, hamburguesa oculta --- */
+@media (min-width: 768px) {
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__menu {
+    position: static;
+    order: 2;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    border: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    overflow: visible;
+  }
+
+  .navbar__actions {
+    order: 3;
+  }
+}
+
+/* ==========================================================================
+   5. THEME TOGGLE (switch sol / luna)
+   ========================================================================== */
+.theme-toggle {
+  position: relative;
+  width: 56px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--toggle-bg);
+  border: 1px solid var(--toggle-border);
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-toggle__icon {
+  position: relative;
+  z-index: 2;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--toggle-icon-inactive);
+  transition: color 0.3s ease;
+}
+
+[data-theme="light"] .theme-toggle__icon--sun,
+[data-theme="dark"] .theme-toggle__icon--moon {
+  color: var(--bitcoin-orange);
+}
+
+.theme-toggle__thumb {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--toggle-thumb);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s ease;
+}
+
+[data-theme="dark"] .theme-toggle__thumb {
+  transform: translateX(28px);
+}
+
+/* ==========================================================================
+   6. HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(
+    208.83deg,
+    var(--black) 16.69%,
+    var(--bitcoin-orange) 100%
+  );
+  color: var(--just-white);
+  overflow: hidden;
+}
+
+.hero__container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 48px 20px 56px;
+}
+
+.hero__content {
+  text-align: center;
+}
+
+.hero__title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--just-white);
+  margin-bottom: 18px;
+}
+
+.hero__subtitle {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--soft-orange);
+  margin-bottom: 28px;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  background: var(--off-white);
+  color: var(--black);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(89, 73, 30, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(89, 73, 30, 0.28);
+}
+
+.hero__cta .bi-arrow-down {
+  font-size: 1.4rem;
+  color: var(--bitcoin-orange);
+}
+
+.hero__media {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.hero__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--soft-orange);
+}
+
+.hero__fallback[hidden] {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .hero__title {
+    font-size: 2.8rem;
+  }
+  .hero__subtitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: clamp(520px, calc(100vh - var(--navbar-height)), 720px);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 64px 32px;
+  }
+
+  .hero__content {
+    flex: 1 1 50%;
+    text-align: left;
+    max-width: 560px;
+  }
+
+  .hero__media {
+    flex: 1 1 50%;
+    max-width: 420px;
+    margin: 0;
+  }
+
+  .hero__title {
+    font-size: 3.2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.6rem;
+    margin-bottom: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__title {
+    font-size: 4rem;
+    line-height: 1.1;
+  }
+
+  .hero__subtitle {
+    font-size: 1.7rem;
+  }
+
+  .hero__media {
+    max-width: 460px;
+  }
+}
+
+/* ==========================================================================
+   7. MAIN
+   ========================================================================== */
+main {
+  width: 100%;
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+/* ==========================================================================
+   8. SECCIÓN: TASAS DE CAMBIO
+   ========================================================================== */
+.main-exchange-container {
+  width: 100%;
+  padding: 64px 0 48px;
+  text-align: center;
+}
+
+.main-exchange-container--title {
+  width: 90%;
+  min-width: 288px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.main-exchange-container .backgroundImg {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 40px;
+  background-image: url("./assets/img/Bitcoin.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.main-exchange-container h2 {
+  margin-bottom: 24px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.main-exchange-container p {
+  margin-bottom: 24px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Contenedor de tablas: apiladas en móvil, lado a lado desde 768 */
+.main-tables-container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.main-currency-table,
+.main-commissions-table {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.currency-table--title,
+.commissions-table--title {
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.currency-table--title {
+  color: var(--bitcoin-orange);
+}
+
+.commissions-table--title {
+  color: var(--secondary-blue);
+}
+
+.currency-table--container,
+.commissions-table--container {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.currency-table--container table,
+.commissions-table--container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.currency-table--container td,
+.commissions-table--container td {
+  width: 50%;
+  padding: 14px 18px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.currency-table--container tr:last-child td,
+.commissions-table--container tr:last-child td {
+  border-bottom: none;
+}
+
+.currency-table--container .table__right,
+.commissions-table--container .table__right {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.currency-table--container .up,
+.currency-table--container .down {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  vertical-align: middle;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.currency-table--container .up {
+  background-image: url("./assets/icons/trending-up.svg");
+}
+
+.currency-table--container .down {
+  background-image: url("./assets/icons/trending-down.svg");
+}
+
+/* Badges de fecha */
+.currency-table--date,
+.commissions-table--date {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  min-width: 190px;
+  margin: 14px auto 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+}
+
+.currency-table--date {
+  background-color: var(--soft-orange);
+}
+
+.commissions-table--date {
+  background-color: var(--soft-blue);
+}
+
+.currency-table--date p,
+.commissions-table--date p {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--black);
+}
+
+@media (min-width: 768px) {
+  .main-exchange-container {
+    padding: 80px 0 64px;
+  }
+
+  .main-tables-container {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .main-currency-table,
+  .main-commissions-table {
+    flex: 1 1 0;
+    margin: 0;
+  }
+
+  .main-exchange-container h2 {
+    font-size: 3.2rem;
+  }
+
+  .main-exchange-container p {
+    font-size: 1.6rem;
+  }
+}
+
+/* ==========================================================================
+   9. SECCIÓN: BENEFICIOS (oscura fija en ambos temas)
+   ========================================================================== */
+.main-product-detail {
+  position: relative;
+  width: 100%;
+  padding: 64px 20px 56px;
+  background-color: var(--section-dark);
+}
+
+.product-detail--batata-logo {
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 24px;
+  background-image: url("./assets/icons/batata.svg");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.product-detail--title {
+  width: 90%;
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.product-detail--title h2 {
+  margin-bottom: 16px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--section-dark-text);
+}
+
+.product-detail--title p {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--section-dark-muted);
+}
+
+.product-cards--container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.product-detail--card {
+  width: 100%;
+  padding: 20px;
+  background-color: var(--section-dark-card);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+}
+
+.product-detail--card .clock,
+.product-detail--card .eye,
+.product-detail--card .dollar,
+.product-detail--card .check {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 12px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.product-detail--card .clock {
+  background-image: url("./assets/icons/clock.svg");
+}
+.product-detail--card .eye {
+  background-image: url("./assets/icons/eye.svg");
+}
+.product-detail--card .dollar {
+  background-image: url("./assets/icons/dollar-sign.svg");
+}
+.product-detail--card .check {
+  background-image: url("./assets/icons/check-circle.svg");
+}
+
+.product--card_title {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--section-dark-text);
+}
+
+.product--card_body {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--section-dark-muted);
+}
+
+@media (min-width: 768px) {
+  .main-product-detail {
+    padding: 80px 32px 72px;
+  }
+
+  .product-cards--container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .product-detail--card {
+    flex: 0 1 calc(50% - 10px);
+    max-width: 460px;
+  }
+
+  .product-detail--title h2 {
+    font-size: 3.2rem;
+  }
+
+  .product-detail--title p {
+    font-size: 1.6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-detail--card {
+    flex: 0 1 calc(25% - 15px);
+    max-width: none;
+  }
+}
+
+/* ==========================================================================
+   10. SECCIÓN: BANNER BITCOIN (oscura fija)
+   ========================================================================== */
+.bitcoin-img-container {
+  width: 100%;
+  min-height: 50vh;
+  background-image: url("./assets/img/bitcoinbaby2x.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.bitcoin-img-container h2 {
+  padding-top: 64px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--just-white);
+}
+
+@media (min-width: 768px) {
+  .bitcoin-img-container h2 {
+    font-size: 3.2rem;
+    padding-top: 88px;
+  }
+}
+
+/* ==========================================================================
+   11. SECCIÓN: PLANES
+   ========================================================================== */
+.main-plans-container {
+  width: 100%;
+  padding: 64px 0 72px;
+  text-align: center;
+}
+
+.main-plans-container h2 {
+  padding: 0 20px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.main-plans-container > p {
+  padding: 16px 20px 0;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Slider con scroll-snap en móvil */
+.plans-container--slider {
+  display: flex;
+  gap: 0;
+  margin-top: 24px;
+  padding: 0 20px 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  height: auto;
+}
+
+.plans-container--card {
+  position: relative;
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  width: 70%;
+  min-width: 240px;
+  max-width: 300px;
+  margin: 50px 15px 0;
+  padding: 24px 20px 28px;
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plans-container--card .recommended {
+  position: absolute;
+  top: -15px;
+  left: calc(50% - 60px);
+  width: 120px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background-color: var(--bitcoin-orange);
+  border-radius: var(--radius-md);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--just-white);
+}
+
+.plan-card--title {
+  margin-bottom: 8px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.plans-container--card .plan-card--price {
+  margin: 8px 0;
+  font-size: 5.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.plan-card--price span {
+  font-size: 2.4rem;
+  vertical-align: top;
+  margin-right: 4px;
+}
+
+.plans-container--card .plan-card--saving {
+  margin: 12px 0 20px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.plan-card--ca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 180px;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--bg-primary);
+  border: 2px solid var(--bitcoin-orange);
+  border-radius: var(--radius-sm);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.plan-card--ca:hover {
+  background: var(--bitcoin-orange);
+  color: var(--just-white);
+  transform: translateY(-2px);
+}
+
+.plan-card--ca span {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-image: url("./assets/icons/orange-right-arrow.svg");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.plan-card--ca:hover span {
+  filter: brightness(0) invert(1);
+}
+
+@media (min-width: 768px) {
+  .main-plans-container {
+    padding: 80px 0 96px;
+  }
+
+  .main-plans-container h2 {
+    font-size: 3.2rem;
+  }
+
+  .main-plans-container > p {
+    font-size: 1.6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .plans-container--slider {
+    justify-content: center;
+    gap: 24px;
+    overflow-x: visible;
+    padding: 0 32px;
+  }
+
+  .plans-container--card {
+    flex: 0 0 280px;
+    margin: 50px 0 0;
+    width: 280px;
+    min-width: 0;
+  }
+}
+
+/* ==========================================================================
+   12. FOOTER
+   ========================================================================== */
+.footer {
+  width: 100%;
+  background-color: var(--bitcoin-orange);
+  color: var(--just-white);
+}
+
+.footer__main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 40px 24px 32px;
+}
+
+.footer__left,
+.footer__right {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.footer__links a {
+  color: var(--just-white);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footer__links a:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .footer__main {
+    padding: 56px 32px 40px;
+  }
+
+  .footer__left,
+  .footer__right {
+    flex: 0 1 50%;
+  }
+
+  .footer__left {
+    justify-content: flex-start;
+  }
+
+  .footer__right {
+    justify-content: flex-end;
+  }
+
+  .footer__links {
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   13. ATRIBUCIÓN DEL MODELO 3D
+   ========================================================================== */
+.footer__attribution {
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer__attribution p {
+  margin: 0;
+}
+
+.footer__attribution a {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.footer__attribution a:hover {
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   14. ACCESIBILIDAD
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--bitcoin-orange);
+  outline-offset: 2px;
+}
+
+.navbar__links a:focus-visible,
+.theme-toggle:focus-visible,
+.navbar__toggle:focus-visible {
+  outline: 2px solid var(--bitcoin-orange);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   15. AJUSTES FINOS PARA PANTALLAS GRANDES
+   ========================================================================== */
+@media (min-width: 1280px) {
+  .hero__container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .hero__media {
+    max-width: 500px;
+  }
+
+  .product-cards--container {
+    gap: 24px;
+  }
+}

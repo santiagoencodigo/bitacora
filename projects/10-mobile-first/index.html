@@ -1,8 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Batatabit: la próxima revolución en el intercambio de criptomonedas. Navega entre los diferentes precios y tendencias."
+    />
     <title>Batatabit</title>
 
     <!-- Tipografías: DM Sans (principal) e Inter (tablas) -->
@@ -11,37 +15,155 @@
       rel="stylesheet"
     />
 
-    <!-- Estilos base (mobile-first) -->
-    <link rel="stylesheet" href="./css/style.css" />
-
-    <!-- Estilos para desktop: se carga solo si la pantalla mide 1024px o más -->
+    <!-- Bootstrap Icons (solo iconos, no el CSS completo de Bootstrap) -->
     <link
       rel="stylesheet"
-      href="./css/tablet.css"
-      media="(min-width: 1024px)"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
+
+    <!--
+      Script mínimo de tema: se ejecuta antes del primer pintado para evitar
+      el flash de tema claro cuando el usuario guardó el modo oscuro.
+      La lógica completa vive en ./main.js
+    -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("batatabit-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved || (prefersDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          /* si algo falla, se queda el data-theme="light" del HTML */
+        }
+      })();
+    </script>
+
+    <!-- Estilos unificados (móvil, tablet y desktop en un solo archivo) -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Importmap de Three.js para poder usar `import ... from "three"` -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
   <body>
-    <!-- HEADER: portada con logo, título, subtítulo y botón CTA -->
-    <header>
-      <img src="./assets/img/logo.svg" alt="Logo de Batatabit" />
-      <div class="header--title-container">
-        <h1>La próxima revolución en el intercambio de criptomodenas.</h1>
-        <p>
-          Batatabit te ayuda a navegar entre los diferentes precios y
-          tendencias.
-        </p>
-        <!-- Botón ancla que baja a la sección de planes (#plans) -->
-        <a href="#plans" class="header--button"
-          >Conoce Nuestros Planes <span></span
-        ></a>
+    <!-- ===================== NAVBAR FIJO ===================== -->
+    <nav class="navbar" aria-label="Navegación principal">
+      <div class="navbar__container">
+        <a href="#inicio" class="navbar__brand" aria-label="Batatabit, ir al inicio">
+          <img
+            src="./assets/img/logo.svg"
+            alt="Logo de Batatabit"
+            class="navbar__logo"
+          />
+        </a>
+
+        <div class="navbar__actions">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Activar modo oscuro"
+          >
+            <i
+              class="bi bi-sun-fill theme-toggle__icon theme-toggle__icon--sun"
+              aria-hidden="true"
+            ></i>
+            <i
+              class="bi bi-moon-stars-fill theme-toggle__icon theme-toggle__icon--moon"
+              aria-hidden="true"
+            ></i>
+            <span class="theme-toggle__thumb" aria-hidden="true"></span>
+          </button>
+
+          <button
+            class="navbar__toggle"
+            id="navbar-toggle"
+            type="button"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="navbar-menu"
+          >
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="navbar__menu" id="navbar-menu">
+          <ul class="navbar__links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#tasas">Tasas</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#plans">Planes</a></li>
+            <li>
+              <a
+                href="https://santiagoencodigo.github.io/bitacora/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Bitácora
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://santiagoencodigo.github.io/bitacora/sitemap.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Sitemap
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== HERO (2 columnas) ===================== -->
+    <header class="hero" id="inicio">
+      <div class="hero__container">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            La próxima revolución en el intercambio de criptomonedas.
+          </h1>
+          <p class="hero__subtitle">
+            Batatabit te ayuda a navegar entre los diferentes precios y
+            tendencias.
+          </p>
+          <a href="#plans" class="hero__cta">
+            Conoce Nuestros Planes
+            <i class="bi bi-arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="hero__media">
+          <canvas
+            id="coin-canvas"
+            class="hero__canvas"
+            role="img"
+            aria-label="Moneda de dólar girando en tres dimensiones"
+          ></canvas>
+          <div class="hero__fallback" id="coin-fallback" hidden>
+            <p>El modelo 3D no está disponible en este navegador.</p>
+          </div>
+        </div>
       </div>
     </header>
 
     <main>
-      <!-- SECCIÓN 1: tabla de tasas de cambio (monedas y comisiones) -->
-      <section class="main-exchange-container">
-        <div class="backgroundImg"></div>
+      <!-- ===================== TASAS DE CAMBIO ===================== -->
+      <section class="main-exchange-container" id="tasas">
+        <div class="backgroundImg" aria-hidden="true"></div>
         <div class="main-exchange-container--title">
           <h2>Visibilizamos todas las tasas de cambio.</h2>
           <p>
@@ -50,126 +172,134 @@
           </p>
         </div>
 
-        <!-- Contenedor con las dos tablas: en móvil se apilan, en desktop van lado a lado -->
         <div class="main-tables-container">
-          <!-- Tabla de monedas (color naranja) -->
+          <!-- Tabla de monedas -->
           <div class="main-currency-table">
             <p class="currency-table--title">Monedas</p>
             <div class="currency-table--container">
               <table>
-                <tr>
-                  <td class="table__top-left">Bitcon</td>
-                  <td class="table__top-right table__right">
-                    $1.96 <span class="down"></span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Ethereum</td>
-                  <td class="table__right">$0.07 <span class="up"></span></td>
-                </tr>
-                <tr>
-                  <td>Ripple</td>
-                  <td class="table__right">$2.15 <span class="down"></span></td>
-                </tr>
-                <tr>
-                  <td class="table__bottom-left">Stellar</td>
-                  <td class="table__bottom-right table__right">
-                    $4.96 <span class="down"></span>
-                  </td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <td class="table__top-left">Bitcoin</td>
+                    <td class="table__top-right table__right">
+                      $1.96 <span class="down" aria-hidden="true"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Ethereum</td>
+                    <td class="table__right">
+                      $0.07 <span class="up" aria-hidden="true"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Ripple</td>
+                    <td class="table__right">
+                      $2.15 <span class="down" aria-hidden="true"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="table__bottom-left">Stellar</td>
+                    <td class="table__bottom-right table__right">
+                      $4.96 <span class="down" aria-hidden="true"></span>
+                    </td>
+                  </tr>
+                </tbody>
               </table>
             </div>
-            <!-- Fecha de última actualización -->
             <div class="currency-table--date">
               <p><b>Actualizado:</b> 19 Julio 23:45</p>
             </div>
           </div>
 
-          <!-- Tabla de comisiones (color azul) -->
+          <!-- Tabla de comisiones -->
           <div class="main-commissions-table">
             <p class="commissions-table--title">Comisiones</p>
             <div class="commissions-table--container">
               <table>
-                <tr>
-                  <td class="table__top-left">Bitrade</td>
-                  <td class="table__top-right table__right">$12.96</td>
-                </tr>
-                <tr>
-                  <td>Bitpreco</td>
-                  <td class="table__right">$13.07</td>
-                </tr>
-                <tr>
-                  <td>Novadax</td>
-                  <td class="table__right">$13.15</td>
-                </tr>
-                <tr>
-                  <td class="table__bottom-left">Coinext</td>
-                  <td class="table__bottom-right table__right">$14.96</td>
-                </tr>
+                <tbody>
+                  <tr>
+                    <td class="table__top-left">Bitrade</td>
+                    <td class="table__top-right table__right">$12.96</td>
+                  </tr>
+                  <tr>
+                    <td>Bitpreco</td>
+                    <td class="table__right">$13.07</td>
+                  </tr>
+                  <tr>
+                    <td>Novadax</td>
+                    <td class="table__right">$13.15</td>
+                  </tr>
+                  <tr>
+                    <td class="table__bottom-left">Coinext</td>
+                    <td class="table__bottom-right table__right">$14.96</td>
+                  </tr>
+                </tbody>
               </table>
             </div>
             <div class="commissions-table--date">
-              <p><b>Actualizado:</b>19 Julio 23:48</p>
+              <p><b>Actualizado:</b> 19 Julio 23:48</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECCIÓN 2: tarjetas de beneficios del producto -->
-      <section class="main-product-detail">
-        <!-- Logo de batata que "flota" sobre el borde superior con position: absolute -->
-        <span class="product-detail--batata-logo"></span>
+      <!-- ===================== BENEFICIOS ===================== -->
+      <section class="main-product-detail" id="beneficios">
+        <span class="product-detail--batata-logo" aria-hidden="true"></span>
         <div class="product-detail--title">
           <h2>Creamos un producto sin comparación.</h2>
           <p>Confiable y diseñado para su uso diario.</p>
         </div>
-        <!-- Grid de tarjetas: cada una con ícono, título y descripción -->
+
         <div class="product-cards--container">
           <article class="product-detail--card">
-            <span class="clock"></span>
+            <span class="clock" aria-hidden="true"></span>
             <p class="product--card_title">Tiempo real</p>
             <p class="product--card_body">
-              Nuestra API toma información minuto a minito sobre las tasas que
+              Nuestra API toma información minuto a minuto sobre las tasas que
               más determinan el comportamiento.
             </p>
           </article>
+
           <article class="product-detail--card">
-            <span class="eye"></span>
+            <span class="eye" aria-hidden="true"></span>
             <p class="product--card_title">No hay tasas escondidas</p>
             <p class="product--card_body">
-              Ni en la compra o al momento de exit, Batabit siempre te muestra
+              Ni en la compra o al momento de salir, Batabit siempre te muestra
               el costo real de lo que estás adquiriendo.
             </p>
           </article>
+
           <article class="product-detail--card">
-            <span class="dollar"></span>
+            <span class="dollar" aria-hidden="true"></span>
             <p class="product--card_title">Compara monedas</p>
             <p class="product--card_body">
-              No más rumores, con Batabit sabrás el valor real de casa moneda en
-              el mercado actual.
+              No más rumores, con Batabit sabrás el valor real de cada moneda
+              en el mercado actual.
             </p>
           </article>
+
           <article class="product-detail--card">
-            <span class="check"></span>
+            <span class="check" aria-hidden="true"></span>
             <p class="product--card_title">Información confiable</p>
             <p class="product--card_body">
-              Nuestras fuentes están 100% verificadas y continuamos auditanmdo
-              su contenido miesntras se actualizan.
+              Nuestras fuentes están 100% verificadas y continuamos auditando
+              su contenido mientras se actualizan.
             </p>
           </article>
         </div>
       </section>
 
-      <!-- SECCIÓN 3: banner decorativo con imagen de fondo -->
+      <!-- ===================== BANNER BITCOIN ===================== -->
       <section class="bitcoin-img-container">
         <h2>Conócelo hoy.</h2>
       </section>
 
-      <!-- SECCIÓN 4: planes (id="plans" para el ancla del header) -->
+      <!-- ===================== PLANES ===================== -->
       <section id="plans" class="main-plans-container">
         <h2>Escoge el plan que mejor se ajuste a ti.</h2>
         <p>Cualquier plan te da acceso completo a nuestra plataforma.</p>
-        <!-- Slider horizontal con scroll-snap (en desktop se centra con tablet.css) -->
+
         <div class="plans-container--slider">
           <div class="plans-container--card">
             <div class="plan-card">
@@ -178,10 +308,12 @@
               <p class="plan-card--saving">
                 *Ahorras $129 comparado el plan mensual.
               </p>
-              <button class="plan-card--ca">Escoger este <span></span></button>
+              <button class="plan-card--ca" type="button">
+                Escoger este <span aria-hidden="true"></span>
+              </button>
             </div>
           </div>
-          <!-- Tarjeta destacada: tiene la etiqueta "Recomendado" posicionada arriba -->
+
           <div class="plans-container--card">
             <p class="recommended">Recomendado</p>
             <div class="plan-card">
@@ -190,9 +322,12 @@
               <p class="plan-card--saving">
                 *Ahorras $129 comparado el plan mensual.
               </p>
-              <button class="plan-card--ca">Escoger este <span></span></button>
+              <button class="plan-card--ca" type="button">
+                Escoger este <span aria-hidden="true"></span>
+              </button>
             </div>
           </div>
+
           <div class="plans-container--card">
             <div class="plan-card">
               <h3 class="plan-card--title">Pago Anual</h3>
@@ -200,25 +335,54 @@
               <p class="plan-card--saving">
                 *Ahorras $129 comparado el plan mensual.
               </p>
-              <button class="plan-card--ca">Escoger este <span></span></button>
+              <button class="plan-card--ca" type="button">
+                Escoger este <span aria-hidden="true"></span>
+              </button>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER: dos secciones (redes sociales a la izquierda, logo a la derecha) -->
-    <footer>
-      <section class="left">
-        <ul>
-          <li><a href="">Lindedin</a></li>
-          <li><a href="">Crunchbase</a></li>
-          <li><a href="">Hackernews</a></li>
-        </ul>
-      </section>
-      <section class="right">
-        <img src="./assets/img/logo-footer.svg" alt="Logo Batatabit 2020" />
-      </section>
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <div class="footer__main">
+        <section class="footer__left">
+          <ul class="footer__links">
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Crunchbase</a></li>
+            <li><a href="#">Hackernews</a></li>
+          </ul>
+        </section>
+        <section class="footer__right">
+          <img
+            src="./assets/img/logo-footer.svg"
+            alt="Logo de Batatabit 2020"
+          />
+        </section>
+      </div>
+
+      <div class="footer__attribution">
+        <p>
+          <a
+            href="https://poly.pizza/m/ssATHEHcbP"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Coin Dollar Sign</a
+          >
+          by J-Toastie
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >[CC-BY]</a
+          >
+          via Poly Pizza
+        </p>
+      </div>
     </footer>
+
+    <!-- Lógica de tema, menú móvil y modelo 3D -->
+    <script type="module" src="./main.js"></script>
   </body>
 </html>
