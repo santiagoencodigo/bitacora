@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilith Streetwear · Bogotá</title>
+
+  <!-- Bootstrap 5 + Bootstrap Icons por CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Base relativa para rutas de imágenes y enlaces (raíz) -->
+  <script>window.LIL_BASE = '';</script>
+
+  <!-- Header fijo (topbar + navbar + buscador) montado por components.js -->
+  <div id="lil-header"></div>
+
+  <main>
+    <!-- 5.3 HERO -->
+    <section class="lil-hero" aria-label="Portada Lilith">
+      <div class="lil-hero__media">
+        <img
+          src="assets/img/hero/hero-lilith.webp"
+          alt="Modelo de Lilith Streetwear en una calle nocturna de Bogotá"
+          data-lil-hero-img>
+      </div>
+      <div class="lil-hero__content">
+        <h1 class="lil-hero__title">LILITH</h1>
+        <p class="lil-hero__subtitle">Streetwear nocturno · Bogotá</p>
+      </div>
+    </section>
+
+    <!-- 5.4 CARRUSEL DE MODELOS -->
+    <section class="lil-seccion lil-modelos" aria-label="Modelos Lilith">
+      <div class="lil-container">
+        <div class="lil-modelos__panel lil-glass">
+          <div class="lil-modelos__toolbar">
+            <h2 class="lil-seccion__title" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">
+              Personajes
+            </h2>
+
+            <div class="lil-modelos__select">
+              <label for="filtro-modelos" class="lil-label">Filtrar por prenda</label>
+              <select id="filtro-modelos" class="lil-select" data-lil-filtro-modelos>
+                <option value="todo">Todos</option>
+                <option value="camisetas">Camisetas</option>
+                <option value="hoodies">Hoodies</option>
+                <option value="jeans">Jeans</option>
+                <option value="shorts">Shorts</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lil-modelos__viewport" data-lil-modelos-viewport>
+            <button
+              type="button"
+              class="lil-modelos__arrow lil-modelos__arrow--prev"
+              data-lil-modelos-prev
+              aria-label="Modelo anterior">
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <div class="lil-modelos__track" data-lil-modelos-track>
+              <!-- Slides generados por js/main.js -->
+            </div>
+
+            <button
+              type="button"
+              class="lil-modelos__arrow lil-modelos__arrow--next"
+              data-lil-modelos-next
+              aria-label="Siguiente modelo">
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="lil-modelos__dots" data-lil-modelos-dots aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.5 CATEGORÍAS -->
+    <section class="lil-seccion lil-categorias" aria-label="Categorías de prendas">
+      <div class="lil-container">
+        <div class="lil-seccion__head">
+          <h2 class="lil-seccion__title">Categorías</h2>
+          <p class="lil-seccion__hint">Elige una y entra directo al catálogo filtrado.</p>
+        </div>
+
+        <div class="lil-categorias__grid" data-lil-categorias>
+          <!-- Tarjetas generadas por js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.6 PERCHERO (contenedor reservado para Fase 6) -->
+    <section class="lil-seccion lil-perchero" id="lil-perchero" aria-label="Perchero interactivo">
+      <div class="lil-container">
+        <div class="lil-seccion__head">
+          <h2 class="lil-seccion__title">Perchero</h2>
+          <p class="lil-seccion__hint">Arrastra y descubre las prendas colgadas.</p>
+        </div>
+        <!-- Aquí se montará el perchero en la Fase 6 -->
+        <div data-lil-perchero-mount class="lil-placeholder" style="min-height: 220px; padding: 24px;">
+          Perchero interactivo — se habilita en la Fase 6.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.7 TIENDAS FÍSICAS -->
+    <section class="lil-seccion lil-tiendas" aria-label="Tiendas físicas">
+      <div class="lil-container">
+        <div class="lil-tiendas__intro">
+          <h2 class="lil-seccion__title">Tiendas físicas</h2>
+          <span class="lil-tiendas__rotativa" data-lil-frase-rotativa aria-live="polite">
+            Ven y mídete tu próximo pantalón o tu próximo short
+          </span>
+        </div>
+
+        <div class="lil-tiendas__grid">
+          <article class="lil-tienda-card">
+            <h3 class="lil-tienda-card__title">Sede Norte</h3>
+            <p class="lil-tienda-card__place">Bogotá, Colombia</p>
+            <div class="lil-tienda-card__actions">
+              <button
+                type="button"
+                class="lil-btn lil-btn--primary lil-btn--sm"
+                data-lil-como-llegar="Sede Norte, Bogotá, Colombia">
+                Cómo llegar
+              </button>
+            </div>
+          </article>
+
+          <article class="lil-tienda-card">
+            <h3 class="lil-tienda-card__title">Sede Sur</h3>
+            <p class="lil-tienda-card__place">Bogotá, Colombia</p>
+            <div class="lil-tienda-card__actions">
+              <button
+                type="button"
+                class="lil-btn lil-btn--primary lil-btn--sm"
+                data-lil-como-llegar="Sede Sur, Bogotá, Colombia">
+                Cómo llegar
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer montado por components.js -->
+  <div id="lil-footer"></div>
+
+  <!-- Bootstrap JS Bundle (para modales/dropdowns si se necesitan) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+  <!-- Scripts del proyecto en orden obligatorio -->
+  <script src="js/data.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

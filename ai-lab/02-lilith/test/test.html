@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilith · test data.js</title>
+</head>
+<body>
+  <!-- 1) data.js PRIMERO -->
+  <script src="js/data.js"></script>
+
+  <!-- 2) el test después -->
+  <script>
+    console.log('CATEGORIAS →', CATEGORIAS);
+    console.log('ETIQUETAS →', ETIQUETAS_CATEGORIA);
+    console.log('Modelos:', MODELOS.length, '| Productos:', PRODUCTOS.length);
+
+    const j = new Jean({
+      id: 'test', nombre: 'Test', descripcion: 'x',
+      precio: 189000, tallas: ['30'], colores: ['negro'],
+      palabrasClave: ['test'], relevancia: 3, calidad: 4,
+      imagenPrenda: 'prendas/test.webp',
+      imagenModelo: 'modelos/nyx.webp',
+      imagenPerchero: 'perchero/test.png',
+      modeloId: 'nyx',
+    });
+    console.log('categoria →', j.categoria);           // 'jeans'
+    console.log('calce →', j.calce);                   // 'baggy'
+    console.log('precio →', j.precioFormateado);       // '$189.000'
+    console.log('indice calidad/precio →', j.indiceCalidadPrecio);
+    console.log('etiqueta →', j.etiquetaCategoria);    // 'Pantalones'
+
+    // Verifica el catálogo completo
+    const porCategoria = {};
+    PRODUCTOS.forEach(p => (porCategoria[p.categoria] = (porCategoria[p.categoria] || 0) + 1));
+    console.log('Conteo por categoría →', porCategoria); // { jeans:5, camisetas:5, hoodies:4, shorts:4 }
+
+    // Verifica índices
+    console.log('¿Existe jean-donas? →', INDICE_PRENDAS.has('jean-donas')); // true
+    console.log('¿Existe sable? →', INDICE_MODELOS.has('sable'));          // true
+
+
+    console.log()
+    console.log()    
+    console.log()
+    console.log()
+    console.log()
+
+    // Verificacion prendas
+    PRODUCTOS.forEach(p => {
+    const imgPrenda = document.createElement('img');
+    imgPrenda.src = rutaImg(p.imagenPrenda);
+    imgPrenda.onerror = () => console.warn('Falta prenda:', p.imagenPrenda);
+    const imgPerchero = document.createElement('img');
+    imgPerchero.src = rutaImg(p.imagenPerchero);
+    imgPerchero.onerror = () => console.warn('Falta perchero:', p.imagenPerchero);
+    });
+  </script>
+
+    <!--
+    ============================================================
+    LILITH STREETWEAR · TEST DE DATOS Y SERVICIOS · FASE 2 ✅
+    ============================================================
+    Fecha de verificación: 2026-12-29
+    Entorno: Live Server local (http://127.0.0.1:5500/ai-lab/02-lilith/test.html)
+
+    RESULTADO: OK — 0 errores, 0 warnings en consola.
+
+    Comprobado:
+        [✓] js/data.js cargado antes que los scripts de prueba
+        [✓] CATEGORIAS → Array(4)  ['jeans','camisetas','hoodies','shorts']
+        [✓] ETIQUETAS_CATEGORIA → Object (4 claves)
+        [✓] MODELOS → 8 personajes originales
+        [✓] PRODUCTOS → 18 prendas (jeans: 5, camisetas: 5, hoodies: 4, shorts: 4)
+        [✓] Subclases Jean/Camiseta/Hoodie/Short fijan su categoría automáticamente
+        [✓] precioFormateado → "$189.000" (Intl.NumberFormat es-CO)
+        [✓] indiceCalidadPrecio → calidad / precio
+        [✓] INDICE_PRENDAS / INDICE_MODELOS → consulta O(1) operativa
+        [✓] Verificación de rutas de imagen (prendas/ y perchero/): sin 404
+        [✓] js/services.js: filtros, búsqueda normalizada, relacionados,
+            perchero aleatorio, sesión y carrito con eventos OK
+
+    Siguiente hito: Bloque C (plantilla maestra de prompts) → Fase 3 (base UI).
+    ============================================================
+    -->
+</body>
+</html>

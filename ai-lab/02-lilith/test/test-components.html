@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilith · test components.js</title>
+
+  <!-- Bootstrap 5 + Icons por CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet">
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Base relativa para rutas de imágenes y enlaces -->
+  <script>window.LIL_BASE = '';</script>
+
+  <!-- Placeholders donde se montan header y footer (opcionales) -->
+  <div id="lil-header"></div>
+
+  <main class="lil-container" style="padding: 40px 0;">
+    <h1 class="lil-display" style="font-size: clamp(3rem, 10vw, 6rem);">LILITH</h1>
+    <p class="lil-etiqueta">Prueba de componentes · buscador · carrito · toasts</p>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;">
+      <button class="lil-btn lil-btn--primary" id="btn-toast-ok">Lanzar toast OK</button>
+      <button class="lil-btn lil-btn--violet" id="btn-toast-warn">Lanzar toast warning</button>
+      <button class="lil-btn lil-btn--ghost" id="btn-modal">Abrir modal</button>
+      <button class="lil-btn lil-btn--primary" id="btn-agregar">Agregar al carrito (jean-donas / 32)</button>
+      <button class="lil-btn lil-btn--violet" id="btn-login">Iniciar sesión (Santiago)</button>
+    </div>
+
+    <div class="lil-reveal" style="margin-top: 64px;">
+      <p>Bloque con clase <code>lil-reveal</code> — aparece al hacer scroll.</p>
+    </div>
+  </main>
+
+  <div id="lil-footer"></div>
+
+  <!-- Orden obligatorio de scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/components.js"></script>
+
+  <!-- Pruebas manuales -->
+  <script>
+    document.getElementById('btn-toast-ok').addEventListener('click', () => {
+      lilToast('Prenda agregada a tu carrito.', 'ok');
+    });
+    document.getElementById('btn-toast-warn').addEventListener('click', () => {
+      lilToast('Elige una talla antes de continuar.', 'warn');
+    });
+    document.getElementById('btn-modal').addEventListener('click', () => {
+      lilModal({
+        titulo: 'Aviso de Lilith',
+        cuerpoHtml: '<p>Este es un <strong>modal de prueba</strong> que reemplaza a <code>alert()</code>.</p>',
+        botonTexto: 'Cerrar',
+      });
+    });
+    document.getElementById('btn-agregar').addEventListener('click', () => {
+      const res = Services.agregarAlCarrito('jean-donas', '32', 1);
+      if (res.ok) lilToast('Jean Donut Verde añadido.', 'ok');
+      else lilToast('No se pudo agregar.', 'warn');
+    });
+    document.getElementById('btn-login').addEventListener('click', () => {
+      Services.iniciarSesion('Santiago');
+      lilToast('Bienvenido, Santiago.', 'ok');
+    });
+  </script>
+</body>
+</html>

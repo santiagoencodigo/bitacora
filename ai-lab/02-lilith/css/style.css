@@ -1,0 +1,1392 @@
+/* ============================================================
+   LILITH STREETWEAR — css/style.css · Fase 3
+   ------------------------------------------------------------
+   Variables de diseño, reset, tipografía, navbar fija, buscador,
+   botones, tarjetas, modales, toasts, footer y animaciones base.
+   ============================================================ */
+
+/* 1. Fuentes (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+/* 2. Variables de diseño (:root) */
+:root {
+  /* Paleta Lilith */
+  --lil-negro: #0A0A0A;
+  --lil-superficie: #111111;
+  --lil-superficie-2: #161616;
+  --lil-hueso: #F2EFE9;
+  --lil-hueso-70: rgba(242, 239, 233, 0.70);
+  --lil-hueso-40: rgba(242, 239, 233, 0.40);
+  --lil-borde: rgba(242, 239, 233, 0.12);
+  --lil-rojo: #B3001B;
+  --lil-rojo-hover: #8F0015;
+  --lil-violeta: #6B2D8C;
+  --lil-violeta-claro: #8E4FB0;
+  --lil-vidrio: rgba(10, 10, 10, 0.55);
+
+  /* Degradado de marca */
+  --lil-gradiente: linear-gradient(135deg, var(--lil-rojo), var(--lil-violeta));
+
+  /* Tipografía */
+  --font-display: 'Pirata One', 'UnifrakturMaguntia', Georgia, serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+
+  /* Espaciado (escala 4px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* Radios */
+  --r-sm: 4px;
+  --r-md: 12px;
+  --r-full: 999px;
+
+  /* Sombras */
+  --sh-card: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --sh-focus: 0 0 0 3px rgba(107, 45, 140, 0.55);
+
+  /* Alturas fijas */
+  --topbar-h: 48px;
+  --nav-h: 64px;
+
+  /* Movimiento */
+  --t-fast: 150ms;
+  --t-mid: 250ms;
+  --t-slow: 400ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Contenedor */
+  --ancho-max: 1200px;
+  --pad-lateral: clamp(16px, 4vw, 32px);
+}
+
+/* 3. Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--lil-negro);
+  color: var(--lil-hueso);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease);
+}
+
+a:hover {
+  color: var(--lil-rojo);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0 0 var(--sp-3);
+}
+
+::selection {
+  background-color: var(--lil-rojo);
+  color: var(--lil-hueso);
+}
+
+/* Foco accesible visible */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--sh-focus);
+  border-radius: var(--r-sm);
+}
+
+/* 4. Utilidades generales */
+.lil-container {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--pad-lateral);
+}
+
+.lil-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+}
+
+.lil-etiqueta {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lil-hueso-70);
+}
+
+.lil-glass {
+  background: var(--lil-vidrio);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-md);
+}
+
+.lil-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lil-placeholder {
+  background: linear-gradient(135deg, #141414, #1e1e1e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lil-hueso-40);
+  font-size: var(--fs-xs);
+  text-align: center;
+  border: 1px dashed var(--lil-borde);
+  border-radius: var(--r-md);
+}
+
+/* 5. Botones */
+.lil-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-full);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: background-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease);
+}
+
+.lil-btn:active {
+  transform: scale(0.97);
+}
+
+.lil-btn--primary {
+  background-color: var(--lil-rojo);
+  color: var(--lil-hueso);
+}
+
+.lil-btn--primary:hover {
+  background-color: var(--lil-rojo-hover);
+  color: var(--lil-hueso);
+}
+
+.lil-btn--violet {
+  background-color: var(--lil-violeta);
+  color: var(--lil-hueso);
+}
+
+.lil-btn--violet:hover {
+  background-color: var(--lil-violeta-claro);
+  color: var(--lil-hueso);
+}
+
+.lil-btn--ghost {
+  background-color: transparent;
+  color: var(--lil-hueso);
+  border-color: var(--lil-hueso-40);
+}
+
+.lil-btn--ghost:hover {
+  border-color: var(--lil-hueso);
+  background-color: rgba(242, 239, 233, 0.06);
+  color: var(--lil-hueso);
+}
+
+.lil-btn--sm {
+  min-height: 36px;
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-xs);
+}
+
+.lil-btn--block {
+  width: 100%;
+}
+
+.lil-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 6. Header fijo (topbar + navbar) */
+.lil-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--lil-borde);
+}
+
+/* 6.1 Mini carrusel superior (topbar) */
+.lil-topbar {
+  position: relative;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--lil-superficie);
+  border-bottom: 1px solid var(--lil-borde);
+  overflow: hidden;
+}
+
+.lil-topbar__slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--lil-hueso);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-inline: 48px;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.lil-topbar__slide.is-active {
+  display: flex;
+}
+
+.lil-topbar__slide:hover {
+  color: var(--lil-rojo);
+}
+
+.lil-topbar__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lil-hueso-70);
+  z-index: 2;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.lil-topbar__arrow:hover {
+  color: var(--lil-hueso);
+}
+
+.lil-topbar__arrow--prev { left: 8px; }
+.lil-topbar__arrow--next { right: 8px; }
+
+.lil-topbar__dots {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.lil-topbar__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background-color: var(--lil-hueso-40);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.lil-topbar__dot.is-active {
+  background-color: var(--lil-rojo);
+}
+
+/* 6.2 Navbar principal */
+.lil-nav {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-inline: var(--pad-lateral);
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.lil-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--lil-hueso);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.lil-nav__brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.lil-nav__brand:hover {
+  color: var(--lil-rojo);
+}
+
+/* Buscador */
+.lil-nav__search {
+  flex: 1;
+  max-width: 420px;
+  position: relative;
+}
+
+.lil-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lil-search__input {
+  width: 100%;
+  height: 40px;
+  background-color: var(--lil-superficie-2);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-full);
+  padding: 0 var(--sp-4) 0 38px;
+  color: var(--lil-hueso);
+  font-size: var(--fs-sm);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.lil-search__input::placeholder {
+  color: var(--lil-hueso-40);
+}
+
+.lil-search__input:focus {
+  outline: none;
+  border-color: var(--lil-violeta);
+  background-color: var(--lil-superficie);
+  box-shadow: var(--sh-focus);
+}
+
+.lil-search__icon {
+  position: absolute;
+  left: 13px;
+  color: var(--lil-hueso-40);
+  font-size: var(--fs-sm);
+  pointer-events: none;
+}
+
+.lil-search__results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background-color: var(--lil-superficie);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-card);
+  overflow: hidden;
+  z-index: 1050;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.lil-search__results[hidden] {
+  display: none;
+}
+
+.lil-search__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--lil-borde);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.lil-search__item:last-child {
+  border-bottom: none;
+}
+
+.lil-search__item:hover {
+  background-color: var(--lil-superficie-2);
+}
+
+.lil-search__thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  background-color: var(--lil-superficie-2);
+  flex-shrink: 0;
+}
+
+.lil-search__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lil-search__name {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--lil-hueso);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lil-search__price {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--lil-rojo);
+  font-weight: 700;
+}
+
+.lil-search__empty {
+  padding: var(--sp-4);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--lil-hueso-70);
+}
+
+/* Acciones (login + carrito) */
+.lil-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.lil-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-full);
+  color: var(--lil-hueso);
+  font-size: 1.1rem;
+  background-color: transparent;
+  border: 1px solid var(--lil-borde);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.lil-icon-btn:hover {
+  border-color: var(--lil-hueso-40);
+  background-color: var(--lil-superficie-2);
+  color: var(--lil-hueso);
+}
+
+.lil-icon-btn__text {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lil-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--r-full);
+  background-color: var(--lil-rojo);
+  color: var(--lil-hueso);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.lil-cart-count[hidden] {
+  display: none;
+}
+
+/* Animación pulso al agregar al carrito */
+@keyframes lilPulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.lil-cart-count.is-pulsing {
+  animation: lilPulse 360ms var(--ease);
+}
+
+/* 7. Tarjetas (usadas en catálogo e inicio) */
+.lil-card {
+  position: relative;
+  background-color: var(--lil-superficie);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease);
+}
+
+.lil-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lil-rojo);
+  box-shadow: var(--sh-card);
+}
+
+.lil-card__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background-color: var(--lil-superficie-2);
+  overflow: hidden;
+}
+
+.lil-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--t-mid) var(--ease), transform var(--t-slow) var(--ease);
+}
+
+.lil-card:hover .lil-card__media img {
+  transform: scale(1.05);
+}
+
+/* Alternancia prenda/modelo por hover (clase controlada por JS) */
+.lil-card__media .lil-card__img--alt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.lil-card__media.is-swap .lil-card__img--base {
+  opacity: 0;
+}
+
+.lil-card__media.is-swap .lil-card__img--alt {
+  opacity: 1;
+}
+
+.lil-card__body {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  flex: 1;
+}
+
+.lil-card__cat {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lil-hueso-40);
+}
+
+.lil-card__title {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--lil-hueso);
+  line-height: 1.25;
+}
+
+.lil-card__price {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--lil-rojo);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+}
+
+.lil-card__actions {
+  margin-top: var(--sp-3);
+}
+
+/* 8. Formularios y chips */
+.lil-input,
+.lil-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 var(--sp-3);
+  background-color: var(--lil-superficie-2);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-sm);
+  color: var(--lil-hueso);
+  font-size: var(--fs-sm);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.lil-input:focus,
+.lil-select:focus {
+  outline: none;
+  border-color: var(--lil-violeta);
+  box-shadow: var(--sh-focus);
+}
+
+.lil-label {
+  display: block;
+  margin-bottom: var(--sp-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lil-hueso-70);
+}
+
+.lil-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-full);
+  border: 1px solid var(--lil-borde);
+  background-color: var(--lil-superficie);
+  color: var(--lil-hueso-70);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.lil-chip:hover {
+  border-color: var(--lil-hueso-40);
+  color: var(--lil-hueso);
+}
+
+.lil-chip.is-active {
+  background: var(--lil-gradiente);
+  color: var(--lil-hueso);
+  border-color: transparent;
+}
+
+/* 9. Estado vacío */
+.lil-empty {
+  padding: var(--sp-8) var(--sp-4);
+  text-align: center;
+  border: 1px dashed var(--lil-borde);
+  border-radius: var(--r-md);
+  color: var(--lil-hueso-70);
+}
+
+.lil-empty__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--lil-hueso);
+  margin-bottom: var(--sp-2);
+}
+
+/* 10. Modales (compatibles con estructura Bootstrap 5 + estilo Lilith) */
+.lil-modal .modal-content {
+  background-color: var(--lil-superficie);
+  color: var(--lil-hueso);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-card);
+}
+
+.lil-modal .modal-header {
+  border-bottom: 1px solid var(--lil-borde);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.lil-modal .modal-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.lil-modal .modal-body {
+  padding: var(--sp-5);
+  color: var(--lil-hueso-70);
+  line-height: 1.6;
+}
+
+.lil-modal .modal-footer {
+  border-top: 1px solid var(--lil-borde);
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.lil-modal .btn-close {
+  filter: invert(1) grayscale(1);
+  opacity: 0.75;
+}
+
+.lil-modal__close {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lil-hueso);
+  background-color: var(--lil-superficie-2);
+  border: 1px solid var(--lil-borde);
+  font-size: 1.1rem;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.lil-modal__close:hover {
+  border-color: var(--lil-hueso-40);
+  background-color: var(--lil-negro);
+}
+
+/* 11. Toasts propios */
+.lil-toast-container {
+  position: fixed;
+  right: var(--sp-4);
+  bottom: var(--sp-4);
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  pointer-events: none;
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+.lil-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  background-color: var(--lil-superficie);
+  border: 1px solid var(--lil-borde);
+  border-left: 3px solid var(--lil-rojo);
+  border-radius: var(--r-sm);
+  box-shadow: var(--sh-card);
+  color: var(--lil-hueso);
+  font-size: var(--fs-sm);
+  animation: lilToastIn 220ms var(--ease);
+}
+
+.lil-toast--ok {
+  border-left-color: var(--lil-violeta-claro);
+}
+
+.lil-toast--warn {
+  border-left-color: var(--lil-rojo);
+}
+
+.lil-toast.is-closing {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+@keyframes lilToastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 12. Footer */
+.lil-footer {
+  margin-top: var(--sp-9);
+  padding: var(--sp-7) 0 var(--sp-6);
+  border-top: 1px solid var(--lil-borde);
+  background-color: var(--lil-superficie);
+}
+
+.lil-footer__top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--sp-5);
+}
+
+.lil-btn-top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lil-hueso-70);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-full);
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.lil-btn-top:hover {
+  color: var(--lil-hueso);
+  border-color: var(--lil-hueso-40);
+}
+
+.lil-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 768px) {
+  .lil-footer__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lil-footer__col h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: var(--sp-2);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.lil-footer__col h3 img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.lil-footer__col p {
+  font-size: var(--fs-sm);
+  color: var(--lil-hueso-70);
+  line-height: 1.6;
+}
+
+.lil-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.lil-footer__list a {
+  font-size: var(--fs-sm);
+  color: var(--lil-hueso-70);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.lil-footer__list a:hover {
+  color: var(--lil-rojo);
+}
+
+.lil-footer__bottom {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--lil-borde);
+  font-size: var(--fs-xs);
+  color: var(--lil-hueso-40);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+/* 13. Revelado al hacer scroll */
+.lil-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
+}
+
+.lil-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 14. Responsive navbar (móvil) */
+@media (max-width: 767.98px) {
+  .lil-nav__brand span {
+    display: none;
+  }
+
+  .lil-nav__search {
+    max-width: none;
+  }
+
+  .lil-icon-btn__text {
+    display: none;
+  }
+}
+
+/* 15. Respeto por prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .lil-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ============================================================
+   FASE 4 — Estilos de la página de inicio
+   Hero · Carrusel de modelos · Categorías · Tiendas físicas
+   ============================================================ */
+
+/* 16. Hero */
+.lil-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(360px, 62vh, 720px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-bottom: 1px solid var(--lil-borde);
+}
+
+.lil-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.lil-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.85;
+}
+
+.lil-hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.25) 0%,
+    rgba(10, 10, 10, 0.55) 55%,
+    rgba(10, 10, 10, 0.95) 100%
+  );
+}
+
+.lil-hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding: 0 var(--pad-lateral) var(--sp-6);
+}
+
+.lil-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 22vw, 18rem);
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  color: var(--lil-hueso);
+  margin: 0;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+.lil-hero__subtitle {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lil-hueso-70);
+}
+
+/* 17. Secciones generales del inicio */
+.lil-seccion {
+  padding: var(--sp-8) 0;
+}
+
+.lil-seccion__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.lil-seccion__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--lil-hueso);
+}
+
+.lil-seccion__hint {
+  font-size: var(--fs-sm);
+  color: var(--lil-hueso-70);
+}
+
+/* 18. Carrusel de modelos */
+.lil-modelos {
+  padding-top: var(--sp-7);
+}
+
+.lil-modelos__panel {
+  position: relative;
+  padding: var(--sp-5);
+  border-radius: var(--r-md);
+}
+
+.lil-modelos__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.lil-modelos__select {
+  max-width: 220px;
+}
+
+.lil-modelos__viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.lil-modelos__track {
+  display: flex;
+  transition: transform var(--t-slow) var(--ease);
+  will-change: transform;
+}
+
+.lil-modelo-slide {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  align-items: center;
+  padding: 0 var(--sp-1);
+}
+
+@media (min-width: 768px) {
+  .lil-modelo-slide {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--sp-6);
+  }
+}
+
+.lil-modelo-slide__media {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background-color: var(--lil-superficie-2);
+  aspect-ratio: 3 / 4;
+  max-height: 520px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.lil-modelo-slide__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lil-modelo-slide__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.lil-modelo-slide__name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--lil-hueso);
+}
+
+.lil-modelo-slide__desc {
+  color: var(--lil-hueso-70);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  max-width: 46ch;
+}
+
+.lil-modelo-slide__prendas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.lil-modelo-slide__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--lil-borde);
+  background-color: var(--lil-superficie-2);
+  font-size: var(--fs-xs);
+  color: var(--lil-hueso-70);
+}
+
+.lil-modelos__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(10, 10, 10, 0.65);
+  border: 1px solid var(--lil-borde);
+  color: var(--lil-hueso);
+  font-size: 1.2rem;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.lil-modelos__arrow:hover {
+  background-color: var(--lil-negro);
+  border-color: var(--lil-hueso-40);
+}
+
+.lil-modelos__arrow--prev { left: 8px; }
+.lil-modelos__arrow--next { right: 8px; }
+
+.lil-modelos__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: var(--sp-4);
+}
+
+.lil-modelos__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background-color: var(--lil-hueso-40);
+  border: none;
+  transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.lil-modelos__dot.is-active {
+  background-color: var(--lil-rojo);
+  transform: scale(1.25);
+}
+
+/* 19. Categorías */
+.lil-categorias__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+@media (min-width: 992px) {
+  .lil-categorias__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.lil-categoria-card {
+  position: relative;
+  display: block;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--lil-borde);
+  background-color: var(--lil-superficie);
+  aspect-ratio: 3 / 4;
+  transition: transform var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease);
+}
+
+.lil-categoria-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lil-rojo);
+}
+
+.lil-categoria-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.lil-categoria-card:hover img {
+  transform: scale(1.06);
+}
+
+.lil-categoria-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0.05) 35%, rgba(10,10,10,0.88) 100%);
+}
+
+.lil-categoria-card__label {
+  position: absolute;
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  color: var(--lil-hueso);
+}
+
+.lil-categoria-card__label i {
+  font-size: 1rem;
+  color: var(--lil-rojo);
+}
+
+/* 20. Tiendas físicas */
+.lil-tiendas__intro {
+  max-width: 640px;
+  margin-bottom: var(--sp-5);
+}
+
+.lil-tiendas__rotativa {
+  display: block;
+  min-height: 1.5em;
+  font-size: var(--fs-lg);
+  color: var(--lil-hueso-70);
+  transition: opacity var(--t-mid) var(--ease), transform var(--t-mid) var(--ease);
+}
+
+.lil-tiendas__rotativa.is-cambiando {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.lil-tiendas__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .lil-tiendas__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.lil-tienda-card {
+  background-color: #050505;
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-md);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  box-shadow: var(--sh-card);
+}
+
+.lil-tienda-card__title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--lil-hueso);
+}
+
+.lil-tienda-card__place {
+  font-size: var(--fs-sm);
+  color: var(--lil-hueso-70);
+}
+
+.lil-tienda-card__actions {
+  margin-top: var(--sp-3);
+}

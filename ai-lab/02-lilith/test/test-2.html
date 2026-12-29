@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilith · test services.js</title>
+</head>
+<body>
+  <!-- 1) data.js primero, 2) services.js después -->
+  <script src="js/data.js"></script>
+  <script src="js/services.js"></script>
+
+  <script>
+    // Catálogo
+    console.log('Conteo categorías →', Services.getCategoriasConConteo());
+    console.log('Jeans →', Services.getProductos({ categoria: 'jeans' }).map(p => p.id));
+    console.log('Buscar "flores" →', Services.buscar('flores').map(p => p.id));
+    console.log('Buscar "DONAS" →', Services.buscar('DONAS').map(p => p.id));
+    console.log('90k–150k baratos →',
+      Services.getProductos({ precioMin: 90000, precioMax: 150000, orden: 'baratos' })
+        .map(p => `${p.id} ${p.precioFormateado}`));
+    console.log('Calidad-precio top 3 →',
+      Services.getProductos({ orden: 'calidad-precio' }).slice(0, 3).map(p => p.id));
+    console.log('Relacionados jean-donas →',
+      Services.getRelacionados('jean-donas', 3).map(p => p.id));
+
+    // Modelos
+    console.log('Modelos con shorts →',
+      Services.getModelosPorCategoria('shorts').map(m => m.nombre));
+
+    // Perchero (aleatorio: ejecuta dos veces y compara)
+    console.log('Perchero TODO →', Services.getRackSelection('todo', 8).map(p => p.id));
+    console.log('Perchero SHORTS →',
+      Services.getRackSelection('shorts', 8).map(p => `${p.id}(${p.categoria})`));
+
+    // Sesión
+    console.log('Sesión inicial →', Services.getSesion()); // null
+    Services.iniciarSesion('Santiago');
+    console.log('Sesión iniciada →', Services.getSesion()); // { nombre: 'Santiago', ... }
+    Services.cerrarSesion();
+    console.log('Tras cerrar →', Services.getSesion()); // null
+
+    // Carrito
+    console.log('Agregar jean-donas/32 →', Services.agregarAlCarrito('jean-donas', '32', 1));
+    console.log('Agregar camiseta-sello/M x2 →', Services.agregarAlCarrito('camiseta-sello', 'M', 2));
+    console.log('Resumen →', Services.getResumenCarrito().subtotalFormateado,
+      '| envío:', Services.getResumenCarrito().envioFormateado,
+      '| total:', Services.getResumenCarrito().totalFormateado);
+    Services.actualizarCantidad('jean-donas', '32', 0);
+    console.log('Tras quitar jean-donas, contador →', Services.getContadorCarrito());
+    Services.vaciarCarrito();
+    console.log('Tras vaciar, contador →', Services.getContadorCarrito());
+
+    // Evento de carrito
+    window.addEventListener('lilith:carrito-actualizado', (e) => {
+      console.log('Evento carrito → contador:', e.detail.contador);
+    });
+    Services.agregarAlCarrito('hoodie-oversize-negro', 'L', 1);
+  </script>
+</body>
+</html>
