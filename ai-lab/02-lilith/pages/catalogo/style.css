@@ -1,0 +1,131 @@
+/* ============================================================
+   LILITH STREETWEAR — pages/catalogo/style.css
+   ============================================================ */
+
+.lil-catalogo {
+  padding-top: var(--sp-6);
+  padding-bottom: var(--sp-8);
+}
+
+.lil-catalogo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.lil-catalogo__hint {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--lil-hueso-70);
+}
+
+.lil-contador-visibles {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lil-hueso-70);
+}
+
+/* Toolbar de filtros */
+.lil-catalogo__toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  background-color: var(--lil-superficie);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-md);
+}
+
+@media (min-width: 992px) {
+  .lil-catalogo__toolbar {
+    grid-template-columns: 2fr 1.2fr 1fr;
+    align-items: end;
+  }
+}
+
+.lil-filtros__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.lil-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.lil-rango {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.lil-rango__sep {
+  color: var(--lil-hueso-40);
+}
+
+/* Grilla de productos */
+.lil-grid-catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--sp-4);
+}
+
+@media (max-width: 420px) {
+  .lil-grid-catalogo {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+  }
+}
+
+/* Ajustes de tarjeta dentro del catálogo */
+.lil-catalogo .lil-card__media {
+  cursor: pointer;
+}
+
+.lil-catalogo .lil-card__title a {
+  color: inherit;
+}
+
+.lil-catalogo .lil-card__title a:hover {
+  color: var(--lil-rojo);
+}
+
+/* Chips de tallas en modal */
+.lil-tallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.lil-talla-btn {
+  min-width: 48px;
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--lil-borde);
+  background-color: var(--lil-superficie-2);
+  color: var(--lil-hueso-70);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.lil-talla-btn:hover {
+  border-color: var(--lil-hueso-40);
+  color: var(--lil-hueso);
+}
+
+.lil-talla-btn.is-active {
+  background: var(--lil-gradiente);
+  color: var(--lil-hueso);
+  border-color: transparent;
+}

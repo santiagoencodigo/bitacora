@@ -1390,3 +1390,300 @@ p {
 .lil-tienda-card__actions {
   margin-top: var(--sp-3);
 }
+
+
+/* ============================================================
+   FASE 6 — Perchero interactivo
+   ============================================================ */
+
+.lil-perchero__panel {
+  position: relative;
+  padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.lil-perchero__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+
+.lil-perchero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.lil-perchero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.lil-rack__nav {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--lil-borde);
+  background-color: var(--lil-superficie-2);
+  color: var(--lil-hueso-70);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.lil-rack__nav:hover {
+  color: var(--lil-hueso);
+  border-color: var(--lil-hueso-40);
+}
+
+.lil-perchero__hint {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--lil-hueso-40);
+  letter-spacing: 0.06em;
+}
+
+/* Escenario del riel */
+.lil-rack {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  padding-bottom: var(--sp-2);
+}
+
+.lil-rack.is-dragging {
+  cursor: grabbing;
+}
+
+/* Degradados laterales que insinúan scroll */
+.lil-rack::before,
+.lil-rack::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.lil-rack::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0));
+}
+
+.lil-rack::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0));
+}
+
+/* Riel horizontal dibujado con CSS */
+.lil-rack__rail {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(242, 239, 233, 0.08),
+    rgba(242, 239, 233, 0.5),
+    rgba(242, 239, 233, 0.08)
+  );
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+.lil-rack__rail::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background-image: radial-gradient(circle, rgba(242, 239, 233, 0.38) 1.6px, transparent 2px);
+  background-size: 32px 20px;
+  background-repeat: repeat-x;
+  opacity: 0.75;
+}
+
+/* Pista con prendas */
+.lil-rack__track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: 50px var(--sp-5) var(--sp-3);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Prenda individual colgada */
+.lil-garment {
+  --k: 1;
+  position: relative;
+  flex: 0 0 auto;
+  width: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  border: 2px solid transparent;
+  background-color: rgba(17, 17, 17, 0.55);
+  color: var(--lil-hueso);
+  text-align: center;
+  transform-origin: 50% -24px;
+  transform: rotate(calc(var(--swing, 0) * var(--k) * 1deg));
+  transition: border-color var(--t-fast) var(--ease),
+              background-color var(--t-fast) var(--ease),
+              box-shadow var(--t-fast) var(--ease);
+}
+
+@media (min-width: 768px) {
+  .lil-garment {
+    width: 160px;
+  }
+}
+
+.lil-garment:hover {
+  background-color: rgba(22, 22, 22, 0.9);
+}
+
+.lil-garment:focus-visible {
+  outline: none;
+  box-shadow: var(--sh-focus);
+}
+
+.lil-garment.is-selected {
+  border-color: var(--lil-rojo);
+  background-color: rgba(179, 0, 27, 0.12);
+  box-shadow: 0 0 0 1px var(--lil-violeta), 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+.lil-garment__hanger {
+  width: 34px;
+  height: 26px;
+  margin-top: -24px;
+  flex-shrink: 0;
+  color: rgba(242, 239, 233, 0.55);
+}
+
+.lil-garment__media {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lil-garment__media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lil-garment__media.is-fallback {
+  background: rgba(242, 239, 233, 0.06);
+  border: 1px dashed var(--lil-borde);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2);
+}
+
+.lil-garment__media.is-fallback img {
+  filter: none;
+  opacity: 0.9;
+}
+
+.lil-garment__name {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--lil-hueso-70);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Panel de detalle bajo el perchero */
+.lil-rack__detail {
+  margin-top: var(--sp-4);
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-md);
+  background-color: var(--lil-superficie);
+  transition: border-color var(--t-mid) var(--ease);
+}
+
+.lil-rack__detail.is-active {
+  border-color: var(--lil-rojo);
+}
+
+.lil-rack__detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lil-rack__detail-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--lil-hueso);
+}
+
+.lil-rack__detail-price {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--lil-rojo);
+}
+
+.lil-rack__detail-hint {
+  font-size: var(--fs-sm);
+  color: var(--lil-hueso-40);
+}
+
+.lil-rack__detail .lil-btn {
+  flex-shrink: 0;
+}
+
+.lil-rack__empty {
+  padding: var(--sp-7) var(--sp-4);
+  text-align: center;
+  color: var(--lil-hueso-70);
+  font-size: var(--fs-sm);
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lil-garment {
+    transform: none !important;
+  }
+}

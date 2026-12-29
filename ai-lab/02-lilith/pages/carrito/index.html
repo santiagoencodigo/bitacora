@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito · Lilith Streetwear</title>
+
+  <!-- Bootstrap 5 + Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Estilos globales + carrito -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+</head>
+<body>
+
+  <script>window.LIL_BASE = '../../';</script>
+
+  <div id="lil-header"></div>
+
+  <main class="lil-container lil-carrito" aria-labelledby="carrito-titulo">
+    <header class="lil-carrito__head">
+      <div>
+        <p class="lil-etiqueta">Lilith Streetwear</p>
+        <h1 class="lil-carrito__title" id="carrito-titulo">Tu carrito</h1>
+      </div>
+      <p class="lil-contador-visibles" data-lil-carrito-contador aria-live="polite">
+        0 unidades
+      </p>
+    </header>
+
+    <!-- Estado vacío -->
+    <section class="lil-empty" data-lil-carrito-vacio hidden>
+      <div class="lil-empty__title">Tu carrito está vacío</div>
+      <p>Aún no has agregado ninguna prenda. Explora el catálogo y arma tu look nocturno.</p>
+      <a class="lil-btn lil-btn--primary" href="../catalogo/index.html">
+        <i class="bi bi-bag" aria-hidden="true"></i> Explorar catálogo
+      </a>
+    </section>
+
+    <!-- Estado con contenido -->
+    <div class="lil-carrito__layout" data-lil-carrito-contenido hidden>
+      <!-- Lista de ítems -->
+      <section class="lil-carrito__items" aria-label="Prendas en el carrito">
+        <div data-lil-carrito-items></div>
+
+        <div class="lil-carrito__items-actions">
+          <a class="lil-btn lil-btn--ghost lil-btn--sm" href="../catalogo/index.html">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Seguir comprando
+          </a>
+          <button
+            type="button"
+            class="lil-btn lil-btn--ghost lil-btn--sm"
+            data-lil-vaciar-carrito>
+            <i class="bi bi-trash3" aria-hidden="true"></i> Vaciar carrito
+          </button>
+        </div>
+      </section>
+
+      <!-- Resumen -->
+      <aside class="lil-carrito__resumen" aria-label="Resumen del pedido">
+        <h2 class="lil-carrito__resumen-title">Resumen</h2>
+
+        <div class="lil-carrito__linea">
+          <span>Subtotal</span>
+          <span data-lil-subtotal aria-live="polite">$0</span>
+        </div>
+
+        <div class="lil-carrito__linea">
+          <span>Envío</span>
+          <span data-lil-envio aria-live="polite">$0</span>
+        </div>
+
+        <p class="lil-carrito__nota-envio" data-lil-nota-envio hidden></p>
+
+        <div class="lil-carrito__linea lil-carrito__linea--total">
+          <span>Total</span>
+          <span data-lil-total aria-live="polite">$0</span>
+        </div>
+
+        <button
+          type="button"
+          class="lil-btn lil-btn--primary lil-btn--block"
+          data-lil-finalizar>
+          <i class="bi bi-bag-check" aria-hidden="true"></i> Finalizar compra
+        </button>
+
+        <p class="lil-carrito__aviso">
+          Compra simulada · No se procesan pagos reales.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <div id="lil-footer"></div>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/services.js"></script>
+  <script src="../../js/components.js"></script>
+  <script src="carrito.js"></script>
+</body>
+</html>

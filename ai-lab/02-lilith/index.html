@@ -22,6 +22,7 @@
 
   <!-- Estilos globales -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 
@@ -108,17 +109,16 @@
       </div>
     </section>
 
-    <!-- 5.6 PERCHERO (contenedor reservado para Fase 6) -->
+    <!-- 5.6 PERCHERO INTERACTIVO -->
     <section class="lil-seccion lil-perchero" id="lil-perchero" aria-label="Perchero interactivo">
       <div class="lil-container">
         <div class="lil-seccion__head">
           <h2 class="lil-seccion__title">Perchero</h2>
           <p class="lil-seccion__hint">Arrastra y descubre las prendas colgadas.</p>
         </div>
-        <!-- Aquí se montará el perchero en la Fase 6 -->
-        <div data-lil-perchero-mount class="lil-placeholder" style="min-height: 220px; padding: 24px;">
-          Perchero interactivo — se habilita en la Fase 6.
-        </div>
+
+        <!-- El perchero completo se monta desde js/main.js -->
+        <div data-lil-perchero-mount></div>
       </div>
     </section>
 

@@ -453,8 +453,14 @@ function initLoginBtn(raiz) {
     if (sesion) {
       Services.cerrarSesion();
       lilToast('Sesión cerrada. ¡Hasta pronto!', 'ok');
+    
     } else {
-      window.location.href = LIL_URLS.LOGIN;
+      // Guardar la página actual para volver después de iniciar sesión
+      const actual = window.location.href;
+      const esLogin = actual.includes('/pages/login/');
+      window.location.href = esLogin
+        ? LIL_URLS.LOGIN
+        : LIL_URLS.LOGIN + '?redirect=' + encodeURIComponent(actual);
     }
   });
 }
@@ -501,7 +507,7 @@ function construirFooterHtml() {
               Lilith
             </h3>
             <p>
-              Esta es una página web que muestra el frontend y JavaScript simulado.
+              Esta es una página web que muestra frontend y backend simulado en JavaScript.
               Atentamente, santiagoencodigo.
             </p>
           </div>
