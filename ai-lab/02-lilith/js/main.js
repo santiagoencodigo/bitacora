@@ -1,27 +1,146 @@
 // ============================================================
-// LILITH STREETWEAR — js/main.js · Fase 6
+// LILITH STREETWEAR — js/main.js · R2 + R3 + R5
 // ------------------------------------------------------------
-// Lógica de la página de inicio:
-// 1. Hero: fallback si falta la imagen
-// 2. Carrusel de modelos con filtro por categoría
-// 3. Categorías dinámicas (iterables desde data.js)
-// 4. Tiendas físicas: frase rotativa + modal "Cómo llegar"
-// 5. Perchero interactivo: arrastre con inercia, balanceo,
-//    filtros por categoría, selección y detalle
-// 6. Arranque
+// 1. Hero con detección de versión panorámica y sin cortar cara
+// 2. Personajes como probador de looks (con recorte 3:4 exacto)
+// 3. Categorías dinámicas
+// 4. Tiendas físicas
+// 5. Perchero R5: todas las prendas, bucle infinito, auto-scroll
+//    pausable, contorno rojo en silueta y panel siempre lleno
+// 6. Modal de tallas compartido
 // ============================================================
 
 // ------------------------------------------------------------
-// 1. Hero: fallback si falta la imagen
+// Modal de tallas compartido (personajes, perchero)
+// ------------------------------------------------------------
+let _abrirModalTallasGlobal = null;
+
+function abrirModalTallas(items, titulo) {
+  if (typeof _abrirModalTallasGlobal === 'function') {
+    _abrirModalTallasGlobal(items, titulo);
+  }
+}
+
+function initModalTallas() {
+  const modalEl = document.getElementById('modal-look-tallas');
+  const modalTitulo = document.getElementById('modal-look-titulo');
+  const modalLista = document.getElementById('modal-look-lista');
+  const modalConfirmar = document.getElementById('modal-look-confirmar');
+  if (!modalEl || !modalLista) return;
+
+  let pendientes = [];
+  let seleccionTallas = [];
+
+  function obtenerInstancia() {
+    if (window.bootstrap && window.bootstrap.Modal) {
+      return window.bootstrap.Modal.getOrCreateInstance(modalEl);
+    }
+    return null;
+  }
+
+  function cerrar() {
+    const inst = obtenerInstancia();
+    if (inst) inst.hide();
+    else {
+      modalEl.classList.remove('show');
+      modalEl.style.display = 'none';
+    }
+  }
+
+  _abrirModalTallasGlobal = (items, titulo) => {
+    pendientes = items;
+    seleccionTallas = items.map(() => null);
+
+    if (modalTitulo) modalTitulo.textContent = titulo || 'Elige las tallas';
+    modalLista.innerHTML = '';
+
+    items.forEach((item, idx) => {
+      const prenda = item.prenda;
+      const box = document.createElement('div');
+      box.className = 'lil-look-modal-item';
+
+      const head = document.createElement('div');
+      head.className = 'lil-look-modal-item__head';
+      head.innerHTML = `
+        <span class="lil-look-modal-item__name">${prenda.nombre}</span>
+        <span class="lil-look-modal-item__price">${prenda.precioFormateado}</span>
+      `;
+
+      const contTallas = document.createElement('div');
+      contTallas.className = 'lil-tallas';
+
+      prenda.tallas.forEach((talla) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lil-talla-btn';
+        btn.textContent = talla;
+        btn.addEventListener('click', () => {
+          seleccionTallas[idx] = talla;
+          Array.from(contTallas.children).forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+        contTallas.appendChild(btn);
+      });
+
+      box.append(head, contTallas);
+      modalLista.appendChild(box);
+    });
+
+    const inst = obtenerInstancia();
+    if (inst) inst.show();
+    else {
+      modalEl.style.display = 'block';
+      modalEl.classList.add('show');
+      modalEl.style.backgroundColor = 'rgba(0,0,0,.65)';
+    }
+  };
+
+  if (modalConfirmar) {
+    modalConfirmar.addEventListener('click', () => {
+      if (seleccionTallas.some((t) => !t)) {
+        lilToast('Elige una talla para cada prenda.', 'warn');
+        return;
+      }
+
+      let agregadas = 0;
+      pendientes.forEach((item, idx) => {
+        const res = Services.agregarAlCarrito(item.prenda.id, seleccionTallas[idx], item.cantidad || 1);
+        if (res.ok) agregadas++;
+      });
+
+      if (agregadas === pendientes.length) {
+        lilToast(
+          pendientes.length === 1
+            ? `${pendientes[0].prenda.nombre} añadido al carrito.`
+            : 'Look completo añadido al carrito.',
+          'ok'
+        );
+        cerrar();
+      } else {
+        lilToast('Algunas prendas no se pudieron añadir.', 'warn');
+      }
+    });
+  }
+}
+
+// ------------------------------------------------------------
+// 1. Hero
 // ------------------------------------------------------------
 function initHero() {
+  const hero = document.querySelector('[data-lil-hero]');
   const img = document.querySelector('[data-lil-hero-img]');
-  if (!img) return;
+  const bg = document.querySelector('[data-lil-hero-bg]');
+  if (!hero || !img) return;
+
+  if (bg) {
+    bg.style.backgroundImage = `url("${rutaImg('hero/hero-lilith.webp')}")`;
+  }
 
   img.addEventListener('error', function manejarError() {
     img.removeEventListener('error', manejarError);
     const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#0A0A0A"/>
@@ -29,64 +148,48 @@ function initHero() {
             <stop offset="100%" stop-color="#1e0b2a"/>
           </linearGradient>
         </defs>
-        <rect width="1600" height="900" fill="url(#g)"/>
-        <circle cx="1180" cy="330" r="190" fill="none" stroke="#B3001B" stroke-width="3" opacity="0.55"/>
-        <circle cx="1180" cy="330" r="130" fill="#6B2D8C" opacity="0.25"/>
+        <rect width="900" height="1200" fill="url(#g)"/>
+        <circle cx="450" cy="420" r="160" fill="#6B2D8C" opacity="0.28"/>
+        <circle cx="450" cy="420" r="220" fill="none" stroke="#B3001B" stroke-width="3" opacity="0.55"/>
       </svg>`;
     img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }, { once: true });
+
+  // Detectar hero-lilith-ancho.webp
+  const sonda = new Image();
+  sonda.onload = () => hero.classList.add('has-ancho');
+  sonda.onerror = () => hero.classList.remove('has-ancho');
+  sonda.src = rutaImg('hero/hero-lilith-ancho.webp');
 }
 
 // ------------------------------------------------------------
-// 2. Carrusel de modelos
+// 2. Personajes: probador de looks
 // ------------------------------------------------------------
 function initCarruselModelos() {
   const track = document.querySelector('[data-lil-modelos-track]');
-  const dotsCont = document.querySelector('[data-lil-modelos-dots]');
-  const btnPrev = document.querySelector('[data-lil-modelos-prev]');
-  const btnNext = document.querySelector('[data-lil-modelos-next]');
+  const thumbsCont = document.querySelector('[data-lil-modelos-thumbs]');
   const select = document.querySelector('[data-lil-filtro-modelos]');
   const viewport = document.querySelector('[data-lil-modelos-viewport]');
   if (!track) return;
 
   let slides = [];
+  let modelosActuales = [];
   let actual = 0;
-  let modeloActualId = null;
 
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function renderDots() {
-    if (!dotsCont) return;
-    dotsCont.innerHTML = '';
-    slides.forEach((_, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'lil-modelos__dot' + (i === actual ? ' is-active' : '');
-      b.setAttribute('aria-label', `Ir al modelo ${i + 1}`);
-      b.addEventListener('click', () => irA(i));
-      dotsCont.appendChild(b);
-    });
-  }
-
-  function actualizarPosicion() {
-    const ancho = viewport ? viewport.clientWidth : track.clientWidth;
-    track.style.transform = `translateX(-${actual * ancho}px)`;
-    if (dotsCont) {
-      Array.from(dotsCont.children).forEach((d, i) => {
-        d.classList.toggle('is-active', i === actual);
-      });
-    }
-  }
-
-  function irA(indice) {
-    if (!slides.length) return;
-    actual = (indice + slides.length) % slides.length;
-    actualizarPosicion();
+  function fraseCorta(descripcion) {
+    const limpia = String(descripcion || '').trim();
+    if (!limpia) return '';
+    return limpia.split('.')[0].trim() + '.';
   }
 
   function crearSlide(modelo, categoriaFiltro) {
     const slide = document.createElement('article');
     slide.className = 'lil-modelo-slide';
+
+    const stage = document.createElement('div');
+    stage.className = 'lil-modelo-slide__stage';
 
     const media = document.createElement('div');
     media.className = 'lil-modelo-slide__media';
@@ -98,6 +201,22 @@ function initCarruselModelos() {
     aplicarFallbackImagen(img, 'modelo');
     media.appendChild(img);
 
+    const btnPrev = document.createElement('button');
+    btnPrev.type = 'button';
+    btnPrev.className = 'lil-modelo-slide__arrow lil-modelo-slide__arrow--prev';
+    btnPrev.setAttribute('aria-label', 'Personaje anterior');
+    btnPrev.innerHTML = '<i class="bi bi-chevron-left" aria-hidden="true"></i>';
+    btnPrev.addEventListener('click', () => irA(actual - 1));
+
+    const btnNext = document.createElement('button');
+    btnNext.type = 'button';
+    btnNext.className = 'lil-modelo-slide__arrow lil-modelo-slide__arrow--next';
+    btnNext.setAttribute('aria-label', 'Siguiente personaje');
+    btnNext.innerHTML = '<i class="bi bi-chevron-right" aria-hidden="true"></i>';
+    btnNext.addEventListener('click', () => irA(actual + 1));
+
+    stage.append(media, btnPrev, btnNext);
+
     const info = document.createElement('div');
     info.className = 'lil-modelo-slide__info';
 
@@ -105,80 +224,166 @@ function initCarruselModelos() {
     name.className = 'lil-modelo-slide__name';
     name.textContent = modelo.nombre;
 
-    const desc = document.createElement('p');
-    desc.className = 'lil-modelo-slide__desc';
-    desc.textContent = modelo.descripcion;
+    const frase = document.createElement('p');
+    frase.className = 'lil-modelo-slide__frase';
+    frase.textContent = fraseCorta(modelo.descripcion);
 
-    info.append(name, desc);
+    info.append(name, frase);
 
     const prendas = Services.getProductosPorModelo(modelo.id)
       .filter((p) => categoriaFiltro === 'todo' || p.categoria === categoriaFiltro);
 
     if (prendas.length) {
-      const contTags = document.createElement('div');
-      contTags.className = 'lil-modelo-slide__prendas';
+      const lista = document.createElement('div');
+      lista.className = 'lil-look-list';
+      let total = 0;
 
-      prendas.slice(0, 3).forEach((p) => {
-        const a = document.createElement('a');
-        a.className = 'lil-modelo-slide__tag';
-        a.href = `${LIL_URLS.PRODUCTO}?id=${encodeURIComponent(p.id)}`;
-        a.innerHTML = `
-          <i class="bi bi-tag" aria-hidden="true"></i>
-          <span>${p.nombre} · ${p.precioFormateado}</span>
+      prendas.forEach((p) => {
+        total += p.precio;
+
+        const item = document.createElement('div');
+        item.className = 'lil-look-item';
+
+        const thumb = document.createElement('a');
+        thumb.className = 'lil-look-item__thumb';
+        thumb.href = `${LIL_URLS.PRODUCTO}?id=${encodeURIComponent(p.id)}`;
+        thumb.setAttribute('aria-label', `Ver ${p.nombre}`);
+
+        const tImg = document.createElement('img');
+        tImg.src = rutaImg(p.imagenPrenda);
+        tImg.alt = p.nombre;
+        tImg.loading = 'lazy';
+        aplicarFallbackImagen(tImg, 'prenda', p.categoria);
+        thumb.appendChild(tImg);
+
+        const meta = document.createElement('div');
+        meta.className = 'lil-look-item__info';
+        meta.innerHTML = `
+          <a class="lil-look-item__name" href="${LIL_URLS.PRODUCTO}?id=${encodeURIComponent(p.id)}">${p.nombre}</a>
+          <span class="lil-look-item__price">${p.precioFormateado}</span>
         `;
-        contTags.appendChild(a);
+
+        const btnAdd = document.createElement('button');
+        btnAdd.type = 'button';
+        btnAdd.className = 'lil-look-item__add';
+        btnAdd.setAttribute('aria-label', `Agregar ${p.nombre} al carrito`);
+        btnAdd.innerHTML = '<i class="bi bi-bag-plus" aria-hidden="true"></i>';
+        btnAdd.addEventListener('click', () => {
+          abrirModalTallas([{ prenda: p, cantidad: 1 }], `Talla · ${p.nombre}`);
+        });
+
+        item.append(thumb, meta, btnAdd);
+        lista.appendChild(item);
       });
 
-      info.appendChild(contTags);
+      info.appendChild(lista);
+
+      const acciones = document.createElement('div');
+      acciones.className = 'lil-look-actions';
+
+      const totalBox = document.createElement('div');
+      totalBox.className = 'lil-look-total';
+      totalBox.innerHTML = `
+        <span class="lil-look-total__label">Total del look</span>
+        <span class="lil-look-total__value">${formatearPrecio(total)}</span>
+      `;
+
+      const btnLook = document.createElement('button');
+      btnLook.type = 'button';
+      btnLook.className = 'lil-btn lil-btn--primary lil-btn--sm';
+      btnLook.innerHTML = '<i class="bi bi-bag-plus" aria-hidden="true"></i> Agregar look completo';
+      btnLook.addEventListener('click', () => {
+        abrirModalTallas(
+          prendas.map((p) => ({ prenda: p, cantidad: 1 })),
+          `Tallas del look · ${modelo.nombre}`
+        );
+      });
+
+      acciones.append(totalBox, btnLook);
+      info.appendChild(acciones);
     }
 
-    slide.append(media, info);
+    slide.append(stage, info);
     return slide;
   }
 
+  function actualizarPosicion() {
+    const ancho = viewport ? viewport.clientWidth : track.clientWidth;
+    track.style.transform = `translateX(-${actual * ancho}px)`;
+    if (thumbsCont) {
+      Array.from(thumbsCont.children).forEach((th, i) => {
+        const activo = i === actual;
+        th.classList.toggle('is-active', activo);
+        th.setAttribute('aria-selected', activo ? 'true' : 'false');
+      });
+    }
+  }
+
+  function irA(indice) {
+    if (!slides.length) return;
+    actual = (indice + slides.length) % slides.length;
+    actualizarPosicion();
+  }
+
+  function renderThumbs() {
+    if (!thumbsCont) return;
+    thumbsCont.innerHTML = '';
+    modelosActuales.forEach((modelo, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lil-modelo-thumb' + (i === actual ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', i === actual ? 'true' : 'false');
+
+      const face = document.createElement('span');
+      face.className = 'lil-modelo-thumb__face';
+      const img = document.createElement('img');
+      img.src = rutaImg(modelo.imagen);
+      img.alt = '';
+      img.loading = 'lazy';
+      aplicarFallbackImagen(img, 'modelo');
+      face.appendChild(img);
+
+      const nombre = document.createElement('span');
+      nombre.className = 'lil-modelo-thumb__name';
+      nombre.textContent = modelo.nombre;
+
+      btn.append(face, nombre);
+      btn.addEventListener('click', () => irA(i));
+      thumbsCont.appendChild(btn);
+    });
+  }
+
   function render(categoria) {
-    const modelos = Services.getModelosPorCategoria(categoria);
+    modelosActuales = Services.getModelosPorCategoria(categoria);
     track.innerHTML = '';
     slides = [];
     actual = 0;
 
-    if (!modelos.length) {
-      const vacio = document.createElement('div');
-      vacio.className = 'lil-modelo-slide';
-      vacio.innerHTML = `
-        <div class="lil-modelo-slide__info">
-          <h3 class="lil-modelo-slide__name">Sin modelos</h3>
-          <p class="lil-modelo-slide__desc">
-            Todavía no hay personajes con prendas en esta categoría.
-          </p>
+    if (!modelosActuales.length) {
+      track.innerHTML = `
+        <div class="lil-modelo-slide">
+          <div class="lil-modelo-slide__info">
+            <h3 class="lil-modelo-slide__name">Sin personajes</h3>
+            <p class="lil-modelo-slide__frase">Todavía no hay personajes con prendas en esta categoría.</p>
+          </div>
         </div>`;
-      track.appendChild(vacio);
-      if (dotsCont) dotsCont.innerHTML = '';
-      actualizarPosicion();
+      if (thumbsCont) thumbsCont.innerHTML = '';
       return;
     }
 
-    modelos.forEach((m) => {
+    modelosActuales.forEach((m) => {
       const s = crearSlide(m, categoria);
       slides.push(s);
       track.appendChild(s);
     });
 
-    if (modelos.length && !modeloActualId) {
-      modeloActualId = modelos[0].id;
-    }
-
-    renderDots();
+    renderThumbs();
     actualizarPosicion();
   }
 
-  if (btnPrev) btnPrev.addEventListener('click', () => irA(actual - 1));
-  if (btnNext) btnNext.addEventListener('click', () => irA(actual + 1));
-
   if (select) {
-    select.addEventListener('change', () => {
-      render(select.value);
-    });
+    select.addEventListener('change', () => render(select.value));
   }
 
   if (viewport) {
@@ -200,14 +405,17 @@ function initCarruselModelos() {
       const delta = xUltimo - xInicio;
       xInicio = null;
       xUltimo = null;
-      if (Math.abs(delta) > 40) {
-        irA(delta < 0 ? actual + 1 : actual - 1);
-      }
+      if (Math.abs(delta) > 40) irA(delta < 0 ? actual + 1 : actual - 1);
     });
 
     viewport.addEventListener('pointercancel', () => {
       xInicio = null;
       xUltimo = null;
+    });
+
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); irA(actual - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); irA(actual + 1); }
     });
   }
 
@@ -217,10 +425,7 @@ function initCarruselModelos() {
     resizeTimer = setTimeout(actualizarPosicion, 120);
   });
 
-  if (reducido) {
-    track.style.transition = 'none';
-  }
-
+  if (reducido) track.style.transition = 'none';
   render(select ? select.value : 'todo');
 }
 
@@ -271,7 +476,7 @@ function initCategorias() {
 }
 
 // ------------------------------------------------------------
-// 4. Tiendas físicas: frase rotativa + modal "Cómo llegar"
+// 4. Tiendas físicas
 // ------------------------------------------------------------
 function initTiendas() {
   const el = document.querySelector('[data-lil-frase-rotativa]');
@@ -284,7 +489,6 @@ function initTiendas() {
       'Ven y encuentra tu silueta en Lilith.',
     ];
     let idx = 0;
-
     setInterval(() => {
       el.classList.add('is-cambiando');
       setTimeout(() => {
@@ -295,8 +499,7 @@ function initTiendas() {
     }, 4200);
   }
 
-  const botones = document.querySelectorAll('[data-lil-como-llegar]');
-  botones.forEach((btn) => {
+  document.querySelectorAll('[data-lil-como-llegar]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sede = btn.getAttribute('data-lil-como-llegar') || 'Lilith';
       lilModal({
@@ -314,24 +517,28 @@ function initTiendas() {
 }
 
 // ------------------------------------------------------------
-// 5. Perchero interactivo
+// 5. Perchero interactivo (R5 · pulido)
 // ------------------------------------------------------------
 const PERCHERO_FILTROS = [
-  { id: 'todo',     etiqueta: 'Todo' },
-  { id: 'shorts',   etiqueta: 'Shorts' },
+  { id: 'todo',      etiqueta: 'Todo' },
+  { id: 'shorts',    etiqueta: 'Shorts' },
   { id: 'camisetas', etiqueta: 'Camisetas' },
-  { id: 'jeans',    etiqueta: 'Pantalones' },
-  { id: 'hoodies',  etiqueta: 'Hoodies' },
+  { id: 'jeans',     etiqueta: 'Pantalones' },
+  { id: 'hoodies',   etiqueta: 'Hoodies' },
 ];
 
 const percheroEstado = {
   categoria: 'todo',
   seleccionada: null,
+  prendasBase: [],
+  prendasSet: 0,
+  copias: 1,
   posX: 0,
-  minX: 0,
-  maxX: 0,
+  setAncho: 1,
   velocidad: 0,
   balanceo: 0,
+  pausado: false,
+  pausaHasta: 0,
   drag: {
     activo: false,
     pointerId: null,
@@ -354,17 +561,9 @@ function limitar(valor, min, max) {
   return Math.min(max, Math.max(min, valor));
 }
 
-function crearGanchoSvg() {
-  const plantilla = document.createElement('template');
-  plantilla.innerHTML = `
-    <svg class="lil-garment__hanger" viewBox="0 0 32 28" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true">
-      <path d="M16 27 V15"/>
-      <path d="M16 15 C16 10 21 9 21 5 C21 2.2 19 1 16 1 C13.6 1 12 2.4 12 4.4"/>
-      <path d="M7 21 L16 15 L25 21" opacity="0.45"/>
-    </svg>`;
-  return plantilla.content.firstElementChild;
+function pausarPerchero(ms = 2500) {
+  percheroEstado.pausaHasta = performance.now() + ms;
+  iniciarLoopPerchero();
 }
 
 function crearPrendaPerchero(prenda, indice) {
@@ -372,25 +571,21 @@ function crearPrendaPerchero(prenda, indice) {
   boton.type = 'button';
   boton.className = 'lil-garment';
   boton.dataset.id = prenda.id;
-  boton.setAttribute('aria-label', `Ver detalle de ${prenda.nombre}`);
+  boton.setAttribute('aria-label', `Seleccionar ${prenda.nombre}`);
   boton.setAttribute('aria-pressed', 'false');
 
-  // Ligera variación de balanceo por prenda
-  const factor = (0.82 + (indice % 5) * 0.09).toFixed(2);
+  const factor = (0.85 + (indice % 5) * 0.08).toFixed(2);
   boton.style.setProperty('--k', factor);
-
-  boton.appendChild(crearGanchoSvg());
 
   const media = document.createElement('div');
   media.className = 'lil-garment__media';
 
   const img = document.createElement('img');
   img.src = rutaImg(prenda.imagenPerchero);
-  img.alt = `${prenda.nombre} colgada en el perchero`;
+  img.alt = `${prenda.nombre} en el perchero`;
   img.loading = 'lazy';
   img.draggable = false;
 
-  // Fallback en cadena: perchero → prenda → placeholder SVG
   img.addEventListener('error', function primerError() {
     img.removeEventListener('error', primerError);
     media.classList.add('is-fallback');
@@ -411,7 +606,15 @@ function crearPrendaPerchero(prenda, indice) {
 
   boton.addEventListener('click', () => {
     if (percheroEstado.justDragged) return;
-    seleccionarPrendaPerchero(prenda, boton);
+    seleccionarPrendaPerchero(prenda);
+  });
+
+  boton.addEventListener('pointerenter', () => {
+    if (!percheroEstado.drag.activo) pausarPerchero(1200);
+  });
+
+  boton.addEventListener('focus', () => {
+    pausarPerchero(3000);
   });
 
   return boton;
@@ -421,83 +624,148 @@ function actualizarDetallePerchero(prenda) {
   const detail = percheroEstado.refs.detail;
   if (!detail) return;
 
-  detail.innerHTML = '';
-
   if (!prenda) {
     detail.classList.remove('is-active');
-    const hint = document.createElement('span');
-    hint.className = 'lil-rack__detail-hint';
-    hint.textContent = 'Toca una prenda colgada para ver su nombre, precio y abrir su ficha.';
-    detail.appendChild(hint);
+    detail.innerHTML = '<span class="lil-rack__detail-hint">Toca una prenda colgada para ver su detalle.</span>';
     return;
   }
 
   detail.classList.add('is-active');
 
+  const thumb = document.createElement('div');
+  thumb.className = 'lil-rack__detail-thumb';
+
+  const img = document.createElement('img');
+  img.src = rutaImg(prenda.imagenPerchero);
+  img.alt = prenda.nombre;
+  img.addEventListener('error', function err1() {
+    img.removeEventListener('error', err1);
+    img.src = rutaImg(prenda.imagenPrenda);
+    img.addEventListener('error', function err2() {
+      img.removeEventListener('error', err2);
+      img.src = crearPlaceholderPrenda(prenda.categoria);
+    }, { once: true });
+  }, { once: true });
+  thumb.appendChild(img);
+
   const info = document.createElement('div');
   info.className = 'lil-rack__detail-info';
+  info.innerHTML = `
+    <span class="lil-rack__detail-cat">${prenda.etiquetaCategoria}</span>
+    <span class="lil-rack__detail-name" title="${prenda.nombre}">${prenda.nombre}</span>
+    <span class="lil-rack__detail-price">${prenda.precioFormateado}</span>
+  `;
 
-  const nombre = document.createElement('span');
-  nombre.className = 'lil-rack__detail-name';
-  nombre.textContent = prenda.nombre;
-
-  const precio = document.createElement('span');
-  precio.className = 'lil-rack__detail-price';
-  precio.textContent = prenda.precioFormateado;
-
-  info.append(nombre, precio);
+  const acciones = document.createElement('div');
+  acciones.className = 'lil-rack__detail-actions';
 
   const enlace = document.createElement('a');
-  enlace.className = 'lil-btn lil-btn--primary lil-btn--sm';
+  enlace.className = 'lil-btn lil-btn--ghost lil-btn--sm';
   enlace.href = `${LIL_URLS.PRODUCTO}?id=${encodeURIComponent(prenda.id)}`;
   enlace.innerHTML = '<i class="bi bi-arrow-up-right" aria-hidden="true"></i> Ver prenda';
 
-  detail.append(info, enlace);
+  const btnAdd = document.createElement('button');
+  btnAdd.type = 'button';
+  btnAdd.className = 'lil-btn lil-btn--primary lil-btn--sm';
+  btnAdd.innerHTML = '<i class="bi bi-bag-plus" aria-hidden="true"></i> Agregar';
+  btnAdd.addEventListener('click', () => {
+    abrirModalTallas([{ prenda, cantidad: 1 }], `Talla · ${prenda.nombre}`);
+  });
+
+  acciones.append(enlace, btnAdd);
+
+  detail.innerHTML = '';
+  detail.append(thumb, info, acciones);
 }
 
-function seleccionarPrendaPerchero(prenda, boton) {
+function seleccionarPrendaPerchero(prenda) {
   percheroEstado.seleccionada = prenda;
-  percheroEstado.elementos.forEach((el) => {
-    const activo = el === boton;
-    el.classList.toggle('is-selected', activo);
-    el.setAttribute('aria-pressed', activo ? 'true' : 'false');
-  });
+  pausarPerchero(3000);
+
+  const { track } = percheroEstado.refs;
+  if (track) {
+    // Marca todas las copias de la prenda (bucle infinito)
+    track.querySelectorAll('.lil-garment').forEach((el) => {
+      const activo = el.dataset.id === prenda.id;
+      el.classList.toggle('is-selected', activo);
+      el.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    });
+  }
+
   actualizarDetallePerchero(prenda);
 }
 
-function medirLimitesPerchero() {
-  const { rack, track } = percheroEstado.refs;
-  if (!rack || !track) return;
-  const anchoVisible = rack.clientWidth;
-  const anchoContenido = track.scrollWidth;
-  percheroEstado.minX = Math.min(0, anchoVisible - anchoContenido);
-  percheroEstado.maxX = 0;
+function alinearRiel() {
+  const { rack, rail, track } = percheroEstado.refs;
+  if (!rack || !rail || !track) return;
+
+  const img = track.querySelector('.lil-garment__media img');
+  if (!img) return;
+
+  const posicionar = () => {
+    const rackRect = rack.getBoundingClientRect();
+    const imgRect = img.getBoundingClientRect();
+    // Los PNG del perchero tienen 12 px transparentes arriba (pad del script)
+    const offsetGancho = 12;
+    const top = (imgRect.top - rackRect.top) + offsetGancho - 2.5;
+    rail.style.top = Math.max(6, Math.round(top)) + 'px';
+  };
+
+  if (img.complete && img.naturalWidth > 0) posicionar();
+  else img.addEventListener('load', posicionar, { once: true });
+  posicionar();
+}
+
+function asegurarCopias() {
+  const { track, rack } = percheroEstado.refs;
+  const prendas = percheroEstado.prendasBase;
+  if (!track || !rack || !prendas.length) return;
+
+  const rackAncho = rack.clientWidth || 1000;
+  const setAncho = percheroEstado.setAncho || 1;
+  const necesarias = Math.max(2, Math.ceil((rackAncho + setAncho) / setAncho));
+
+  let setsActuales = Math.max(1, Math.round(track.children.length / prendas.length));
+
+  while (setsActuales < necesarias) {
+    prendas.forEach((prenda, i) => {
+      const el = crearPrendaPerchero(prenda, i);
+      track.appendChild(el);
+    });
+    setsActuales++;
+  }
+
+  percheroEstado.copias = setsActuales;
+}
+
+function medirPerchero() {
+  const { track } = percheroEstado.refs;
+  if (!track) return;
+
+  const n = percheroEstado.prendasSet || 0;
+  if (n > 0 && track.children.length > n) {
+    const medido = track.children[n].offsetLeft - track.children[0].offsetLeft;
+    if (medido > 10) percheroEstado.setAncho = medido;
+  }
+
+  asegurarCopias();
+  alinearRiel();
 }
 
 function aplicarPosicionPerchero() {
   const { track } = percheroEstado.refs;
   if (!track) return;
+
+  const setAncho = percheroEstado.setAncho || 1;
+  if (percheroEstado.posX <= -setAncho) percheroEstado.posX += setAncho;
+  if (percheroEstado.posX > 0) percheroEstado.posX -= setAncho;
+
   track.style.transform = `translate3d(${percheroEstado.posX}px, 0, 0)`;
   track.style.setProperty('--swing', percheroEstado.balanceo.toFixed(2));
 }
 
-function posicionConRebote(nueva) {
-  const { minX, maxX } = percheroEstado;
-  if (nueva > maxX) return maxX + (nueva - maxX) * 0.25;
-  if (nueva < minX) return minX + (nueva - minX) * 0.25;
-  return nueva;
-}
-
 function iniciarLoopPerchero() {
   if (percheroEstado.rafId) return;
-
-  if (movimientoReducido()) {
-    percheroEstado.posX = limitar(percheroEstado.posX, percheroEstado.minX, percheroEstado.maxX);
-    percheroEstado.velocidad = 0;
-    percheroEstado.balanceo = 0;
-    aplicarPosicionPerchero();
-    return;
-  }
 
   let ultimoTiempo = performance.now();
 
@@ -506,39 +774,29 @@ function iniciarLoopPerchero() {
     ultimoTiempo = ahora;
     const factorTiempo = dt / 16.67;
 
+    const ahoraMs = performance.now();
+    const enPausa = percheroEstado.pausado || ahoraMs < percheroEstado.pausaHasta;
+    const reducido = movimientoReducido();
+
     let activo = false;
 
-    // Inercia horizontal
-    if (!percheroEstado.drag.activo && Math.abs(percheroEstado.velocidad) > 0.04) {
-      percheroEstado.posX += percheroEstado.velocidad * factorTiempo;
-      percheroEstado.velocidad *= Math.pow(0.93, factorTiempo);
-
-      if (percheroEstado.posX > percheroEstado.maxX) {
-        percheroEstado.posX = percheroEstado.maxX;
-        percheroEstado.velocidad *= -0.3;
-      } else if (percheroEstado.posX < percheroEstado.minX) {
-        percheroEstado.posX = percheroEstado.minX;
-        percheroEstado.velocidad *= -0.3;
-      }
-
-      if (Math.abs(percheroEstado.velocidad) < 0.05) {
-        percheroEstado.velocidad = 0;
-      }
+    if (!percheroEstado.drag.activo && !enPausa && !reducido) {
+      percheroEstado.posX -= 0.55 * factorTiempo;
       activo = true;
     }
 
-    // Balanceo con muelle amortiguado
-    if (percheroEstado.drag.activo) {
-      activo = activo || Math.abs(percheroEstado.balanceo) > 0.05;
-    } else {
-      const objetivo = limitar(percheroEstado.velocidad * 1.4, -7, 7);
-      percheroEstado.balanceo += (objetivo - percheroEstado.balanceo) * 0.16;
+    if (!percheroEstado.drag.activo && Math.abs(percheroEstado.velocidad) > 0.04) {
+      percheroEstado.posX += percheroEstado.velocidad * factorTiempo;
+      percheroEstado.velocidad *= Math.pow(0.93, factorTiempo);
+      if (Math.abs(percheroEstado.velocidad) < 0.05) percheroEstado.velocidad = 0;
+      activo = true;
+    }
 
-      if (Math.abs(percheroEstado.balanceo) < 0.05) {
-        percheroEstado.balanceo = 0;
-      } else {
-        activo = true;
-      }
+    if (!reducido && !percheroEstado.drag.activo) {
+      const objetivo = limitar(percheroEstado.velocidad * 1.3, -6.5, 6.5);
+      percheroEstado.balanceo += (objetivo - percheroEstado.balanceo) * 0.14;
+      if (Math.abs(percheroEstado.balanceo) < 0.05) percheroEstado.balanceo = 0;
+      else activo = true;
     }
 
     aplicarPosicionPerchero();
@@ -547,10 +805,11 @@ function iniciarLoopPerchero() {
       percheroEstado.rafId = requestAnimationFrame(paso);
     } else {
       percheroEstado.rafId = null;
-      percheroEstado.velocidad = 0;
-      percheroEstado.balanceo = 0;
-      percheroEstado.posX = limitar(percheroEstado.posX, percheroEstado.minX, percheroEstado.maxX);
-      aplicarPosicionPerchero();
+      setTimeout(() => {
+        if (!percheroEstado.rafId) {
+          percheroEstado.rafId = requestAnimationFrame(paso);
+        }
+      }, 180);
     }
   }
 
@@ -558,61 +817,84 @@ function iniciarLoopPerchero() {
 }
 
 function desplazarPerchero(direccion) {
-  medirLimitesPerchero();
-  const paso = 168;
-  percheroEstado.posX = limitar(
-    percheroEstado.posX - direccion * paso,
-    percheroEstado.minX,
-    percheroEstado.maxX
-  );
-  percheroEstado.velocidad = -direccion * 9;
+  pausarPerchero(3500);
+
+  const lista = percheroEstado.prendasBase;
+  if (lista.length) {
+    const actualIdx = lista.findIndex(
+      (p) => percheroEstado.seleccionada && p.id === percheroEstado.seleccionada.id
+    );
+    const nextIdx = (actualIdx + direccion + lista.length) % lista.length;
+    seleccionarPrendaPerchero(lista[nextIdx]);
+  }
+
+  percheroEstado.posX -= direccion * 190;
+  percheroEstado.velocidad = -direccion * 7;
   percheroEstado.balanceo = direccion * 4;
   aplicarPosicionPerchero();
   iniciarLoopPerchero();
 }
 
 function renderPerchero() {
-  const { track } = percheroEstado.refs;
+  const { track, detail } = percheroEstado.refs;
   if (!track) return;
 
-  let seleccion = Services.getRackSelection(percheroEstado.categoria, 8);
-  if (percheroEstado.categoria !== 'todo') {
-    seleccion = seleccion.filter((p) => p.categoria === percheroEstado.categoria);
-  }
+  track.classList.add('is-swapping');
 
-  track.innerHTML = '';
-  percheroEstado.elementos = [];
-  percheroEstado.seleccionada = null;
-  percheroEstado.posX = 0;
-  percheroEstado.velocidad = 0;
-  percheroEstado.balanceo = 0;
+  setTimeout(() => {
+    const prendas = Services.getProductos({ categoria: percheroEstado.categoria });
+    percheroEstado.prendasBase = prendas;
+    percheroEstado.prendasSet = prendas.length;
+    percheroEstado.elementos = [];
+    track.innerHTML = '';
 
-  if (!seleccion.length) {
-    const vacio = document.createElement('div');
-    vacio.className = 'lil-rack__empty';
-    vacio.textContent = 'Aún no hay prendas en esta categoría.';
-    track.appendChild(vacio);
-    actualizarDetallePerchero(null);
-    aplicarPosicionPerchero();
-    return;
-  }
+    if (!prendas.length) {
+      track.innerHTML = '<div class="lil-rack__empty">Aún no hay prendas en esta categoría.</div>';
+      if (detail) {
+        detail.classList.remove('is-active');
+        detail.innerHTML = '<span class="lil-rack__detail-hint">Sin prendas disponibles.</span>';
+      }
+      track.classList.remove('is-swapping');
+      return;
+    }
 
-  seleccion.forEach((prenda, i) => {
-    const el = crearPrendaPerchero(prenda, i);
-    track.appendChild(el);
-    percheroEstado.elementos.push(el);
-  });
+    // Primer set
+    prendas.forEach((prenda, i) => {
+      const el = crearPrendaPerchero(prenda, i);
+      track.appendChild(el);
+      percheroEstado.elementos.push(el);
+    });
 
-  actualizarDetallePerchero(null);
+    // Medir ancho del set con un clon temporal
+    const primero = track.firstElementChild;
+    let setAncho = primero ? primero.offsetWidth : 176;
 
-  requestAnimationFrame(() => {
-    medirLimitesPerchero();
-    aplicarPosicionPerchero();
-  });
+    if (prendas.length > 1) {
+      const clon = crearPrendaPerchero(prendas[0], 0);
+      track.appendChild(clon);
+      setAncho = clon.offsetLeft - primero.offsetLeft;
+      clon.remove();
+    }
+
+    percheroEstado.setAncho = Math.max(1, setAncho);
+    percheroEstado.posX = 0;
+    percheroEstado.velocidad = 0;
+    percheroEstado.balanceo = 0;
+
+    asegurarCopias();
+
+    requestAnimationFrame(() => {
+      medirPerchero();
+      aplicarPosicionPerchero();
+      seleccionarPrendaPerchero(prendas[0]);
+      track.classList.remove('is-swapping');
+      iniciarLoopPerchero();
+    });
+  }, 170);
 }
 
-function enlazarFisicaPerchero(rack, track) {
-  if (!rack || !track) return;
+function enlazarFisicaPerchero(rack) {
+  if (!rack) return;
 
   rack.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -625,6 +907,7 @@ function enlazarFisicaPerchero(rack, track) {
     percheroEstado.drag.movido = false;
     percheroEstado.velocidad = 0;
     rack.classList.add('is-dragging');
+    pausarPerchero(3000);
   });
 
   window.addEventListener('pointermove', (e) => {
@@ -641,11 +924,11 @@ function enlazarFisicaPerchero(rack, track) {
     const dx = e.clientX - percheroEstado.drag.ultimoX;
     percheroEstado.drag.ultimoX = e.clientX;
 
-    percheroEstado.posX = posicionConRebote(nueva);
-    percheroEstado.velocidad = limitar(dx, -28, 28);
+    percheroEstado.posX = nueva;
+    percheroEstado.velocidad = limitar(dx, -26, 26);
 
     if (!movimientoReducido()) {
-      percheroEstado.balanceo = limitar(dx * 0.7, -8, 8);
+      percheroEstado.balanceo = limitar(dx * 0.65, -7.5, 7.5);
     }
 
     aplicarPosicionPerchero();
@@ -662,16 +945,9 @@ function enlazarFisicaPerchero(rack, track) {
 
     if (movido) {
       percheroEstado.justDragged = true;
-      setTimeout(() => { percheroEstado.justDragged = false; }, 80);
-
-      if (!movimientoReducido()) {
-        iniciarLoopPerchero();
-      } else {
-        percheroEstado.velocidad = 0;
-        percheroEstado.balanceo = 0;
-        percheroEstado.posX = limitar(percheroEstado.posX, percheroEstado.minX, percheroEstado.maxX);
-        aplicarPosicionPerchero();
-      }
+      setTimeout(() => { percheroEstado.justDragged = false; }, 90);
+      pausarPerchero(2500);
+      iniciarLoopPerchero();
     } else {
       percheroEstado.velocidad = 0;
       percheroEstado.balanceo = 0;
@@ -685,21 +961,22 @@ function enlazarFisicaPerchero(rack, track) {
   rack.addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault();
-
-    medirLimitesPerchero();
-    percheroEstado.posX = limitar(
-      percheroEstado.posX - e.deltaX,
-      percheroEstado.minX,
-      percheroEstado.maxX
-    );
-    percheroEstado.velocidad = limitar(-e.deltaX * 0.4, -20, 20);
-
-    if (!movimientoReducido()) {
-      iniciarLoopPerchero();
-    } else {
-      aplicarPosicionPerchero();
-    }
+    percheroEstado.posX -= e.deltaX;
+    percheroEstado.velocidad = limitar(-e.deltaX * 0.35, -18, 18);
+    pausarPerchero(2000);
+    aplicarPosicionPerchero();
+    iniciarLoopPerchero();
   }, { passive: false });
+
+  rack.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      desplazarPerchero(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      desplazarPerchero(1);
+    }
+  });
 }
 
 function initPerchero() {
@@ -711,33 +988,34 @@ function initPerchero() {
       <div class="lil-perchero__toolbar">
         <div class="lil-perchero__chips" data-lil-perchero-chips></div>
         <div class="lil-perchero__actions">
-          <button type="button" class="lil-rack__nav" data-lil-rack-prev aria-label="Desplazar perchero a la izquierda">
+          <button type="button" class="lil-rack__nav" data-lil-rack-prev aria-label="Prenda anterior">
             <i class="bi bi-chevron-left" aria-hidden="true"></i>
           </button>
-          <button type="button" class="lil-rack__nav" data-lil-rack-next aria-label="Desplazar perchero a la derecha">
+          <button type="button" class="lil-rack__nav" data-lil-rack-next aria-label="Siguiente prenda">
             <i class="bi bi-chevron-right" aria-hidden="true"></i>
           </button>
         </div>
       </div>
 
-      <p class="lil-perchero__hint">Arrastra el perchero · Toca una prenda para ver su detalle</p>
+      <p class="lil-perchero__hint">Arrastra el perchero · Pasa el cursor o toca una prenda para seleccionarla</p>
 
       <div class="lil-rack" data-lil-rack>
-        <div class="lil-rack__rail" aria-hidden="true"></div>
+        <div class="lil-rack__rail" data-lil-rack-rail aria-hidden="true"></div>
         <div class="lil-rack__track" data-lil-rack-track></div>
       </div>
 
-      <div class="lil-rack__detail" data-lil-rack-detail></div>
+      <div class="lil-rack__detail" data-lil-rack-detail aria-live="polite"></div>
     </div>`;
 
   const chipsCont = mount.querySelector('[data-lil-perchero-chips]');
   const rack = mount.querySelector('[data-lil-rack]');
+  const rail = mount.querySelector('[data-lil-rack-rail]');
   const track = mount.querySelector('[data-lil-rack-track]');
   const detail = mount.querySelector('[data-lil-rack-detail]');
   const btnPrev = mount.querySelector('[data-lil-rack-prev]');
   const btnNext = mount.querySelector('[data-lil-rack-next]');
 
-  percheroEstado.refs = { mount, chipsCont, rack, track, detail };
+  percheroEstado.refs = { mount, chipsCont, rack, rail, track, detail };
 
   PERCHERO_FILTROS.forEach((f) => {
     const chip = document.createElement('button');
@@ -766,20 +1044,44 @@ function initPerchero() {
   if (btnPrev) btnPrev.addEventListener('click', () => desplazarPerchero(-1));
   if (btnNext) btnNext.addEventListener('click', () => desplazarPerchero(1));
 
-  enlazarFisicaPerchero(rack, track);
+  rack.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') percheroEstado.pausado = true;
+  });
+
+  rack.addEventListener('pointerleave', () => {
+    percheroEstado.pausado = false;
+    percheroEstado.pausaHasta = 0;
+  });
+
+  rack.addEventListener('focusin', () => {
+    percheroEstado.pausado = true;
+  });
+
+  rack.addEventListener('focusout', (e) => {
+    if (!rack.contains(e.relatedTarget)) {
+      percheroEstado.pausado = false;
+      percheroEstado.pausaHasta = 0;
+    }
+  });
+
+  enlazarFisicaPerchero(rack);
   renderPerchero();
 
+  let resizeTimer = null;
   window.addEventListener('resize', () => {
-    medirLimitesPerchero();
-    percheroEstado.posX = limitar(percheroEstado.posX, percheroEstado.minX, percheroEstado.maxX);
-    aplicarPosicionPerchero();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      medirPerchero();
+      aplicarPosicionPerchero();
+    }, 120);
   });
 }
 
 // ------------------------------------------------------------
-// 6. Arranque de la página de inicio
+// 6. Arranque
 // ------------------------------------------------------------
 function initInicio() {
+  initModalTallas();
   initHero();
   initCarruselModelos();
   initCategorias();

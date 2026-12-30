@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lilith Streetwear · Bogotá</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Bootstrap 5 + Bootstrap Icons por CDN -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     rel="stylesheet">
@@ -13,48 +13,57 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     rel="stylesheet">
 
-  <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Grotesk:wght@300;400;500;700&display=swap"
     rel="stylesheet">
 
-  <!-- Estilos globales -->
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 
-  <!-- Base relativa para rutas de imágenes y enlaces (raíz) -->
   <script>window.LIL_BASE = '';</script>
 
-  <!-- Header fijo (topbar + navbar + buscador) montado por components.js -->
   <div id="lil-header"></div>
 
   <main>
-    <!-- 5.3 HERO -->
-    <section class="lil-hero" aria-label="Portada Lilith">
-      <div class="lil-hero__media">
-        <img
-          src="assets/img/hero/hero-lilith.webp"
-          alt="Modelo de Lilith Streetwear en una calle nocturna de Bogotá"
-          data-lil-hero-img>
+    <!-- 5.3 HERO (R2) -->
+    <section class="lil-hero" aria-label="Portada Lilith" data-lil-hero>
+      <div class="lil-hero__bg" aria-hidden="true" data-lil-hero-bg></div>
+
+      <div class="lil-hero__media" data-lil-hero-media>
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcset="assets/img/hero/hero-lilith-ancho.webp"
+            type="image/webp">
+          <img
+            src="assets/img/hero/hero-lilith.webp"
+            alt="Modelo de Lilith Streetwear en una calle nocturna de Bogotá"
+            data-lil-hero-img>
+        </picture>
       </div>
+
       <div class="lil-hero__content">
         <h1 class="lil-hero__title">LILITH</h1>
         <p class="lil-hero__subtitle">Streetwear nocturno · Bogotá</p>
       </div>
     </section>
 
-    <!-- 5.4 CARRUSEL DE MODELOS -->
+    <!-- 5.4 PERSONAJES · PROBADOR DE LOOKS (R3) -->
     <section class="lil-seccion lil-modelos" aria-label="Modelos Lilith">
       <div class="lil-container">
         <div class="lil-modelos__panel lil-glass">
           <div class="lil-modelos__toolbar">
-            <h2 class="lil-seccion__title" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">
-              Personajes
-            </h2>
+            <div>
+              <h2 class="lil-seccion__title" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">
+                Personajes
+              </h2>
+              <p class="lil-seccion__hint">
+                Probador de looks · elige un personaje y añade sus prendas.
+              </p>
+            </div>
 
             <div class="lil-modelos__select">
               <label for="filtro-modelos" class="lil-label">Filtrar por prenda</label>
@@ -68,29 +77,19 @@
             </div>
           </div>
 
-          <div class="lil-modelos__viewport" data-lil-modelos-viewport>
-            <button
-              type="button"
-              class="lil-modelos__arrow lil-modelos__arrow--prev"
-              data-lil-modelos-prev
-              aria-label="Modelo anterior">
-              <i class="bi bi-chevron-left" aria-hidden="true"></i>
-            </button>
-
-            <div class="lil-modelos__track" data-lil-modelos-track>
-              <!-- Slides generados por js/main.js -->
-            </div>
-
-            <button
-              type="button"
-              class="lil-modelos__arrow lil-modelos__arrow--next"
-              data-lil-modelos-next
-              aria-label="Siguiente modelo">
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </button>
+          <div
+            class="lil-modelos__viewport"
+            data-lil-modelos-viewport
+            tabindex="0"
+            aria-label="Carrusel de personajes. Usa las flechas del teclado para cambiar.">
+            <div class="lil-modelos__track" data-lil-modelos-track></div>
           </div>
 
-          <div class="lil-modelos__dots" data-lil-modelos-dots aria-hidden="true"></div>
+          <div
+            class="lil-modelos__thumbs"
+            data-lil-modelos-thumbs
+            role="tablist"
+            aria-label="Personajes"></div>
         </div>
       </div>
     </section>
@@ -103,21 +102,17 @@
           <p class="lil-seccion__hint">Elige una y entra directo al catálogo filtrado.</p>
         </div>
 
-        <div class="lil-categorias__grid" data-lil-categorias>
-          <!-- Tarjetas generadas por js/main.js -->
-        </div>
+        <div class="lil-categorias__grid" data-lil-categorias></div>
       </div>
     </section>
 
-    <!-- 5.6 PERCHERO INTERACTIVO -->
+    <!-- 5.6 PERCHERO INTERACTIVO (R5) -->
     <section class="lil-seccion lil-perchero" id="lil-perchero" aria-label="Perchero interactivo">
       <div class="lil-container">
         <div class="lil-seccion__head">
           <h2 class="lil-seccion__title">Perchero</h2>
           <p class="lil-seccion__hint">Arrastra y descubre las prendas colgadas.</p>
         </div>
-
-        <!-- El perchero completo se monta desde js/main.js -->
         <div data-lil-perchero-mount></div>
       </div>
     </section>
@@ -163,15 +158,37 @@
     </section>
   </main>
 
-  <!-- Footer montado por components.js -->
   <div id="lil-footer"></div>
 
-  <!-- Bootstrap JS Bundle (para modales/dropdowns si se necesitan) -->
+  <!-- Modal de tallas (look completo o prenda individual) -->
+  <div class="modal fade lil-modal" id="modal-look-tallas" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content position-relative">
+        <button type="button" class="lil-modal__close" data-bs-dismiss="modal" aria-label="Cerrar">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-look-titulo">Elige las tallas</h2>
+        </div>
+        <div class="modal-body">
+          <div class="lil-look-modal-list" id="modal-look-lista"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="lil-btn lil-btn--ghost lil-btn--sm" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="button" class="lil-btn lil-btn--primary lil-btn--sm" id="modal-look-confirmar">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
   </script>
 
-  <!-- Scripts del proyecto en orden obligatorio -->
   <script src="js/data.js"></script>
   <script src="js/services.js"></script>
   <script src="js/components.js"></script>

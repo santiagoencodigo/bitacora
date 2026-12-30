@@ -91,7 +91,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--fs-md);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip; /* evita romper position: sticky en todos los navegadores */
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
@@ -287,11 +287,18 @@ p {
 }
 
 /* 6. Header fijo (topbar + navbar) */
-.lil-header {
+
+/* Wrapper que mantiene fijo todo el header (topbar + navbar) */
+#lil-header {
   position: sticky;
   top: 0;
   z-index: 1030;
-  background-color: rgba(10, 10, 10, 0.92);
+  width: 100%;
+}
+
+.lil-header {
+  position: relative;
+  background-color: rgba(10, 10, 10, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--lil-borde);
@@ -1015,33 +1022,87 @@ p {
 }
 
 
-/* ============================================================
-   FASE 4 — Estilos de la página de inicio
-   Hero · Carrusel de modelos · Categorías · Tiendas físicas
-   ============================================================ */
 
-/* 16. Hero */
+
+
+
+
+
+
+
+/* ============================================================
+  
+
+  Estilos de la página de inicio
+
+  
+  FASE 4/8 — 16. Hero · 17. Secciones · 18. Personajes (lookbook)
+  
+  Hero · Carrusel de modelos · Categorías · Tiendas físicas
+
+============================================================ */
+
+
+
+
+
+
+
+
+
 .lil-hero {
   position: relative;
   width: 100%;
-  min-height: clamp(360px, 62vh, 720px);
-  display: flex;
-  align-items: flex-end;
+  min-height: clamp(420px, 66vh, 740px);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
   overflow: hidden;
   border-bottom: 1px solid var(--lil-borde);
+  background-color: var(--lil-negro);
 }
 
+.lil-hero__bg {
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 20%;
+  filter: blur(18px) brightness(0.4);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.lil-hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.94) 0%,
+    rgba(10, 10, 10, 0.62) 48%,
+    rgba(10, 10, 10, 0.35) 100%
+  );
+}
+
+/* Fallback dos columnas (móvil o si falta imagen ancha) */
 .lil-hero__media {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
+.lil-hero__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .lil-hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 20%;
   opacity: 0.85;
 }
 
@@ -1051,9 +1112,9 @@ p {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(10, 10, 10, 0.25) 0%,
-    rgba(10, 10, 10, 0.55) 55%,
-    rgba(10, 10, 10, 0.95) 100%
+    rgba(10, 10, 10, 0.2) 0%,
+    rgba(10, 10, 10, 0.56) 55%,
+    rgba(10, 10, 10, 0.96) 100%
   );
 }
 
@@ -1068,12 +1129,12 @@ p {
 
 .lil-hero__title {
   font-family: var(--font-display);
-  font-size: clamp(4rem, 22vw, 18rem);
+  font-size: clamp(4rem, 20vw, 14rem);
   line-height: 0.85;
   letter-spacing: 0.02em;
   color: var(--lil-hueso);
   margin: 0;
-  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.78);
 }
 
 .lil-hero__subtitle {
@@ -1084,7 +1145,96 @@ p {
   color: var(--lil-hueso-70);
 }
 
-/* 17. Secciones generales del inicio */
+@media (min-width: 768px) {
+  .lil-hero:not(.has-ancho) {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    min-height: clamp(480px, 72vh, 740px);
+  }
+
+  .lil-hero:not(.has-ancho) .lil-hero__content {
+    max-width: none;
+    margin: 0;
+    padding: var(--sp-6) var(--sp-4) var(--sp-6) var(--pad-lateral);
+  }
+
+  .lil-hero:not(.has-ancho) .lil-hero__media {
+    position: relative;
+    inset: auto;
+    height: min(72vh, 700px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-4) var(--pad-lateral) var(--sp-4) 0;
+  }
+
+  .lil-hero:not(.has-ancho) .lil-hero__media img {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center top;
+    border-radius: var(--r-md);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75);
+  }
+}
+
+/* Modo panorámico cuando existe hero-lilith-ancho.webp */
+.lil-hero.has-ancho {
+  display: block;
+  min-height: clamp(420px, 68vh, 740px);
+}
+
+.lil-hero.has-ancho .lil-hero__bg {
+  display: none;
+}
+
+.lil-hero.has-ancho .lil-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 0;
+}
+
+.lil-hero.has-ancho .lil-hero__media picture,
+.lil-hero.has-ancho .lil-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Clave: alinear arriba (top) para que la cara/ cabeza no se recorte */
+  object-position: 72% top;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 0.94;
+}
+
+.lil-hero.has-ancho .lil-hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.86) 0%,
+    rgba(10, 10, 10, 0.32) 46%,
+    rgba(10, 10, 10, 0.05) 100%
+  );
+}
+
+.lil-hero.has-ancho .lil-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding: var(--sp-8) var(--pad-lateral) var(--sp-6);
+  min-height: clamp(420px, 68vh, 740px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* ============================================================
+   17. Secciones generales
+   ============================================================ */
 .lil-seccion {
   padding: var(--sp-8) 0;
 }
@@ -1109,9 +1259,12 @@ p {
 .lil-seccion__hint {
   font-size: var(--fs-sm);
   color: var(--lil-hueso-70);
+  margin: 0;
 }
 
-/* 18. Carrusel de modelos */
+/* ============================================================
+   18. Personajes — Probador de looks (R3)
+   ============================================================ */
 .lil-modelos {
   padding-top: var(--sp-7);
 }
@@ -1125,7 +1278,7 @@ p {
 .lil-modelos__toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--sp-3);
   margin-bottom: var(--sp-4);
@@ -1133,11 +1286,18 @@ p {
 
 .lil-modelos__select {
   max-width: 220px;
+  width: 100%;
 }
 
 .lil-modelos__viewport {
   position: relative;
   overflow: hidden;
+  border-radius: var(--r-md);
+  outline: none;
+}
+
+.lil-modelos__viewport:focus-visible {
+  box-shadow: var(--sh-focus);
 }
 
 .lil-modelos__track {
@@ -1152,119 +1312,338 @@ p {
   grid-template-columns: 1fr;
   gap: var(--sp-4);
   align-items: center;
-  padding: 0 var(--sp-1);
+  padding: var(--sp-1);
 }
 
 @media (min-width: 768px) {
   .lil-modelo-slide {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: minmax(280px, 0.85fr) 1.15fr;
     gap: var(--sp-6);
+    align-items: center;
   }
+}
+
+/* Imagen del personaje: caja 3:4 exacta pegada a la imagen */
+.lil-modelo-slide__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
 .lil-modelo-slide__media {
   position: relative;
+  height: min(72vh, 650px);
+  aspect-ratio: 3 / 4;
+  width: auto;
+  max-width: 100%;
+  background-color: var(--lil-superficie-2);
+  border: 1px solid var(--lil-borde);
   border-radius: var(--r-md);
   overflow: hidden;
-  background-color: var(--lil-superficie-2);
-  aspect-ratio: 3 / 4;
-  max-height: 520px;
-  margin-inline: auto;
-  width: 100%;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 767.98px) {
+  .lil-modelo-slide__media {
+    height: min(54vh, 440px);
+  }
 }
 
 .lil-modelo-slide__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
+/* Flechas pegadas a los lados de la imagen */
+.lil-modelo-slide__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(10, 10, 10, 0.82);
+  border: 1px solid var(--lil-borde);
+  color: var(--lil-hueso);
+  font-size: 1.1rem;
+  transition: background-color var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease);
+}
+
+.lil-modelo-slide__arrow:hover {
+  background-color: var(--lil-negro);
+  border-color: var(--lil-rojo);
+  color: var(--lil-hueso);
+}
+
+.lil-modelo-slide__arrow--prev { left: 8px; }
+.lil-modelo-slide__arrow--next { right: 8px; }
+
+/* Info del personaje */
 .lil-modelo-slide__info {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
+  min-width: 0;
 }
 
 .lil-modelo-slide__name {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 400;
   line-height: 1;
   color: var(--lil-hueso);
 }
 
-.lil-modelo-slide__desc {
+.lil-modelo-slide__frase {
   color: var(--lil-hueso-70);
   font-size: var(--fs-sm);
-  line-height: 1.6;
-  max-width: 46ch;
+  line-height: 1.55;
+  max-width: 48ch;
+  margin: 0;
 }
 
-.lil-modelo-slide__prendas {
+.lil-look-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--sp-2);
-  margin-top: var(--sp-2);
+  margin-top: var(--sp-1);
 }
 
-.lil-modelo-slide__tag {
-  display: inline-flex;
+.lil-look-item {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: var(--sp-3);
+  padding: var(--sp-2);
+  background-color: var(--lil-superficie);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-sm);
+}
+
+.lil-look-item__thumb {
+  width: 52px;
+  height: 64px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background-color: var(--lil-superficie-2);
+  display: block;
+}
+
+.lil-look-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lil-look-item__info {
+  min-width: 0;
+}
+
+.lil-look-item__name {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--lil-hueso);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lil-look-item__price {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--lil-rojo);
+  margin-top: 2px;
+}
+
+.lil-look-item__add {
+  width: 36px;
+  height: 36px;
   border-radius: var(--r-full);
   border: 1px solid var(--lil-borde);
   background-color: var(--lil-superficie-2);
-  font-size: var(--fs-xs);
-  color: var(--lil-hueso-70);
-}
-
-.lil-modelos__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-full);
+  color: var(--lil-hueso);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(10, 10, 10, 0.65);
-  border: 1px solid var(--lil-borde);
-  color: var(--lil-hueso);
-  font-size: 1.2rem;
-  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
 
-.lil-modelos__arrow:hover {
-  background-color: var(--lil-negro);
-  border-color: var(--lil-hueso-40);
-}
-
-.lil-modelos__arrow--prev { left: 8px; }
-.lil-modelos__arrow--next { right: 8px; }
-
-.lil-modelos__dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: var(--sp-4);
-}
-
-.lil-modelos__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--r-full);
-  background-color: var(--lil-hueso-40);
-  border: none;
-  transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
-}
-
-.lil-modelos__dot.is-active {
+.lil-look-item__add:hover {
+  border-color: var(--lil-rojo);
   background-color: var(--lil-rojo);
-  transform: scale(1.25);
 }
+
+.lil-look-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--lil-borde);
+}
+
+.lil-look-total {
+  display: flex;
+  flex-direction: column;
+}
+
+.lil-look-total__label {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lil-hueso-40);
+}
+
+.lil-look-total__value {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--lil-hueso);
+}
+
+/* Miniaturas */
+.lil-modelos__thumbs {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--lil-borde);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+
+.lil-modelo-thumb {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 68px;
+  padding: 4px;
+  border-radius: var(--r-sm);
+  border: 2px solid transparent;
+  background-color: var(--lil-superficie-2);
+  color: var(--lil-hueso-70);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transition: border-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease);
+}
+
+.lil-modelo-thumb:hover {
+  color: var(--lil-hueso);
+}
+
+.lil-modelo-thumb.is-active {
+  border-color: var(--lil-rojo);
+  color: var(--lil-hueso);
+}
+
+.lil-modelo-thumb__face {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background-color: var(--lil-negro);
+}
+
+.lil-modelo-thumb__face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+
+.lil-modelo-thumb__name {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Modal de tallas */
+.lil-look-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.lil-look-modal-item {
+  padding: var(--sp-3);
+  background-color: var(--lil-superficie-2);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-sm);
+}
+
+.lil-look-modal-item__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.lil-look-modal-item__name {
+  font-weight: 700;
+  color: var(--lil-hueso);
+}
+
+.lil-look-modal-item__price {
+  color: var(--lil-rojo);
+  font-weight: 700;
+}
+
+.lil-tallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.lil-talla-btn {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--lil-borde);
+  background-color: var(--lil-superficie);
+  color: var(--lil-hueso-70);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.lil-talla-btn:hover {
+  border-color: var(--lil-hueso-40);
+  color: var(--lil-hueso);
+}
+
+.lil-talla-btn.is-active {
+  background: var(--lil-gradiente);
+  color: var(--lil-hueso);
+  border-color: transparent;
+}
+
+
+
+
+
+
+
+
 
 /* 19. Categorías */
 .lil-categorias__grid {
@@ -1392,10 +1771,22 @@ p {
 }
 
 
+
+
+
+
+
+
+
 /* ============================================================
-   FASE 6 — Perchero interactivo
+   21. Perchero interactivo (R5 · bucle infinito, sin tarjetas)
    ============================================================ */
 
+
+
+
+
+   
 .lil-perchero__panel {
   position: relative;
   padding: var(--sp-4) var(--sp-4) var(--sp-5);
@@ -1449,7 +1840,7 @@ p {
   letter-spacing: 0.06em;
 }
 
-/* Escenario del riel */
+/* Escenario del perchero */
 .lil-rack {
   position: relative;
   overflow: hidden;
@@ -1457,221 +1848,288 @@ p {
   user-select: none;
   -webkit-user-select: none;
   cursor: grab;
-  padding-bottom: var(--sp-2);
+  padding: 14px 0 6px;
+  border-radius: var(--r-sm);
+  background: radial-gradient(ellipse at top, rgba(242, 239, 233, 0.04), transparent 70%);
 }
 
 .lil-rack.is-dragging {
   cursor: grabbing;
 }
 
-/* Degradados laterales que insinúan scroll */
 .lil-rack::before,
 .lil-rack::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 40px;
-  z-index: 3;
+  width: 56px;
+  z-index: 4;
   pointer-events: none;
 }
 
 .lil-rack::before {
   left: 0;
-  background: linear-gradient(90deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0));
+  background: linear-gradient(90deg, var(--lil-negro), rgba(10, 10, 10, 0));
 }
 
 .lil-rack::after {
   right: 0;
-  background: linear-gradient(270deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0));
+  background: linear-gradient(270deg, var(--lil-negro), rgba(10, 10, 10, 0));
 }
-
-/* Riel horizontal dibujado con CSS */
+/* Barra/riel continuo — el top lo ajusta JS al gancho real de la imagen */
 .lil-rack__rail {
   position: absolute;
-  top: 26px;
+  top: 56px; /* valor inicial; alinearRiel() lo ajusta */
   left: 0;
   width: 100%;
-  height: 4px;
-  z-index: 1;
+  height: 5px;
+  z-index: 3;
   pointer-events: none;
-  border-radius: 2px;
   background: linear-gradient(
     90deg,
-    rgba(242, 239, 233, 0.08),
-    rgba(242, 239, 233, 0.5),
-    rgba(242, 239, 233, 0.08)
+    rgba(242, 239, 233, 0.06),
+    rgba(242, 239, 233, 0.55) 20%,
+    rgba(242, 239, 233, 0.55) 80%,
+    rgba(242, 239, 233, 0.06)
   );
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75);
 }
 
 .lil-rack__rail::before {
   content: '';
   position: absolute;
-  top: -10px;
+  top: -8px;
   left: 0;
   right: 0;
-  height: 20px;
-  background-image: radial-gradient(circle, rgba(242, 239, 233, 0.38) 1.6px, transparent 2px);
-  background-size: 32px 20px;
+  height: 18px;
+  background-image: radial-gradient(circle, rgba(242, 239, 233, 0.45) 1.5px, transparent 2px);
+  background-size: 26px 18px;
   background-repeat: repeat-x;
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
-/* Pista con prendas */
+/* Pista infinita con prendas superpuestas */
 .lil-rack__track {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: flex-start;
-  gap: var(--sp-4);
-  padding: 50px var(--sp-5) var(--sp-3);
+  padding: 36px var(--sp-4) 0;
   will-change: transform;
   transform: translate3d(0, 0, 0);
+  transition: opacity 180ms var(--ease);
 }
 
-/* Prenda individual colgada */
+.lil-rack__track.is-swapping {
+  opacity: 0.25;
+}
+
+/* Prenda colgada: sin tarjeta rectangular ni gancho SVG */
 .lil-garment {
   --k: 1;
   position: relative;
   flex: 0 0 auto;
-  width: 138px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: 0 var(--sp-2) var(--sp-3);
-  border-radius: var(--r-md);
-  border: 2px solid transparent;
-  background-color: rgba(17, 17, 17, 0.55);
+  width: 148px;
+  margin-left: -26px;
+  padding: 0;
+  background: transparent;
+  border: none;
   color: var(--lil-hueso);
   text-align: center;
-  transform-origin: 50% -24px;
+  transform-origin: 50% 10px; /* el balanceo nace en el gancho */
   transform: rotate(calc(var(--swing, 0) * var(--k) * 1deg));
-  transition: border-color var(--t-fast) var(--ease),
-              background-color var(--t-fast) var(--ease),
-              box-shadow var(--t-fast) var(--ease);
+  z-index: 1;
+  transition: transform var(--t-mid) var(--ease), z-index 0s;
+}
+
+.lil-garment:first-child {
+  margin-left: 0;
 }
 
 @media (min-width: 768px) {
   .lil-garment {
-    width: 160px;
+    width: 176px;
+    margin-left: -32px;
   }
 }
 
 .lil-garment:hover {
-  background-color: rgba(22, 22, 22, 0.9);
+  z-index: 5;
 }
 
 .lil-garment:focus-visible {
   outline: none;
+}
+
+.lil-garment:focus-visible .lil-garment__media {
   box-shadow: var(--sh-focus);
-}
-
-.lil-garment.is-selected {
-  border-color: var(--lil-rojo);
-  background-color: rgba(179, 0, 27, 0.12);
-  box-shadow: 0 0 0 1px var(--lil-violeta), 0 14px 30px rgba(0, 0, 0, 0.55);
-}
-
-.lil-garment__hanger {
-  width: 34px;
-  height: 26px;
-  margin-top: -24px;
-  flex-shrink: 0;
-  color: rgba(242, 239, 233, 0.55);
+  border-radius: var(--r-sm);
 }
 
 .lil-garment__media {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 210px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .lil-garment__media img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  transform-origin: 50% 0%; /* crece desde el gancho */
+  opacity: 0.86;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.65));
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
+  transition: transform var(--t-mid) var(--ease),
+              filter var(--t-mid) var(--ease),
+              opacity var(--t-fast) var(--ease);
+}
+
+.lil-garment:hover .lil-garment__media img {
+  opacity: 1;
 }
 
 .lil-garment__media.is-fallback {
-  background: rgba(242, 239, 233, 0.06);
+  background: rgba(242, 239, 233, 0.04);
   border: 1px dashed var(--lil-borde);
   border-radius: var(--r-sm);
   padding: var(--sp-2);
-}
-
-.lil-garment__media.is-fallback img {
-  filter: none;
-  opacity: 0.9;
+  height: auto;
 }
 
 .lil-garment__name {
-  font-size: var(--fs-xs);
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: 0.72rem;
   font-weight: 700;
-  line-height: 1.25;
-  color: var(--lil-hueso-70);
-  max-width: 100%;
+  color: var(--lil-hueso-40);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 
-/* Panel de detalle bajo el perchero */
+.lil-garment:hover .lil-garment__name,
+.lil-garment.is-selected .lil-garment__name {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--lil-hueso-70);
+}
+
+/* Prenda seleccionada: crece desde el gancho y contorno rojo en silueta */
+.lil-garment.is-selected {
+  z-index: 6;
+}
+
+.lil-garment.is-selected .lil-garment__media img {
+  opacity: 1;
+  transform: scale(1.1);
+  filter:
+    drop-shadow(2px 0 0 #B3001B)
+    drop-shadow(-2px 0 0 #B3001B)
+    drop-shadow(0 2px 0 #B3001B)
+    drop-shadow(0 -2px 0 #B3001B)
+    drop-shadow(0 0 8px rgba(179, 0, 27, 0.45))
+    drop-shadow(0 14px 22px rgba(0, 0, 0, 0.75));
+}
+
+/* Panel de detalle siempre lleno y estable */
 .lil-rack__detail {
   margin-top: var(--sp-4);
-  min-height: 76px;
-  display: flex;
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--sp-4);
-  flex-wrap: wrap;
-  padding: var(--sp-3) var(--sp-4);
+  padding: var(--sp-4);
   border: 1px solid var(--lil-borde);
   border-radius: var(--r-md);
   background-color: var(--lil-superficie);
   transition: border-color var(--t-mid) var(--ease);
 }
 
+@media (min-width: 768px) {
+  .lil-rack__detail {
+    grid-template-columns: 140px 1fr auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .lil-rack__detail {
+    grid-template-columns: 84px 1fr;
+  }
+
+  .lil-rack__detail-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
 .lil-rack__detail.is-active {
   border-color: var(--lil-rojo);
+}
+
+.lil-rack__detail-thumb {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--lil-superficie-2);
+  border: 1px solid var(--lil-borde);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.lil-rack__detail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .lil-rack__detail-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
+}
+
+.lil-rack__detail-cat {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lil-hueso-40);
 }
 
 .lil-rack__detail-name {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
   font-weight: 400;
   line-height: 1.1;
   color: var(--lil-hueso);
+  overflow-wrap: anywhere;
 }
 
 .lil-rack__detail-price {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--lil-rojo);
 }
 
-.lil-rack__detail-hint {
-  font-size: var(--fs-sm);
-  color: var(--lil-hueso-40);
-}
-
-.lil-rack__detail .lil-btn {
-  flex-shrink: 0;
+.lil-rack__detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
 }
 
 .lil-rack__empty {
@@ -1685,5 +2143,8 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .lil-garment {
     transform: none !important;
+  }
+  .lil-garment__media img {
+    transition: none;
   }
 }
