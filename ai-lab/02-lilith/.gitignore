@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.cache/
+
+# Respaldos locales de imágenes
+assets/img/originales/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

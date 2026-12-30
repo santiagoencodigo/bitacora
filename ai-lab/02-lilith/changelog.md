@@ -7,3 +7,10 @@
 
 * 3.2.2-2 - feat: ./ai-lab/02-lilith/ upload pages/ carrito, catalogo, login, producto & update index.html
   * Se agregan los 4 módulos de `pages/`: catálogo (filtros por categoría y precio, orden, `?q=` y `?categoria=`), producto (imagen prenda/modelo, talla, cantidad y relacionados), login simulado con `sessionStorage` y carrito (cantidades, envío, total y compra simulada). Se actualiza `index.html` para integrar el perchero interactivo y se añaden `favicon.svg`, `README.md` y `tools/audit.js`.
+
+---
+
+**30/12/26**
+
+* 3.2.2-3 - chore: ./ai-lab/02-lilith/ add image processing tool & optimize assets (R1)
+  * Se añade `tools/procesar-imagenes.py` (Pillow + rembg) para respaldar originales en `assets/img/originales/`, quitar fondo y convertir los 18 percheros a PNG RGBA real, y optimizar prendas, modelos, hero y logo a WebP/PNG reales (≤150 KB). Se crea `.gitignore` en `02-lilith/` para excluir respaldos, se actualizan `data.js` (R7 nombres/descripciones), `docs/` y `tools/README.md`.

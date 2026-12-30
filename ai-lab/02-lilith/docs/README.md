@@ -2,6 +2,8 @@
 
 Registro de experiencia, tiempos y decisiones detrás de **Lilith Streetwear**, una tienda ficticia de ropa streetwear con sede en Bogotá, desarrollada como proyecto de portafolio de **santiagoencodigo**.
 
+- Sitio: https://santiagoencodigo.github.io/bitacora/ai-lab/02-lilith/
+
 ---
 
 ## 1. Por qué inicié este proyecto

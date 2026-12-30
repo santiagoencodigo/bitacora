@@ -120,3 +120,111 @@ Logo original para la marca streetwear LILITH: luna creciente y alas estilizadas
 
 **Archivos creados en esta entrega:** ninguno de código; se entregaron **10 prompts** (8 modelos + hero + logo) con sus rutas exactas.  
 **Siguiente:** escribe **"continúa"** y entrego el **Bloque B (36 prompts)**: las 18 prendas solas (1:1) y las 18 para perchero (3:4, con indicación de fondo transparente). Luego el Bloque C con la plantilla maestra reutilizable y la guía de consistencia.
+
+
+# Anexo - Corrección de Modelos
+
+> Por falta de coherencia del modelo a la prenda señalada en las cards de la pagina
+
+## Fase 1 · R1 + R7
+
+Lee el diagnóstico: las imágenes tienen extensiones falsas (JPEG renombrados), el perchero no tiene transparencia real y hay incoherencias de nombres/asignaciones. En esta fase entrego:
+
+1. **`tools/procesar-imagenes.py`** — respalda originales, quita fondo al perchero, convierte a WebP real y arregla el logo.
+2. **`js/data.js` actualizado** — renombra `jort-piedra` a “Jean Piedra Deshilachado” y mejora la descripción de `jean-militar-letras`.
+3. **Revisión R7** — tabla de coherencia modelo/prenda y prompts para regenerar las imágenes que no coinciden.
+
+---
+
+## R7 · Revisión de coherencia modelo / prenda
+
+Con las 8 imágenes de modelos que ya tienes generadas, este es el estado real de asignaciones:
+
+| Prenda | `modeloId` actual | ¿Coincide con la imagen? | Acción recomendada |
+|---|---|---|---|
+| `jean-flores` | nyx | ✅ Sí (Nyx lleva jean floral y camiseta sello) | Ninguna |
+| `camiseta-sello` | nyx | ✅ Sí | Ninguna |
+| `jean-baggy-clasico` | kael | ✅ Sí | Ninguna |
+| `hoodie-oversize-negro` | kael | ✅ Sí | Ninguna |
+| `hoodie-canguro-violeta` | vera | ✅ Sí | Ninguna |
+| `camiseta-eclipse` | vera | ⚠️ Vera lleva hoodie violeta, no manga larga | Regenerar Vera con manga larga eclipse **o** reasignar |
+| `camiseta-luna-roja` | dante-rui | ✅ Sí | Ninguna |
+| `hoodie-capucha-roja` | dante-rui | ✅ Sí | Ninguna |
+| `camiseta-hueso` | mika | ✅ Sí | Ninguna |
+| `short-jorts-denim` | mika | ✅ Sí | Ninguna |
+| `hoodie-ultra-hueso` | oren | ✅ Sí | Ninguna |
+| `jort-piedra` (ahora Jean Piedra Deshilachado) | oren | ⚠️ Oren lleva jort corto gris; el producto es largo | Regenerar Oren con jean largo gris deshilachado **o** mantener como jort y corregir nombre (ya corregido a jean largo) |
+| `jean-militar-letras` | sable | ⚠️ Sable lleva cargo negro, pero las letras no se notan | Regenerar Sable y prenda con letras visibles |
+| `camiseta-ultra-nocturna` | sable | ⚠️ Sable lleva camiseta negra lisa (el estampado es en espalda) | Regenerar Sable mostrando espalda o aceptar |
+| `jean-donas` | juno | ✅ Sí | Ninguna |
+| `short-baggy-negro` | juno | ⚠️ Juno lleva pantalón verde, no short negro | Regenerar Juno con short negro o reasignar |
+| `short-cargo-verde` | oren | ⚠️ Oren lleva jort gris, no cargo verde | Regenerar o reasignar |
+| `short-ultra-piedra` | sable | ⚠️ Sable lleva cargo largo, no short | Regenerar o reasignar |
+
+### Prompts para regenerar las imágenes críticas (R7)
+
+**1) `assets/img/prendas/jean-militar-letras.webp`**
+```text
+Fotografía de producto de pantalón cargo negro cubierto de letras al azar bordadas y estampadas en gris oscuro, claramente visibles por toda la prenda, denim rígido, corte militar, bolsillos cargo laterales, vista frontal, sin persona ni maniquí, completo y centrado, fondo gris claro liso, sin sombras fuertes, sin logos de marcas.
+```
+
+**2) `assets/img/perchero/jean-militar-letras.png`** (después quitar fondo)
+```text
+Fotografía de producto de pantalón cargo negro cubierto de letras al azar bordadas y estampadas en gris oscuro, claramente visibles por toda la prenda, denim rígido, corte militar, bolsillos cargo laterales, colgado en un gancho y visto de frente, sin persona ni maniquí, completo y centrado, fondo gris claro liso, sin sombras fuertes, sin logos de marcas.
+```
+
+**3) `assets/img/modelos/sable.webp`**
+```text
+Ilustración anime original de Sable: cabello plateado rapado a un lado, piercings, estilo gótico. Elegante, nocturno, con una calma que intimida, cuerpo completo, pose de lookbook, vistiendo pantalón cargo negro cubierto de letras al azar bordadas y estampadas en gris oscuro, claramente visibles, y camiseta negra oversize, streetwear oversize, fondo de estudio gris oscuro, iluminación editorial, líneas limpias, sin texto, sin logos de marcas, sin parecido con personajes existentes.
+```
+
+**4) `assets/img/prendas/jort-piedra.webp`** (si quieres que coincida con el nuevo nombre)
+```text
+Fotografía de producto de jean gris piedra de pierna ancha con bastas deshilachadas y lavado gastado en los muslos, largo completo, denim rígido, vista frontal, sin persona ni maniquí, completo y centrado, fondo gris claro liso, sin sombras fuertes, sin logos de marcas.
+```
+
+**5) `assets/img/modelos/oren.webp`** (si regeneras para que use el jean largo)
+```text
+Ilustración anime original de Oren: alto, cabello verde oscuro recogido, expresión calmada. Observa antes de hablar y viste siluetas amplias, cuerpo completo, pose de lookbook, vistiendo jean gris piedra de pierna ancha con bastas deshilachadas y lavado gastado en los muslos, largo completo, y hoodie ultra baggy en hueso, streetwear oversize, fondo de estudio gris oscuro, iluminación editorial, líneas limpias, sin texto, sin logos de marcas, sin parecido con personajes existentes.
+```
+
+> Las demás inconsistencias (`camiseta-eclipse`/Vera, `short-baggy-negro`/Juno, `short-cargo-verde`/Oren, `short-ultra-piedra`/Sable) las dejo documentadas para decidir en una siguiente iteración: o se regeneran esos modelos, o se reasignan las prendas a otros personajes.
+
+---
+
+## 4. Cómo probar la Fase 1
+
+1. **Ejecuta el script de imágenes:**
+   ```bash
+   pip install pillow rembg
+   python tools/procesar-imagenes.py
+   ```
+   Verifica que:
+   - Se creó `assets/img/originales/` con respaldos.
+   - En `assets/img/perchero/` los archivos son PNG con transparencia real (puedes abrir uno y ver el fondo a cuadros).
+   - En `prendas/`, `modelos/` y `hero/` los `.webp` abren como WebP real (en VS Code o con `file`).
+   - El logo sigue en `logo/logo-lilith.png` pero ahora es PNG real.
+
+2. **Verifica formato real (opcional):**
+   ```bash
+   file assets/img/perchero/*.png | grep -v "PNG image"
+   file assets/img/prendas/*.webp | grep -v "Web/P image"
+   ```
+   No debería aparecer nada (salvo archivos que no existan aún).
+
+3. **Abre el sitio con Live Server** y comprueba:
+   - [ ] El perchero ya se ve con prendas sin fondo gris (si ya generaste los PNG; si faltan, sigue mostrando placeholder).
+   - [ ] En el catálogo, “Jort Piedra Baggy” ahora se llama **“Jean Piedra Deshilachado”** y conserva su `id` (`jort-piedra`).
+   - [ ] En la ficha de `jean-militar-letras`, la descripción menciona letras en gris oscuro claramente visibles.
+   - [ ] No hay errores nuevos en consola.
+
+4. **Revisa R7:** compara las imágenes de modelos con la tabla y decide si regeneras las marcadas con ⚠️ usando los prompts de arriba. Después de regenerar, vuelve a ejecutar `python tools/procesar-imagenes.py` (el respaldo no sobrescribe originales ya guardados; si quieres reprocesar una imagen nueva, bórrala de `originales/` o guarda la nueva directamente en la carpeta destino).
+
+---
+
+**Archivos creados/modificados en esta fase:**
+- `tools/procesar-imagenes.py` (nuevo)
+- `js/data.js` (actualizado: nombre y descripción de `jort-piedra` y `jean-militar-letras`)
+- Revisión R7 con prompts de regeneración
+
+**Siguiente:** cuando escribas **“continúa”**, paso a la **Fase 2 (R2 + R3)**: hero con `<picture>` y composición a dos columnas para no cortar la cara, y carrusel de personajes convertido en probador de looks con miniaturas, prendas del look y botón “Agregar look completo”.
