@@ -17,3 +17,11 @@
 
 * 3.2.2-4 - feat: ./ai-lab/02-lilith/ update hero, character lookbook & interactive rack (R2, R3, R5)
   * Se mejora la composición del hero con versión panorámica `hero-lilith-ancho.webp` y fallback a dos columnas sin recortar la cara, además de corregir el header fijo (`#lil-header` sticky y `overflow-x: clip`). Personajes convertidos en probador de looks con recorte 3:4 completo, miniaturas de caras, tarjetas de prendas y botón "Agregar look completo" con selector de tallas por prenda. Perchero renovado con bucle infinito de las 18 prendas, riel alineado al gancho real, autodesplazamiento pausable, arrastre con inercia/balanceo, contorno rojo en silueta al seleccionar y panel de detalle siempre activo.
+
+
+---
+
+**01/01/27**
+
+* 3.2.2-4 - docs: ./ai-lab/02-lilith/docs/ upload 06-github-status.md
+  * Se sube 06-github-status.md como reporte de una novedad con github respecto al proceso de deploy de la pagina.

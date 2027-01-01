@@ -606,7 +606,7 @@ function crearPrendaPerchero(prenda, indice) {
 
   boton.addEventListener('click', () => {
     if (percheroEstado.justDragged) return;
-    seleccionarPrendaPerchero(prenda);
+    seleccionarPrendaPerchero(prenda, boton);
   });
 
   boton.addEventListener('pointerenter', () => {
@@ -678,15 +678,43 @@ function actualizarDetallePerchero(prenda) {
   detail.append(thumb, info, acciones);
 }
 
-function seleccionarPrendaPerchero(prenda) {
+function seleccionarPrendaPerchero(prenda, origenEl = null) {
   percheroEstado.seleccionada = prenda;
   pausarPerchero(3000);
 
-  const { track } = percheroEstado.refs;
+  const { track, rack } = percheroEstado.refs;
+
   if (track) {
-    // Marca todas las copias de la prenda (bucle infinito)
+    const coincidencias = Array.from(track.querySelectorAll('.lil-garment'))
+      .filter((el) => el.dataset.id === prenda.id);
+
+    let elegido = null;
+
+    // 1) Si el clic vino de una copia concreta, resaltar esa
+    if (origenEl && coincidencias.includes(origenEl)) {
+      elegido = origenEl;
+    }
+
+    // 2) Si no, resaltar la copia más cercana al centro visible del perchero
+    if (!elegido && coincidencias.length) {
+      const rectRack = rack ? rack.getBoundingClientRect() : null;
+      const centro = rectRack ? rectRack.left + rectRack.width / 2 : 0;
+
+      let mejor = null;
+      let mejorDist = Infinity;
+      coincidencias.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const dist = Math.abs((r.left + r.width / 2) - centro);
+        if (dist < mejorDist) {
+          mejorDist = dist;
+          mejor = el;
+        }
+      });
+      elegido = mejor || coincidencias[0];
+    }
+
     track.querySelectorAll('.lil-garment').forEach((el) => {
-      const activo = el.dataset.id === prenda.id;
+      const activo = el === elegido;
       el.classList.toggle('is-selected', activo);
       el.setAttribute('aria-pressed', activo ? 'true' : 'false');
     });
